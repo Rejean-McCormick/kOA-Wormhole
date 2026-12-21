@@ -1,0 +1,100 @@
+{
+  "id": "W028",
+  "role": "Social worker",
+  "roleFr": "Travailleur social",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Transmettre une demande de logement selon le consentement donné",
+  "origins": [],
+  "title": "A housing intake on the resident’s terms",
+  "trigger": "A resident wants a housing appointment and can take private calls at lunch. The shared phone rules out voicemail.",
+  "finish": "The intake desk accepts the referral and the resident confirms a private appointment time and contact method.",
+  "measure": "Days from the resident’s permission to their confirmation of an intake appointment.",
+  "why": "The social worker can preserve the resident’s choices as the request passes to another organization.",
+  "boundary": "Keep personal history in the restricted file. Share only the intake fields the resident approves for this referral.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Social worker",
+      "place": "Orgo · Housing support → Intake request",
+      "action": "Record the type of appointment requested and ask how the resident can be reached.",
+      "proof": "Request H38 with a callback window and no voicemail",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M07",
+      "actor": "Resident",
+      "place": "Kor · Sharing choices → H38",
+      "action": "Review the fields and approve sharing the callback window and contact for H38 only.",
+      "proof": "Permission naming the intake desk and approved contact details",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Intake coordinator",
+      "place": "Orgo · Housing intake → Open times",
+      "action": "Offer a provisional slot within the requested window using the anonymous enquiry code.",
+      "proof": "Held appointment linked to an enquiry code",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M25",
+      "actor": "Social worker",
+      "place": "Orgo · H38 → Intake handoff",
+      "action": "Send the approved fields and slot reference to the named desk with the contact limits.",
+      "proof": "Transfer record with permission reference and callback limits",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M26",
+      "actor": "Intake coordinator",
+      "place": "Orgo · Intake queue → H38",
+      "action": "Accept the referral and confirm the appointment through the agreed contact method.",
+      "proof": "Intake receipt naming the appointment and desk contact",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M37",
+      "actor": "Social worker",
+      "place": "Orgo · H38 → Resident follow-up",
+      "action": "Ask the resident to confirm the time and how to reach the desk if plans change.",
+      "proof": "Resident confirmation of the appointment and contact route",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The resident narrows the permission",
+    "pattern": "M07",
+    "actor": "Resident",
+    "place": "Kor · H38 → Review sharing",
+    "action": "Remove the alternate number and check that only the preferred callback number remains.",
+    "proof": "Fresh permission for the smaller set of fields",
+    "recovery": "Return the draft to the social worker and repeat the preview before sharing."
+  }
+}

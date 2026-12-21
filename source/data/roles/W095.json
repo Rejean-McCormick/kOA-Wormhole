@@ -1,0 +1,99 @@
+{
+  "id": "W095",
+  "role": "IT support technician",
+  "roleFr": "Technicien en soutien informatique",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Prendre en charge un billet et vérifier le retour de l’impression au poste habituel",
+  "origins": [],
+  "title": "The help ticket changed desks",
+  "trigger": "A staff member can open the room calendar but cannot print the weekly schedule. The service desk needs to hand the ticket to a second team.",
+  "finish": "The staff member prints the correct weekly schedule from the usual desk and receives the closure note under the original ticket number.",
+  "measure": "Number of times the staff member must repeat the original problem after reassignment.",
+  "why": "A support technician can carry the failed task across a handoff and let the person who needs the schedule confirm the result.",
+  "boundary": "Use a sample schedule and a simulated support queue. Keep credentials, participant names and private meeting details out of the ticket.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M02",
+      "actor": "Service desk agent",
+      "place": "Orgo · Help requests → Room calendar",
+      "action": "Record that viewing works and printing fails, then classify the request for print support.",
+      "proof": "One ticket includes the failing task and a sample week",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M25",
+      "actor": "Service desk agent",
+      "place": "Orgo · Room calendar → Print support",
+      "action": "Transfer the ticket with its prior checks and request acceptance by the new technician.",
+      "proof": "A single ticket retains its history and pending owner",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M26",
+      "actor": "IT support technician",
+      "place": "Orgo · Print support → My queue",
+      "action": "Accept the ticket and tell the requester how to follow the same reference.",
+      "proof": "The technician and requester see one active owner",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M50",
+      "actor": "IT support technician",
+      "place": "Orgo · Print support → Service check",
+      "action": "Restore the assigned printing service in the exercise and test the sample week.",
+      "proof": "A trial print shows all seven days on the intended printer",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M54",
+      "actor": "Staff member",
+      "place": "Kor · My requests → Print trial",
+      "action": "Print the same week from the usual desk and confirm the dates and page count.",
+      "proof": "The requester confirms a complete printout at the usual desk",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "IT support technician",
+      "place": "Orgo · Print support → Closure",
+      "action": "Attach the requester’s confirmation and return a closure note on the original ticket.",
+      "proof": "One closed ticket links the sample test and requester’s reply",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "Two printers share a display name",
+    "pattern": "M04",
+    "actor": "IT support technician",
+    "place": "Orgo · Print support → Room directory",
+    "action": "Match the printer’s room label with the original desk location before the user trial.",
+    "proof": "The test record names the printer serving the requester’s room",
+    "recovery": "Repeat the sample print at the correct destination and replace the trial note."
+  }
+}

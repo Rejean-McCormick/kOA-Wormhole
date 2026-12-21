@@ -1,0 +1,112 @@
+{
+  "id": "W092",
+  "role": "Food processing worker",
+  "roleFr": "Ouvrier en transformation alimentaire",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Signaler une erreur d’étiquetage et transmettre la consigne de mise en attente",
+  "origins": [],
+  "title": "The wrong run on the carton",
+  "trigger": "At a simulated packing station, a carton reads P8 while the work order shows P9. Several cartons are already on the transfer cart.",
+  "finish": "The affected cartons remain on hold. Quality staff acknowledge the discrepancy and the next shift can locate the review record.",
+  "measure": "Minutes from the first mismatch to a named quality reviewer accepting the hold record.",
+  "why": "The worker at the station can identify which cart received the disputed cartons before it moves to the next team.",
+  "boundary": "Simulate records and handoffs only. Quality staff decide the scope and disposition under site procedures. This exercise grants no release.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Food processing worker",
+      "place": "Orgo · Packing station → Discrepancy",
+      "action": "Flag the P8 carton against order P9 and alert the shift lead with the cart number.",
+      "proof": "A dated mismatch report identifies both references and the cart",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M39",
+      "actor": "Shift lead",
+      "place": "Orgo · Transfer list → Hold",
+      "action": "Mark the cart and related transfer entries on hold for a quality review.",
+      "proof": "The hold reference appears on the cart record and transfer list",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Food processing worker",
+      "place": "Orgo · Cart record → Observations",
+      "action": "Record the visible carton labels, count and location against the hold reference.",
+      "proof": "An observation sheet links the marked cartons to the cart",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M38",
+      "actor": "Order clerk",
+      "place": "Kristal · Packing orders → Issued copy",
+      "action": "Retrieve the issued P9 order and identify the label example supplied for that run.",
+      "proof": "The dated work order and label example share a run reference",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M09",
+      "actor": "Food processing worker",
+      "place": "Orgo · Hold → Review packet",
+      "action": "Attach the observations and issued label example without changing either reference.",
+      "proof": "The packet preserves P8 on the carton and P9 on the order",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Quality reviewer",
+      "place": "Orgo · Review queue → Cart hold",
+      "action": "Accept the review, record the follow-up contact and leave the hold active.",
+      "proof": "A named reviewer acknowledges the packet with no release recorded",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M25",
+      "actor": "Food processing worker",
+      "place": "Orgo · Shift notes → Open holds",
+      "action": "Show the incoming lead the cart reference and get confirmation that the hold is visible.",
+      "proof": "Incoming shift confirms the cart, active hold and review owner",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The quality queue has no assignee",
+    "pattern": "M44",
+    "actor": "Shift lead",
+    "place": "Orgo · Open holds → Duty roster",
+    "action": "Refer the unassigned packet to the designated quality contact on the duty roster.",
+    "proof": "A duty contact confirms who will receive the packet",
+    "recovery": "Keep the hold active and request an assigned reviewer from the site lead before handoff."
+  }
+}

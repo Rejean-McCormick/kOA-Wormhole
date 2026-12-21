@@ -1,0 +1,115 @@
+{
+  "id": "W076",
+  "role": "Shipping and receiving clerk",
+  "roleFr": "Commis à l’expédition et à la réception",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Vérifier les étiquettes des 24 tables à la réception",
+  "origins": [
+    {
+      "world": "pilote-meubles",
+      "name": "Rémi",
+      "part": "inventory and shipping coordinator",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D10",
+        "D14",
+        "D16"
+      ]
+    }
+  ],
+  "title": "The blank line on packing slip B24",
+  "trigger": "The library expects 24 tables in one delivery. The shop can pack 23 while table 17 awaits its release.",
+  "finish": "A signed receipt accounts for tags 01–16 in the main hall and 17–24 on the mezzanine, including table 17.",
+  "measure": "Number of missing, repeated or misrouted tags when the 24 entries are checked by room.",
+  "why": "The clerk can keep a packing slip useful while one line is open and catch a room mix-up before dispatch.",
+  "boundary": "Keep the slip in draft until all 24 tags are cleared. Share room assignments with the library and keep repair photos at the shop.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M09",
+      "actor": "Shipping and receiving clerk",
+      "place": "Orgo · Shipping → B24",
+      "action": "Gather the room list, packing records and release status under the library order.",
+      "proof": "B24 file with 24 assigned tags and one open release",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "Shipping and receiving clerk",
+      "place": "Orgo · B24 → Draft slip",
+      "action": "List 16 packed tables for the hall and seven for the mezzanine. Leave line 17 open.",
+      "proof": "Draft for 23 packed units with a gap at 17",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Library coordinator",
+      "place": "Konnaxion · Library → Delivery calendar",
+      "action": "Confirm one dock appointment for both rooms against the complete order.",
+      "proof": "Single booking for all 24 tables from 8 to 9 am",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M35",
+      "actor": "Quality inspector",
+      "place": "Orgo · B24 → Release 17",
+      "action": "Check the signed reinspection result and send the release for tag 17 to shipping.",
+      "proof": "Table 17 release tied to B24 and plan B",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M23",
+      "actor": "Shipping and receiving clerk",
+      "place": "Orgo · B24 → Final slip",
+      "action": "Add 17, match every tag to its room and assign both groups to the one booking.",
+      "proof": "Final slip lists 16 hall and eight mezzanine tags exactly once",
+      "needs": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Shipping and receiving clerk",
+      "place": "Konnaxion · B24 → Receipt by room",
+      "action": "Obtain the library’s signed counts by room and verify tag 17 on the mezzanine list.",
+      "proof": "Signed receipt matches all 24 tags in their assigned rooms",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "A hall label appears on table 17",
+    "pattern": "M42",
+    "actor": "Shipping and receiving clerk",
+    "place": "Orgo · B24 → Room labels",
+    "action": "Compare the printed label with the approved room list and final slip.",
+    "proof": "Corrected label for 17 matches the mezzanine entry",
+    "recovery": "Replace the wrong label and repeat both room counts with the library coordinator before signing."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "W071",
+  "role": "Truck driver",
+  "roleFr": "Conducteur de camion",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": true,
+  "groupFr": "Transport et production",
+  "missionFr": "Confirmer la livraison au nouveau quai",
+  "origins": [],
+  "title": "Dock 4 replaces Dock 2",
+  "trigger": "A dock change arrives after departure. At a scheduled stop, the driver finds Dock 2 on the manifest and Dock 4 in a message.",
+  "finish": "Receiving signs for the shipment at Dock 4 and dispatch sees one completed booking under the original load number.",
+  "measure": "Minutes from the driver’s query to a confirmed replacement dock and appointment.",
+  "why": "The driver sees which booking is actually on the trip sheet and can catch a change that never reached dispatch.",
+  "boundary": "Handle the change at the scheduled stop. Keep movement instructions with the carrier and dock access details in the trip file.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Truck driver",
+      "place": "Kor · Trip sheet → Dock query",
+      "action": "Flag the two dock numbers against load L71 and request confirmation from dispatch.",
+      "proof": "Trip query links L71 to the conflicting dock entries",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Receiving clerk",
+      "place": "Orgo · Dock calendar → L71",
+      "action": "Check the new dock assignment and appointment time against the receiving register.",
+      "proof": "Dock 4 booking for L71 confirmed by receiving",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M23",
+      "actor": "Transport dispatcher",
+      "place": "Orgo · Loads → Booking references",
+      "action": "Match the original Dock 2 reservation to the load and identify its reference.",
+      "proof": "Old booking reference tied to the same load",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M43",
+      "actor": "Transport dispatcher",
+      "place": "Orgo · L71 → Dock amendment",
+      "action": "Replace the old booking with the confirmed Dock 4 slot and issue one amended trip sheet.",
+      "proof": "Dock 2 entry withdrawn and one active Dock 4 appointment",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Truck driver",
+      "place": "Kor · Trip sheet → Amended booking",
+      "action": "Read back the load number, new dock and time to dispatch from the updated sheet.",
+      "proof": "Dispatch acknowledgement of the driver’s Dock 4 details",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Truck driver",
+      "place": "Orgo · L71 → Delivery receipt",
+      "action": "Obtain the receiving clerk’s dated receipt and match its dock and load number to L71.",
+      "proof": "Signed Dock 4 receipt linked to the amended trip",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The mobile copy still shows Dock 2",
+    "pattern": "M45",
+    "actor": "Truck driver",
+    "place": "Kor · Trip sheet → Offline copy",
+    "action": "Compare the stored trip revision with the amendment confirmed by dispatch.",
+    "proof": "One current trip sheet with the confirmed dock and time",
+    "recovery": "Refresh the trip from dispatch, retain earlier trip notes and verify the new booking again."
+  }
+}

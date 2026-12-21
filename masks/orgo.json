@@ -1,0 +1,158 @@
+[
+  [
+    "today",
+    "Today",
+    "work:read",
+    "The work that needs your attention now."
+  ],
+  [
+    "workrooms",
+    "Workrooms",
+    "work:read",
+    "Shared operational context for coordinated work."
+  ],
+  [
+    "intake",
+    "Intake",
+    "signals:read",
+    "Understand what arrived and route it into context."
+  ],
+  [
+    "team",
+    "Team",
+    "work:read",
+    "Assignments, load, blockers, and team attention."
+  ],
+  [
+    "situation",
+    "Situation",
+    "work:read",
+    "A shared operational picture across active work."
+  ],
+  [
+    "processes",
+    "Processes",
+    "workflows:read",
+    "External waits, decisions, and retries."
+  ],
+  [
+    "identity",
+    "Access",
+    "identity:manage",
+    "Accounts, roles, and tokens."
+  ],
+  [
+    "maintenance",
+    "Maintenance",
+    "maintenance:read",
+    "Assets and maintenance schedule."
+  ],
+  [
+    "hr",
+    "Human Resources",
+    "hr:read",
+    "Confidential cases and follow-up."
+  ],
+  [
+    "education",
+    "Education",
+    "education:read",
+    "Groups, members, and support."
+  ],
+  [
+    "communications",
+    "Messages",
+    "notifications:write",
+    "Templates and deliveries."
+  ],
+  [
+    "system",
+    "System Operations",
+    "system:manage",
+    "Workers, queues, and retries."
+  ],
+  [
+    "offline",
+    "Offline",
+    "sync:write",
+    "Local commands and synchronization."
+  ],
+  [
+    "routing",
+    "Routing",
+    "routing:read",
+    "Work distribution."
+  ],
+  [
+    "reports",
+    "Reports",
+    "insights:read",
+    "Exports of visible work."
+  ],
+  [
+    "cases",
+    "Cases",
+    "work:read",
+    "Technical Case collection. Use Workrooms for ordinary coordination."
+  ],
+  [
+    "tasks",
+    "Tasks",
+    "work:read",
+    "Technical Task collection. Actions are presented in Workrooms."
+  ],
+  [
+    "my-work",
+    "My Work",
+    "work:read",
+    "Tasks assigned to you."
+  ],
+  [
+    "signals",
+    "Signals",
+    "signals:read",
+    "Technical accepted-input collection. Use Intake for ordinary triage."
+  ],
+  [
+    "workflows",
+    "Workflows",
+    "workflows:read",
+    "Published rules and immutable versions."
+  ],
+  [
+    "people",
+    "People",
+    "people:read",
+    "People in your organization."
+  ],
+  [
+    "insights",
+    "Insights",
+    "insights:read",
+    "A view of the operational situation."
+  ],
+  [
+    "audit",
+    "Audit",
+    "audit:read",
+    "Accepted operations and their actors."
+  ],
+  [
+    "integrations",
+    "Integrations",
+    "integrations:read",
+    "External requests and their receipts."
+  ],
+  [
+    "settings",
+    "Settings",
+    "config:read",
+    "Default values for your organization."
+  ],
+  [
+    "notifications",
+    "Notifications",
+    "notifications:read",
+    "Messages addressed to you."
+  ]
+]

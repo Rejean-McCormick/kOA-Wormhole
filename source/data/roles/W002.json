@@ -1,0 +1,110 @@
+{
+  "id": "W002",
+  "role": "Parent or guardian",
+  "roleFr": "Parent ou tuteur",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": true,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Préparer le retour en classe après une absence",
+  "origins": [
+    {
+      "world": "ksm-ekole",
+      "name": "Sophie",
+      "part": "parent",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06"
+      ]
+    },
+    {
+      "world": "ksm-recipes",
+      "name": "Marc",
+      "part": "parent",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D06"
+      ]
+    }
+  ],
+  "title": "A day away from the B12 bakery",
+  "trigger": "A pupil misses the day the class moves the bakery door. The family needs the new B12 drawing for catch-up.",
+  "finish": "The family opens the current plan and the pupil can point to the first task on returning to class.",
+  "measure": "Count how many times the family has to ask for the current drawing or the next task.",
+  "why": "A parent can check which materials the child can actually open at home.",
+  "boundary": "The teacher receives the date and learning request. Keep family circumstances out of the class feed and shared plan.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Parent or guardian",
+      "place": "Ékole · Family → B12 absence",
+      "action": "Send the date privately and ask for the revised bakery plan and one catch-up task.",
+      "proof": "Private request linked to lesson B12",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M16",
+      "actor": "Class teacher",
+      "place": "Ékole · B12 workshop → Plan B",
+      "action": "Mark the moved door and save the drawing used by the class.",
+      "proof": "Plan B with the new doorway outlined",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M14",
+      "actor": "Parent or guardian",
+      "place": "Ékole · Family → Sharing preview",
+      "action": "Check that the class preview shows only the task status.",
+      "proof": "Preview free of absence details",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M49",
+      "actor": "Class teacher",
+      "place": "Ékole · B12 → Family copy",
+      "action": "Share Plan B and a prompt to trace the route from the square to the new door.",
+      "proof": "Family link containing the drawing and prompt",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Parent or guardian",
+      "place": "Ékole · Family copy → Return note",
+      "action": "Open the link with the child and record where the child will start the route.",
+      "proof": "Child’s starting point marked on Plan B",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The family link opens a blank page",
+    "pattern": "M24",
+    "actor": "Class teacher",
+    "place": "Ékole · B12 → Paper copy",
+    "action": "Check the print preview for the doorway and prompt on the same page.",
+    "proof": "Readable one-page copy of Plan B",
+    "recovery": "Send the checked sheet through the family folder and confirm it reached home."
+  }
+}

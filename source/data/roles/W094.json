@@ -1,0 +1,100 @@
+{
+  "id": "W094",
+  "role": "Software developer",
+  "roleFr": "Développeur logiciel",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Conserver un filtre de recherche sur la deuxième page",
+  "origins": [],
+  "title": "The filter that forgot page two",
+  "trigger": "A reviewer cannot repeat a catalogue test after a work break. The selected library branch vanishes on page two of a search.",
+  "finish": "A reviewer repeats the same two-page search on the saved version and confirms that both pages show only the selected branch.",
+  "measure": "Minutes a reviewer needs to repeat the search from the saved work note without asking the developer for details.",
+  "why": "The developer can preserve the exact search and sample data that made a fleeting defect visible.",
+  "boundary": "Work on a local sample catalogue with fictional entries. Keep patron searches and live library records out of the review.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M31",
+      "actor": "Software developer",
+      "place": "Orgo · Catalogue change → Saved work",
+      "action": "Reopen the interrupted change and match its revision to the last recorded failing search.",
+      "proof": "A saved revision and the query that lost the branch on page two",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M08",
+      "actor": "Product lead",
+      "place": "Orgo · Catalogue change → Reader behaviour",
+      "action": "Specify how the branch should persist between pages and when clearing it restores all results.",
+      "proof": "Checks cover navigation and a deliberate reset",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M15",
+      "actor": "Software developer",
+      "place": "Orgo · Catalogue change → Sample catalogue",
+      "action": "Prepare three sample pages with two branches and save a fixed title order.",
+      "proof": "A repeatable sample has enough titles per branch for two pages",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Software developer",
+      "place": "Orgo · Catalogue change → Review build",
+      "action": "Carry the branch into page links, preserve the reset option and submit a numbered build.",
+      "proof": "A build links the change, sample and expected search results",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Reviewer",
+      "place": "Orgo · Review build → Repeat search",
+      "action": "Try the saved search, page forward and back, then clear the branch and check all results.",
+      "proof": "A dated run shows filtered pages and both branches after reset",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M58",
+      "actor": "Software developer",
+      "place": "Kristal · Catalogue notes → Review record",
+      "action": "Save the starting revision, reviewed build, query, sample and reviewer’s result together.",
+      "proof": "One review record opens all inputs and the independent result",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "Readers use the back button too",
+    "pattern": "M55",
+    "actor": "Product lead",
+    "place": "Orgo · Reader feedback → Navigation",
+    "action": "Ask a reader to demonstrate the return trip and record the expected branch on page one.",
+    "proof": "The page change test includes the reader’s return path",
+    "recovery": "Repeat the walk-through on the sample catalogue and agree on a return example with the reviewer."
+  }
+}

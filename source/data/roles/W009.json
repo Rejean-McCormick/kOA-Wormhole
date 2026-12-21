@@ -1,0 +1,100 @@
+{
+  "id": "W009",
+  "role": "Job seeker",
+  "roleFr": "Personne en recherche d’emploi",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Faire valoir trois réparations dans une candidature",
+  "origins": [],
+  "title": "Three repairs for a portfolio",
+  "trigger": "A library volunteer applying for a wardrobe assistant job wants to show three bag repairs from a mending session.",
+  "finish": "The applicant receives a submission receipt and can see exactly which repair evidence went with the application.",
+  "measure": "Count skill claims in the submitted application that lack a matching work sample or witness note.",
+  "why": "The applicant can explain which parts of a shared repair were their own work.",
+  "boundary": "Use a fictional vacancy. Exclude patron names, unrelated volunteer shifts and photographs without permission.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "Job seeker",
+      "place": "Kor · Job search → Wardrobe post",
+      "action": "Select the requested skill in hand stitching and identify three matching repairs.",
+      "proof": "Vacancy reference and three repair numbers",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Volunteer coordinator",
+      "place": "EkoH · Mending log → Witness note",
+      "action": "Check the shift log and describe the stitches the applicant personally completed.",
+      "proof": "Witness note linked to all three repairs",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M14",
+      "actor": "Job seeker",
+      "place": "EkoH · Samples → Sharing preview",
+      "action": "Select approved close-ups and remove patron tags from the application view.",
+      "proof": "Three labelled samples with no patron details",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M09",
+      "actor": "Job seeker",
+      "place": "Kor · Application → Attachments",
+      "action": "Match the witness note to the samples and describe the contribution in one sentence.",
+      "proof": "Application preview with three traceable examples",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Job seeker",
+      "place": "Kor · Application → Review and send",
+      "action": "Check the recipient and release the selected packet to the simulated vacancy.",
+      "proof": "Approved attachment list and submission reference",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Hiring coordinator",
+      "place": "Orgo · Applications → Receipt",
+      "action": "Return a receipt listing the vacancy and the attachments received.",
+      "proof": "Receipt visible in the applicant’s file",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A repair has two contributors",
+    "pattern": "M23",
+    "actor": "Volunteer coordinator",
+    "place": "EkoH · Witness note → Shared repair",
+    "action": "Match the seam and the replacement handle to the people who worked on them.",
+    "proof": "Separate credits for the seam and handle",
+    "recovery": "Ask both contributors to check the revised note and omit any disputed claim."
+  }
+}

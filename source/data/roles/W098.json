@@ -1,0 +1,99 @@
+{
+  "id": "W098",
+  "role": "Bank customer adviser",
+  "roleFr": "Conseiller bancaire",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Éliminer un rendez-vous en double à la succursale",
+  "origins": [],
+  "title": "One branch visit, two reminders",
+  "trigger": "A customer receives reminders for Tuesday morning and Thursday afternoon after moving a single branch appointment.",
+  "finish": "The customer sees only Thursday’s visit and the branch has released Tuesday’s slot.",
+  "measure": "Count unwanted reminders still queued after the customer confirms the appointment.",
+  "why": "The adviser can check the customer’s intent before a clerk releases a slot someone still needs.",
+  "boundary": "Simulate scheduling only. Use appointment references and times. Leave account details and financial decisions outside the exercise.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Bank customer adviser",
+      "place": "Orgo · Branch visits → Reminder query",
+      "action": "Record the two booking references and ask how many visits the customer intended.",
+      "proof": "One requested visit with two reminder references",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M04",
+      "actor": "Booking clerk",
+      "place": "Orgo · Branch calendar → Change history",
+      "action": "Trace the Tuesday and Thursday references to the same rescheduling request.",
+      "proof": "One change record connecting the two visits",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M07",
+      "actor": "Bank customer adviser",
+      "place": "Orgo · Reminder query → Customer reply",
+      "action": "Ask the customer to confirm keeping Thursday and releasing Tuesday.",
+      "proof": "Private reply naming the visit to keep and the slot to release",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M19",
+      "actor": "Booking clerk",
+      "place": "Orgo · Branch calendar → Tuesday",
+      "action": "Release Tuesday’s slot under the confirmed request and retain its change history.",
+      "proof": "Tuesday available again with Thursday still reserved",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Bank customer adviser",
+      "place": "Orgo · Branch visits → Reminder queue",
+      "action": "Remove the Tuesday reminder and verify one active notice against the Thursday booking.",
+      "proof": "Single queued notice with the correct branch, day and time",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Customer",
+      "place": "Kor · My visits → Confirmation",
+      "action": "Open the updated schedule and confirm that only the Thursday visit appears.",
+      "proof": "Customer acknowledgement tied to the Thursday reference",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The booking desk goes offline",
+    "pattern": "M45",
+    "actor": "Booking clerk",
+    "place": "Orgo · Branch calendar → Offline notes",
+    "action": "Compare the handwritten change log with the live calendar once the desk reconnects.",
+    "proof": "One pending release for Tuesday and no later change to Thursday",
+    "recovery": "Set aside any conflicting entry and have the adviser reconfirm the latest choice before releasing a slot."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "W030",
+  "role": "Interpreter",
+  "roleFr": "Interprète",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Faire concorder le message audio et le trajet imprimé",
+  "origins": [
+    {
+      "world": "ksm-police-ops",
+      "name": "Inès",
+      "part": "interpreter",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06"
+      ]
+    },
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Élise",
+      "part": "language reviewer and interpreter",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D10"
+      ]
+    }
+  ],
+  "title": "The voice still says East",
+  "trigger": "Trip V26 now leaves from West door O1 at 5 pm. The printed itinerary changed, but the saved Innu-aimun recording still says East.",
+  "finish": "The traveller plays the corrected audio offline and identifies the same door and time as the printed itinerary.",
+  "measure": "Count replays and requests for help before the traveller can identify the revised pickup point.",
+  "why": "The interpreter can catch a mismatch between the local way of describing a landmark and the words on a map.",
+  "boundary": "Use simulated directions and the traveller’s preferred language variety. Keep the trip purpose out of the recording.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Interpreter",
+      "place": "Kor · Trip V26 → Audio review",
+      "action": "Flag the old East recording and pause its use while the pickup details are checked.",
+      "proof": "Outdated audio linked to the V26 correction",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Travel coordinator",
+      "place": "HospitalOps · V26 → Carrier reply",
+      "action": "Confirm West door O1 and 5 pm from the carrier’s dated reply.",
+      "proof": "Confirmed pickup details for itinerary P2",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M01",
+      "actor": "Traveller",
+      "place": "Kor · V26 → Listening preferences",
+      "action": "Specify the preferred language variety and a familiar landmark near the door.",
+      "proof": "Traveller’s wording for the landmark and language preference",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M24",
+      "actor": "Interpreter",
+      "place": "Kor · Itinerary P2 → Audio draft",
+      "action": "Record the revised time, door and landmark in the requested variety of Innu-aimun.",
+      "proof": "P2 audio draft paired with the printed itinerary",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Language reviewer",
+      "place": "Orgo · Language review → P2",
+      "action": "Compare the full recording with P2 and confirm the door, time and landmark.",
+      "proof": "Second review of the matching text and recording",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M37",
+      "actor": "Interpreter",
+      "place": "Kor · V26 → Saved itinerary",
+      "action": "Ask the traveller to play P2 offline and describe where and when to meet the driver.",
+      "proof": "Traveller identifies West door O1 and 5 pm from saved audio",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The phone stores two tracks called P2",
+    "pattern": "M04",
+    "actor": "Interpreter",
+    "place": "Kor · Saved audio → Track details",
+    "action": "Match the saved track’s revision and duration to the reviewed audio.",
+    "proof": "Saved track matches the reviewed P2 revision",
+    "recovery": "Replace the stale local copy and repeat the check without a connection."
+  }
+}

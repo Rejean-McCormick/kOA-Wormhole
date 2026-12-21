@@ -1,0 +1,114 @@
+{
+  "id": "W040",
+  "role": "Judge",
+  "roleFr": "Juge",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Faire concorder les avis privés et le calendrier d’audience",
+  "origins": [],
+  "title": "The hearing that appears twice",
+  "trigger": "A fictional hearing moves to the afternoon. The registry’s draft public calendar still includes the morning entry.",
+  "finish": "The private notices and public calendar agree on one afternoon slot. The registry records the replies and removes the stale listing.",
+  "measure": "Minutes between confirmation of the revised schedule and verification of a single correct public entry.",
+  "why": "The judge can confirm exactly which sitting has moved so the registry can update one entry without disturbing the rest of the calendar.",
+  "boundary": "Simulate scheduling only. The public listing uses a fictional reference, time and room. Recipient names and replies stay with the registry.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Judge",
+      "place": "Orgo · Sitting calendar → H27",
+      "action": "Match the affected sitting to its reference and original time in the draft calendar.",
+      "proof": "H27 linked to the original morning slot",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Calendar clerk",
+      "place": "Orgo · Courtrooms → Afternoon availability",
+      "action": "Reserve the proposed room and confirm that the new afternoon slot is free.",
+      "proof": "Room 4 held for H27 at 2 pm",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Registry clerk",
+      "place": "Orgo · H27 → Notice list",
+      "action": "Assemble the private distribution list and locate every public entry for H27.",
+      "proof": "Restricted recipient list and public entry references",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M35",
+      "actor": "Judge",
+      "place": "Orgo · H27 → Schedule confirmation",
+      "action": "Confirm the revised room and time for H27 and identify the morning slot it replaces.",
+      "proof": "Dated change record for H27 in room 4 at 2 pm",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M47",
+      "actor": "Registry clerk",
+      "place": "Orgo · H27 → Private notices",
+      "action": "Send the confirmed change to the listed recipients and track their replies privately.",
+      "proof": "Acknowledgements tied to the revised H27 time and room",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Calendar clerk",
+      "place": "Konnaxion · Public calendar → H27",
+      "action": "Replace the morning entry and check the afternoon listing from the public calendar.",
+      "proof": "One public H27 listing with the revised time and room",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M32",
+      "actor": "Judge",
+      "place": "Orgo · Sitting calendar → Change review",
+      "action": "Compare the registry’s receipt summary and public entry with the confirmed schedule.",
+      "proof": "One matching slot and a complete private receipt summary",
+      "needs": [
+        "D05",
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D07",
+    "title": "The printable calendar keeps the morning slot",
+    "pattern": "M42",
+    "actor": "Calendar clerk",
+    "place": "Konnaxion · Calendar → Print view",
+    "action": "Regenerate the public print view from the revised calendar and search for H27.",
+    "proof": "One matching H27 entry on screen and on paper",
+    "recovery": "Remove the stale print link, rebuild the calendar copy and repeat the search."
+  }
+}

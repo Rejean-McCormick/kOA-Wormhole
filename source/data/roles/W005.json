@@ -1,0 +1,88 @@
+{
+  "id": "W005",
+  "role": "Homeowner",
+  "roleFr": "Propriétaire occupant",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Comparer deux soumissions à partir du même plan",
+  "origins": [],
+  "title": "Do both quotes include the shelves?",
+  "trigger": "Two contractors describe the same alcove renovation differently. One quote mentions shelving and the other says built-ins.",
+  "finish": "The homeowner has two dated replies against one drawing and can identify every inclusion and exclusion.",
+  "measure": "Count scope items that still need clarification after both replies arrive.",
+  "why": "The homeowner knows which details would change how the finished alcove is used.",
+  "boundary": "Compare the work described. Keep each firm’s quote private and leave any purchase decision outside this exercise.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "Homeowner",
+      "place": "Kor · Alcove → Scope sheet",
+      "action": "List three shelves, a lower cupboard and removal of the existing bookcase.",
+      "proof": "Numbered scope sheet with a dated sketch",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M52",
+      "actor": "First contractor",
+      "place": "Orgo · Enquiries → Shelf quote",
+      "action": "Mark each line included or excluded and identify the shelf finish.",
+      "proof": "First reply tied to the sketch date",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M52",
+      "actor": "Second contractor",
+      "place": "Orgo · Enquiries → Built-in quote",
+      "action": "Break out the built-ins by line and state who removes the bookcase.",
+      "proof": "Second reply covering all scope lines",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Homeowner",
+      "place": "Kor · Alcove → Comparison grid",
+      "action": "Pair the replies by line number and flag any differences in finish or removal.",
+      "proof": "Two columns matched to the same drawing",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M06",
+      "actor": "Homeowner",
+      "place": "Kor · Comparison grid → Review",
+      "action": "Verify every inclusion and exclusion against its source before saving the comparison.",
+      "proof": "Reviewed grid linked to both dated replies",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "One reply uses the two-shelf sketch",
+    "pattern": "M42",
+    "actor": "First contractor",
+    "place": "Orgo · Shelf quote → Drawing revision",
+    "action": "Reissue the first reply against the three-shelf sketch.",
+    "proof": "Replacement reply citing the current drawing",
+    "recovery": "Ask for a fresh copy of the sketch and repeat the line review before comparing quotes."
+  }
+}

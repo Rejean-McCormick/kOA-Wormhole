@@ -1,0 +1,99 @@
+{
+  "id": "W026",
+  "role": "Medical receptionist",
+  "roleFr": "Réceptionniste médical",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Modifier la bonne réservation malgré deux noms identiques",
+  "origins": [],
+  "title": "Two bookings under the same surname",
+  "trigger": "A caller wants to move a morning appointment. Two people with the same surname have bookings ten minutes apart.",
+  "finish": "The caller confirms the new appointment and a second check shows the neighbouring booking is unchanged.",
+  "measure": "Count returns to the full appointment list after the clerk identifies the right booking.",
+  "why": "The receptionist can keep a rescheduling request attached to one appointment through every calendar change.",
+  "boundary": "Use invented booking codes and dates. Keep the other person’s name and time out of the caller’s view.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Medical receptionist",
+      "place": "Orgo · Reception → Change requests",
+      "action": "Record the preferred afternoon and the booking reference supplied by the caller.",
+      "proof": "One change request quoting booking A46",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M04",
+      "actor": "Medical receptionist",
+      "place": "HospitalOps · Appointments → A46",
+      "action": "Match the booking code and original date before selecting a calendar entry.",
+      "proof": "One matching appointment with its original slot",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Scheduling clerk",
+      "place": "HospitalOps · A46 → Afternoon slots",
+      "action": "Hold an afternoon opening while keeping the original booking reserved.",
+      "proof": "Temporary hold linked only to A46",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M07",
+      "actor": "Caller",
+      "place": "Kor · My bookings → A46 offer",
+      "action": "Check the proposed time and agree to move the appointment.",
+      "proof": "Accepted afternoon offer for A46",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M42",
+      "actor": "Medical receptionist",
+      "place": "HospitalOps · A46 → Calendar update",
+      "action": "Apply the move and ask the scheduling desk to check the adjacent entry.",
+      "proof": "Updated A46 receipt with the former slot released",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M32",
+      "actor": "Scheduling clerk",
+      "place": "HospitalOps · Change log → A46",
+      "action": "Compare both calendar entries and verify the caller’s receipt against the new time.",
+      "proof": "Only A46 changed and its receipt matches the agreed slot",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D03",
+    "title": "The afternoon spans two sites",
+    "pattern": "M13",
+    "actor": "Scheduling clerk",
+    "place": "HospitalOps · Site list → Afternoon slots",
+    "action": "Check the requested site against the building code on the proposed opening.",
+    "proof": "Proposed slot and original booking share a site code",
+    "recovery": "Release the wrong-site hold and find an opening at the requested site."
+  }
+}

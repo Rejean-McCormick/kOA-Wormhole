@@ -1,0 +1,144 @@
+{
+  "id": "W011",
+  "role": "Primary school pupil, age 8",
+  "roleFr": "Élève de 8 ans",
+  "group": "Education and learning",
+  "audience": "Everyday life",
+  "starter": true,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Déplacer ma rampe pour rejoindre la porte de la boulangerie",
+  "origins": [
+    {
+      "world": "ksm-ekole",
+      "name": "Émile",
+      "part": "eight-year-old student",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D10"
+      ]
+    },
+    {
+      "world": "ksm-ekole",
+      "name": "Amira",
+      "part": "student in class",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04"
+      ]
+    },
+    {
+      "world": "ksm-ekole",
+      "name": "Lou",
+      "part": "student in class",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D08",
+        "D11"
+      ]
+    },
+    {
+      "world": "ksm-math-atlas",
+      "name": "Léa",
+      "part": "early reader",
+      "kind": "related",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D08"
+      ]
+    }
+  ],
+  "title": "My ramp points at a wall",
+  "trigger": "Back in class after a day away, an eight-year-old finds that the door has moved in the B12 model bakery.",
+  "finish": "A classmate follows the pupil’s new ramp from the town square to the bakery counter with a paper basket.",
+  "measure": "Count the hints a classmate needs to reach the counter on the pupil’s new drawing.",
+  "why": "The child who drew the ramp can show where the old path stops making sense.",
+  "boundary": "Keep the exercise in the classroom model. Share the drawing with classmates and leave the reason for the absence private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M31",
+      "actor": "Primary school pupil, age 8",
+      "place": "Ékole · My town → B12",
+      "action": "Find my ramp on yesterday’s drawing and point to where it ends.",
+      "proof": "Old ramp marked on the bakery drawing",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Classmate",
+      "place": "Ékole · B12 → New door",
+      "action": "Circle the new doorway beside the counter on the class plan.",
+      "proof": "New door circled on Plan B",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M06",
+      "actor": "Primary school pupil, age 8",
+      "place": "Ékole · B12 → Two drawings",
+      "action": "Put the drawings side by side and show why my basket meets a wall.",
+      "proof": "Old path and new door shown together",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Primary school pupil, age 8",
+      "place": "Ékole · My town → New ramp",
+      "action": "Draw a path from the square up my ramp and through the new door.",
+      "proof": "New path ending at the counter",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Classmate",
+      "place": "Ékole · B12 → Basket trip",
+      "action": "Move the paper basket along the new path and mark any place it gets stuck.",
+      "proof": "Basket reaches the counter without a hint",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M56",
+      "actor": "Primary school pupil, age 8",
+      "place": "Ékole · My town → Show my work",
+      "action": "Tell the class what I moved and show where the basket goes now.",
+      "proof": "Pupil’s explanation beside the tested drawing",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The new path hides behind the counter",
+    "pattern": "M20",
+    "actor": "Primary school pupil, age 8",
+    "place": "Ékole · B12 → Paper trial",
+    "action": "Try my path with a paper door and counter before my classmate takes a turn.",
+    "proof": "Paper path visible from the door to the counter",
+    "recovery": "Move my path around the paper counter and draw it again on Plan B."
+  }
+}

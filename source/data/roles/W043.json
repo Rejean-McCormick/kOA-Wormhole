@@ -1,0 +1,100 @@
+{
+  "id": "W043",
+  "role": "Cashier",
+  "roleFr": "Caissier",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": true,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Corriger un écart entre le prix affiché et le prix lu à la caisse",
+  "origins": [],
+  "title": "The notebook with two prices",
+  "trigger": "A customer points out that a striped notebook rings up at a different price from the shelf label.",
+  "finish": "The corrected receipt shows the approved amount for one notebook and the next scan agrees.",
+  "measure": "Minutes from the customer’s question to a successful test scan.",
+  "why": "The cashier can catch the mismatch while the item, the customer and the original scan are still together.",
+  "boundary": "Use the store’s designated reviewer for the price decision. Keep the customer’s payment details out of the shelf report.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Cashier",
+      "place": "Orgo · Checkout → Item query",
+      "action": "Pause the notebook line and capture its barcode and scanned amount.",
+      "proof": "Open query linked to one receipt line",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Floor associate",
+      "place": "Orgo · Item query → Shelf label",
+      "action": "Match the barcode and offer dates to the label under the striped notebooks.",
+      "proof": "Dated label image for the same barcode",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M35",
+      "actor": "Shift lead",
+      "place": "Orgo · Item query → Review",
+      "action": "Review both amounts and record the approved price for this item.",
+      "proof": "Price decision with reviewer and barcode",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Cashier",
+      "place": "Orgo · Checkout → Suspended line",
+      "action": "Apply the approved correction once and show the revised line to the customer.",
+      "proof": "Receipt showing one notebook at the approved price",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M22",
+      "actor": "Shift lead",
+      "place": "Orgo · Price file → Change log",
+      "action": "Record the corresponding update to the store’s price file.",
+      "proof": "Change entry for the striped notebook",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Cashier",
+      "place": "Orgo · Test scan → Item query",
+      "action": "Compare a fresh test scan with the revised receipt before closing the query.",
+      "proof": "Matching amounts on test scan and receipt",
+      "needs": [
+        "D04",
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D03",
+    "title": "Two editions share the cover",
+    "pattern": "M04",
+    "actor": "Floor associate",
+    "place": "Orgo · Shelf label → Edition codes",
+    "action": "Compare the page count and edition code with the item at checkout.",
+    "proof": "Photo of the correct edition and its label",
+    "recovery": "Replace the mismatched image and submit the matching label for review."
+  }
+}

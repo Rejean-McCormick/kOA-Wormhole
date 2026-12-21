@@ -1,0 +1,114 @@
+{
+  "id": "W077",
+  "role": "Automotive mechanic",
+  "roleFr": "Mécanicien automobile",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Distinguer le dossier du jour de l’ancien accusé de réception et signaler l’annexe manquante",
+  "origins": [
+    {
+      "world": "ksm-vehicle-diagnostics",
+      "name": "Éric",
+      "part": "mechanic",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D04",
+        "D06",
+        "D08"
+      ]
+    }
+  ],
+  "title": "Yesterday’s acknowledgement",
+  "trigger": "The garage receives a new report for vehicle file D27. A record marked “request received” looks useful until its date comes into view.",
+  "finish": "The customer gets an explanation based on today’s session and a follow-up time for the missing documentation.",
+  "measure": "Number of observations from another session cited as current in the review file.",
+  "why": "The mechanic can keep a useful historical clue without letting it answer a question about a different visit.",
+  "boundary": "Use fictional observations only. The assignment covers a record review and customer update. It authorizes no repair or purchase.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Automotive mechanic",
+      "place": "Orgo · D27 → Today’s request",
+      "action": "Match the model and report time to session S8 and locate the first observation O1.",
+      "proof": "Today’s request linked to O1 in S8",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Automotive mechanic",
+      "place": "Kristal · D27 → Existing evidence",
+      "action": "Check the original date and request number on acknowledgement O2.",
+      "proof": "O2 retained as history from yesterday’s session S7",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Service adviser",
+      "place": "Orgo · D27 → Session records",
+      "action": "Collect today’s records under their original request numbers and preserve their dates.",
+      "proof": "S8 packet includes the newly filed acknowledgement O3",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Automotive mechanic",
+      "place": "Orgo · D27 → Observation comparison",
+      "action": "Match O3 to O1 by model, session and request ID and record what remains unknown.",
+      "proof": "O1 and O3 match in S8 and the cause remains open",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Review mechanic",
+      "place": "Orgo · D27 → Record review",
+      "action": "Verify the session match and identify the missing appendix for the customer update.",
+      "proof": "Second review confirms the match and names the missing file",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M52",
+      "actor": "Automotive mechanic",
+      "place": "Kor · D27 → Customer reply",
+      "action": "Explain which record applies today and promise a noon update on the appendix.",
+      "proof": "Saved reply includes the open question and noon callback",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "Two visits share the same date",
+    "pattern": "M04",
+    "actor": "Automotive mechanic",
+    "place": "Orgo · D27 → Request IDs",
+    "action": "Compare both visit references with the original S8 request before citing O3.",
+    "proof": "One visit ID links the original request and acknowledgement",
+    "recovery": "Ask the adviser for the source receipt and keep the observation unassigned until the ID matches."
+  }
+}

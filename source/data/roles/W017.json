@@ -1,0 +1,87 @@
+{
+  "id": "W017",
+  "role": "Early childhood educator",
+  "roleFr": "Éducateur de la petite enfance",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Vérifier une autorisation de départ valable un seul vendredi",
+  "origins": [],
+  "title": "A different pickup on Friday",
+  "trigger": "A family requests a one-day pickup change for Friday. The usual arrangement should resume on Monday.",
+  "finish": "The closing educator can find Friday’s approved change and the regular schedule returns on Monday.",
+  "measure": "Check how many outdated pickup entries remain visible on the next regular attendance day.",
+  "why": "The educator who greets the family can carry a one-day change through a shift handoff without making it permanent.",
+  "boundary": "Use fictional records and the centre’s simulated approval process. Keep names and contact details off the shared activity board.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Early childhood educator",
+      "place": "Orgo · Family messages → Friday pickup",
+      "action": "Record the family’s request for Friday only and refer it to the centre lead.",
+      "proof": "Dated request with a one-day scope",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M35",
+      "actor": "Centre lead",
+      "place": "Orgo · Pickup review → Friday",
+      "action": "Review the request through the centre’s approval process and record its scope.",
+      "proof": "Approval linked to Friday’s attendance record",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M16",
+      "actor": "Early childhood educator",
+      "place": "Orgo · Attendance → Daily note",
+      "action": "Attach the approved change to Friday and retain the regular weekly entry.",
+      "proof": "Friday note with an end date and unchanged weekly entry",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M27",
+      "actor": "Closing educator",
+      "place": "Orgo · My shift → Pickup changes",
+      "action": "Open the Friday note and confirm the approved arrangement with the outgoing educator.",
+      "proof": "Shift acknowledgement referencing Friday only",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M54",
+      "actor": "Early childhood educator",
+      "place": "Orgo · Monday attendance → Review",
+      "action": "Check that Monday shows the regular entry and the Friday note has expired.",
+      "proof": "Monday preview matched to the regular schedule",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D03",
+    "title": "The family narrows the pickup window",
+    "pattern": "M43",
+    "actor": "Centre lead",
+    "place": "Orgo · Pickup review → Revised hours",
+    "action": "Review the new time window with the family and revise Friday’s approval.",
+    "proof": "Revised Friday approval with the shorter window",
+    "recovery": "Ask the family to confirm the exact hours and replace the earlier approval before the shift changes."
+  }
+}

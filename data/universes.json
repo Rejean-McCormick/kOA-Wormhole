@@ -1,0 +1,323 @@
+[
+  {
+    "id": "cuba-2026",
+    "title": "Cuba 2026 — Simulation civique",
+    "version": "0.3.0",
+    "worlds": [
+      [
+        "cuba-koali-offline",
+        "Cuba 2026 — Koali Offline"
+      ]
+    ]
+  },
+  {
+    "id": "fakeplant",
+    "title": "FakePlant — organisation industrielle",
+    "version": "1.0.1",
+    "worlds": [
+      [
+        "fp-electromecanique-informatique",
+        "électromécanique et informatique"
+      ],
+      [
+        "fp-administration",
+        "Administration"
+      ],
+      [
+        "fp-direction-management-hr",
+        "Direction, Management et HR"
+      ],
+      [
+        "fp-vente-pr-marketing",
+        "Vente, PR, marketing"
+      ],
+      [
+        "fp-activites-sociales",
+        "Activités sociales"
+      ],
+      [
+        "fp-espace-discussion",
+        "Espace discussion"
+      ]
+    ]
+  },
+  {
+    "id": "koali-scenario-mosaic",
+    "title": "Koali Scenario Mosaic — 13 Worlds",
+    "version": "0.5.0",
+    "worlds": [
+      [
+        "ksm-roadworks",
+        "Le chantier routier adaptatif"
+      ],
+      [
+        "ksm-ekole",
+        "École primaire — une enfance sans exclusion"
+      ],
+      [
+        "ksm-ekole-secondary",
+        "École secondaire — des talents complémentaires"
+      ],
+      [
+        "ksm-university",
+        "Université agile — apprendre, rechercher, contribuer"
+      ],
+      [
+        "ksm-police-ops",
+        "PoliceOps — un policier mieux informé"
+      ],
+      [
+        "ksm-hospital-ops",
+        "HospitalOps — un hôpital qui parle ma langue"
+      ],
+      [
+        "ksm-health-continuity",
+        "MediKristal — une médecine augmentée par la connaissance"
+      ],
+      [
+        "ksm-credentials",
+        "EkoH — mes compétences deviennent utiles"
+      ],
+      [
+        "ksm-vehicle-diagnostics",
+        "VehiculeDiag — comprendre avant de remplacer"
+      ],
+      [
+        "ksm-recipes",
+        "Kristal Recipes — un atlas culinaire vivant"
+      ],
+      [
+        "ksm-math-atlas",
+        "Kristal Math — du jeune autodidacte à l’Université Laval"
+      ],
+      [
+        "ksm-news-evidence",
+        "Journalisme — une information qui conserve ses racines"
+      ],
+      [
+        "ksm-jeremie",
+        "Jérémie — dix minutes de liberté"
+      ]
+    ]
+  },
+  {
+    "id": "konvergence-koali",
+    "title": "Konvergence Koali — kOA Genesis Universe",
+    "version": "1.0.1",
+    "worlds": [
+      [
+        "desjardins",
+        "Desjardins — Finance coopérative"
+      ],
+      [
+        "kristal-farms",
+        "Kristal Farms — Infrastructure et communautés"
+      ],
+      [
+        "tech-development",
+        "Développement technologique — kOA/Koali/Konnaxion"
+      ],
+      [
+        "amusement-kreative",
+        "Amusement / Kreative — Art, jeu et mythologie"
+      ],
+      [
+        "orgo-internal-ops",
+        "Orgo — Coordination logistique interne"
+      ],
+      [
+        "orgo-events",
+        "Orgo — Coordination des événements"
+      ],
+      [
+        "uckk",
+        "UCKK — Univers-Cité King Klown"
+      ],
+      [
+        "media-network",
+        "Réseau de plateformes — Visite guidée des traces"
+      ],
+      [
+        "member-thomas-antoine",
+        "World personnel — Thomas / Antoine"
+      ],
+      [
+        "member-simon",
+        "World personnel — Simon"
+      ],
+      [
+        "member-jeremie",
+        "World personnel — Jérémie"
+      ],
+      [
+        "member-aida",
+        "World personnel — Aïda"
+      ],
+      [
+        "member-elias",
+        "World personnel — Elias"
+      ]
+    ]
+  },
+  {
+    "id": "kristal-farms",
+    "title": "Kristal Farms",
+    "version": "0.5.0",
+    "worlds": [
+      [
+        "kf-fr-ovhcloud",
+        "Kristal Farms — Étude internationale 01 — OVHcloud"
+      ],
+      [
+        "kf-nl-nebius",
+        "Kristal Farms — Étude internationale 02 — Nebius"
+      ],
+      [
+        "kf-uk-nscale",
+        "Kristal Farms — Étude internationale 03 — Nscale"
+      ],
+      [
+        "kf-kr-sk-telecom",
+        "Kristal Farms — Étude internationale 04 — SK Telecom"
+      ],
+      [
+        "kf-kr-naver-cloud",
+        "Kristal Farms — Étude internationale 05 — NAVER Cloud"
+      ],
+      [
+        "kf-jp-sakura-internet",
+        "Kristal Farms — Étude internationale 06 — Sakura Internet"
+      ],
+      [
+        "kf-jp-kddi",
+        "Kristal Farms — Étude internationale 07 — KDDI"
+      ],
+      [
+        "kf-de-t-systems",
+        "Kristal Farms — Étude internationale 08 — Deutsche Telekom / T-Systems"
+      ],
+      [
+        "kf-fr-scaleway",
+        "Kristal Farms — Étude internationale 09 — Scaleway / iliad"
+      ],
+      [
+        "kf-ch-infomaniak",
+        "Kristal Farms — Étude internationale 10 — Infomaniak"
+      ],
+      [
+        "kf-ch-exoscale",
+        "Kristal Farms — Étude internationale 11 — Exoscale"
+      ]
+    ]
+  },
+  {
+    "id": "levis",
+    "title": "Ville de Lévis",
+    "version": "0.5.0",
+    "worlds": [
+      [
+        "levis-direction-generale",
+        "Ville de Lévis — Direction générale"
+      ],
+      [
+        "levis-capital-humain",
+        "Ville de Lévis — Gestion du capital humain"
+      ],
+      [
+        "levis-finances",
+        "Ville de Lévis — Finances et trésorerie"
+      ],
+      [
+        "levis-developpement-economique",
+        "Ville de Lévis — Développement économique et promotion"
+      ],
+      [
+        "levis-environnement",
+        "Ville de Lévis — Environnement"
+      ],
+      [
+        "levis-genie",
+        "Ville de Lévis — Génie"
+      ],
+      [
+        "levis-urbanisme",
+        "Ville de Lévis — Urbanisme"
+      ],
+      [
+        "levis-mobilite",
+        "Ville de Lévis — Transports et mobilité durable"
+      ],
+      [
+        "levis-securite-civile",
+        "Ville de Lévis — Bureau de la sécurité civile"
+      ],
+      [
+        "levis-police",
+        "Ville de Lévis — Service de police"
+      ],
+      [
+        "levis-incendie",
+        "Ville de Lévis — Sécurité incendie"
+      ],
+      [
+        "levis-approvisionnement-immobilier",
+        "Ville de Lévis — Approvisionnement et gestion immobilière"
+      ],
+      [
+        "levis-affaires-juridiques-greffe",
+        "Ville de Lévis — Affaires juridiques et greffe"
+      ],
+      [
+        "levis-entretien-infrastructures",
+        "Ville de Lévis — Entretien des infrastructures"
+      ],
+      [
+        "levis-vie-communautaire",
+        "Ville de Lévis — Vie communautaire"
+      ],
+      [
+        "levis-communications-citoyens",
+        "Ville de Lévis — Communications et interaction citoyenne"
+      ],
+      [
+        "levis-ti-transformation",
+        "Ville de Lévis — Technologies de l’information et transformation numérique"
+      ]
+    ]
+  },
+  {
+    "id": "unesco",
+    "title": "UNESCO",
+    "version": "1.5.0",
+    "worlds": [
+      [
+        "unesco-commons",
+        "UNESCO Commons"
+      ],
+      [
+        "unesco-education",
+        "UNESCO — Education"
+      ],
+      [
+        "unesco-science-planet",
+        "UNESCO — Science & Planet"
+      ],
+      [
+        "unesco-ocean",
+        "UNESCO — Ocean"
+      ],
+      [
+        "unesco-culture-heritage",
+        "UNESCO — Culture & Heritage"
+      ],
+      [
+        "unesco-humanity-society",
+        "UNESCO — Humanity & Society"
+      ],
+      [
+        "unesco-information-digital",
+        "UNESCO — Information & Digital Society"
+      ]
+    ]
+  }
+]

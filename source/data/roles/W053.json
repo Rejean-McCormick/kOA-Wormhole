@@ -1,0 +1,100 @@
+{
+  "id": "W053",
+  "role": "Bookkeeper",
+  "roleFr": "Teneur de livres",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Distinguer une facture en double d’une version corrigée",
+  "origins": [],
+  "title": "One carton, two invoice copies",
+  "trigger": "Two invoices for a carton of book cloth appear in the review queue. The bindery recalls a single delivery.",
+  "finish": "The reviewer can trace both invoice copies to one receipt and find a single item pending review.",
+  "measure": "Number of review items left for the same invoice and receiving reference.",
+  "why": "The bookkeeper can connect two different submission routes to the same physical delivery.",
+  "boundary": "Use sample records for this exercise. The duplicate review leaves payments and accounting entries untouched.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Bookkeeper",
+      "place": "Orgo · Invoice inbox → Suspected pair",
+      "action": "Compare supplier names, invoice numbers and order lines on both files.",
+      "proof": "Two file references for the same order line",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Receiving clerk",
+      "place": "Orgo · Bindery → Delivery log",
+      "action": "Find the signed record for the carton and check for a second delivery.",
+      "proof": "One carton received under one receipt number",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Bookkeeper",
+      "place": "Orgo · Invoice inbox → Submission history",
+      "action": "Trace each attachment to its source email or supplier portal submission.",
+      "proof": "Two submission routes carrying the same invoice",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Bookkeeper",
+      "place": "Orgo · Invoice comparison → Receiving",
+      "action": "Match both copies to the receipt by supplier, order line and quantity.",
+      "proof": "One documented match with both source files",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Review lead",
+      "place": "Orgo · Duplicate review → Second check",
+      "action": "Independently check the match and confirm which copy to retain in the queue.",
+      "proof": "Reviewed duplicate finding and selected file",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M41",
+      "actor": "Bookkeeper",
+      "place": "Orgo · Invoice inbox → Linked copies",
+      "action": "Set the duplicate aside, preserve its link and count active review items.",
+      "proof": "One item awaiting review and one linked copy",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "One file carries a revision mark",
+    "pattern": "M28",
+    "actor": "Bookkeeper",
+    "place": "Orgo · Duplicate review → Supplier query",
+    "action": "Ask the issuer whether the mark changes the contents of the invoice.",
+    "proof": "Issuer’s written explanation of the revision",
+    "recovery": "If the content changed, separate the versions and send them for a fresh review before any duplicate finding."
+  }
+}

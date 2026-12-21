@@ -1,0 +1,111 @@
+{
+  "id": "W070",
+  "role": "Architect",
+  "roleFr": "Architecte",
+  "group": "Construction and buildings",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Harmoniser le numéro du local sur le plan et dans le tableau des portes",
+  "origins": [
+    {
+      "world": "pilote-meubles",
+      "name": "Noé",
+      "part": "furniture drafter",
+      "kind": "related",
+      "step": "D02",
+      "decisions": [
+        "D02"
+      ]
+    }
+  ],
+  "title": "Two room numbers for one doorway",
+  "trigger": "The floor plan calls the archive room 204. The door schedule calls it 204A, and both sheets are in the issue queue.",
+  "finish": "The project team opens one approved drawing set with the same room number on the plan and the door schedule.",
+  "measure": "Number of conflicting room references per issued set during the final cross-check.",
+  "why": "The architect can trace a single naming decision through sheets maintained by different teams.",
+  "boundary": "Use approved project records for this document exercise. Issuing a drawing set requires the designated reviewer’s sign-off.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Architect",
+      "place": "Orgo · Issue queue → Room conflict",
+      "action": "Flag the plan and door schedule together and suspend their release.",
+      "proof": "Issue record with both sheet IDs and room labels",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Document coordinator",
+      "place": "Kristal · Project register → Room names",
+      "action": "Find the signed room list and confirm the archive entry and issue date.",
+      "proof": "Dated room list identifies the archive as 204A",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M23",
+      "actor": "Architect",
+      "place": "Orgo · Sheet index → Archive",
+      "action": "Match the archive doorway across sheets and list every occurrence of 204 and 204A.",
+      "proof": "Cross-reference showing the affected sheets and rows",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Architect",
+      "place": "Orgo · Archive query → Revised set",
+      "action": "Reconcile the sheets against the signed list and resubmit them together for review.",
+      "proof": "Revised set with 204A on the plan and schedule",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Review architect",
+      "place": "Orgo · Issue approvals → Archive",
+      "action": "Check both references and sign the release for the exact set reviewed.",
+      "proof": "Signed approval naming the revised set and sheets",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Architect",
+      "place": "Kristal · Issued drawings → Project team",
+      "action": "Publish the approved set and open both sheets from the team’s distribution link.",
+      "proof": "Team link opens both approved sheets showing 204A",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "Another edit arrives after sign-off",
+    "pattern": "M33",
+    "actor": "Review architect",
+    "place": "Orgo · Issue approvals → Late edits",
+    "action": "Compare the queued files with the approved set and identify any new changes.",
+    "proof": "Release signature covers the exact files in the queue",
+    "recovery": "Remove the late draft from the issue queue and send it through a separate review."
+  }
+}

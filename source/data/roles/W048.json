@@ -1,0 +1,87 @@
+{
+  "id": "W048",
+  "role": "Hotel front desk clerk",
+  "roleFr": "Réceptionniste d’hôtel",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Remplacer une chambre en vérifiant l’espace de circulation",
+  "origins": [],
+  "title": "A room with the right clearances",
+  "trigger": "The booked room is unavailable on arrival. The guest needs room for a mobility device beside the bed.",
+  "finish": "The guest checks the replacement room, accepts it and receives a key for that room alone.",
+  "measure": "Minutes from arrival to the guest’s acceptance of a suitable room.",
+  "why": "The front desk clerk can compare the guest’s actual needs with a room someone has checked in person.",
+  "boundary": "Ask which features matter for this stay. Keep the guest’s explanation in a private conversation and share only the requested features.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Hotel front desk clerk",
+      "place": "Orgo · Arrivals → Room features",
+      "action": "Ask the guest which side of the bed needs clear space and how much.",
+      "proof": "Guest-confirmed clearance request",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M06",
+      "actor": "Hotel front desk clerk",
+      "place": "Orgo · Room inventory → Alternatives",
+      "action": "Find an available room with the requested layout for the full stay.",
+      "proof": "Candidate room and available dates",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Housekeeping lead",
+      "place": "Orgo · Room check → Bedside space",
+      "action": "Check the actual layout and measure the clear space on the requested side.",
+      "proof": "Dated measurement and a room-ready note",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M07",
+      "actor": "Hotel front desk clerk",
+      "place": "Orgo · Arrival desk → Room offer",
+      "action": "Show the measurement, offer a viewing and record the guest’s decision.",
+      "proof": "Guest approval of the inspected replacement",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M49",
+      "actor": "Hotel front desk clerk",
+      "place": "Orgo · Room assignment → Key desk",
+      "action": "Move the stay to the accepted room and confirm the issued key matches it.",
+      "proof": "One active assignment and matching key receipt",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A rollaway changes the measured space",
+    "pattern": "M42",
+    "actor": "Housekeeping lead",
+    "place": "Orgo · Room check → Furnishings",
+    "action": "Check whether the extra bed can be removed before presenting the room.",
+    "proof": "Updated room layout with verified clearance",
+    "recovery": "Remove the unused rollaway if authorized and measure again, or request another room inspection."
+  }
+}

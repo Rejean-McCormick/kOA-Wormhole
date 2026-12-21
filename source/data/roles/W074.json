@@ -1,0 +1,122 @@
+{
+  "id": "W074",
+  "role": "Transport dispatcher",
+  "roleFr": "Répartiteur de transport",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Confirmer le trajet de retour après un changement de navette",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Paul",
+      "part": "transport agent",
+      "kind": "related",
+      "step": "D03",
+      "decisions": [
+        "D03"
+      ]
+    }
+  ],
+  "title": "The return leg of V26",
+  "trigger": "The outbound leg of V26 is complete. A delay rules out the 3 pm return shuttle from East Pavilion door E2.",
+  "finish": "The traveller confirms arrival home after the replacement trip from West Pavilion door O1. V26 retains both legs.",
+  "measure": "Minutes from the missed connection report to the traveller’s confirmation of the replacement pickup.",
+  "why": "The dispatcher can replace one leg without losing the outbound record or leaving two return bookings active.",
+  "boundary": "Share times, pickup points and language preferences only with the people arranging the trip. Omit appointment details.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Transport dispatcher",
+      "place": "Orgo · V26 → Trip legs",
+      "action": "Match the delay notice to the open return leg and retain the outbound receipt.",
+      "proof": "V26 shows outbound complete and return pending",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Carrier coordinator",
+      "place": "Orgo · Return options → V26",
+      "action": "Hold the available 5 pm car at West Pavilion door O1 pending the traveller’s reply.",
+      "proof": "Provisional car booking at O1 with a reply deadline",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M07",
+      "actor": "Transport dispatcher",
+      "place": "Kor · V26 → Return choice",
+      "action": "Present the held option and obtain the traveller’s agreement to change the pickup.",
+      "proof": "Dated agreement for 5 pm at O1",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M43",
+      "actor": "Transport dispatcher",
+      "place": "Orgo · V26 → Carrier register",
+      "action": "Confirm the car with the carrier and retire the 3 pm shuttle booking for V26.",
+      "proof": "One active return booking and the cancellation receipt",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M24",
+      "actor": "Language liaison",
+      "place": "Kor · V26 → Notice P2",
+      "action": "Arrange review of the new Innu-aimun text and audio and check the time and door in both.",
+      "proof": "Reviewed text and audio agree on 5 pm at O1",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M37",
+      "actor": "Traveller",
+      "place": "Kor · My trips → V26 return",
+      "action": "Replay P2 and confirm the pickup details with the dispatcher.",
+      "proof": "Traveller acknowledgement of O1 and the new time",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M59",
+      "actor": "Transport dispatcher",
+      "place": "Orgo · V26 → Arrival",
+      "action": "Match the traveller’s arrival confirmation to the replacement leg and close V26.",
+      "proof": "Outbound receipt and confirmed arrival home under V26",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The saved recording still says E2",
+    "pattern": "M45",
+    "actor": "Language liaison",
+    "place": "Kor · V26 → Saved audio",
+    "action": "Compare the recording saved on the traveller’s device with the reviewed P2 notice.",
+    "proof": "Offline playback and text both identify O1 at 5 pm",
+    "recovery": "Replace the older recording with the reviewed copy and ask the traveller to replay it offline."
+  }
+}

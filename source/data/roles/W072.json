@@ -1,0 +1,99 @@
+{
+  "id": "W072",
+  "role": "Delivery courier",
+  "roleFr": "Livreur",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Replanifier la remise d’un colis à un commerce fermé",
+  "origins": [],
+  "title": "The locked print shop",
+  "trigger": "The courier arrives during the listed delivery window. The print shop is locked and the parcel requires a signature.",
+  "finish": "The shop signs for the same parcel at a rescheduled visit. The tracking history accounts for it between attempts.",
+  "measure": "Minutes between the failed attempt and the shop’s acceptance of a second delivery window.",
+  "why": "The courier can document where the parcel went after the first attempt and which person finally accepted it.",
+  "boundary": "Keep the parcel in documented custody until handoff. Public tracking omits contact details and the recipient’s signature.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Delivery courier",
+      "place": "Kor · My route → Print shop",
+      "action": "Record the parcel ID, attempt time and closed counter in the delivery log.",
+      "proof": "Dated attempt with signature still outstanding",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M39",
+      "actor": "Delivery courier",
+      "place": "Orgo · Route returns → Parcel hold",
+      "action": "Register the parcel at the depot and obtain a custody receipt for the next attempt.",
+      "proof": "Depot receipt for the parcel pending redelivery",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M01",
+      "actor": "Delivery coordinator",
+      "place": "Orgo · Failed attempts → Shop callback",
+      "action": "Ask the shop to name an available receiving contact and a staffed delivery window.",
+      "proof": "Confirmed shop hours and authorized receiving contact",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M10",
+      "actor": "Delivery courier",
+      "place": "Orgo · Redelivery → Route booking",
+      "action": "Reserve the agreed window against the original parcel and send the booking to the shop.",
+      "proof": "Accepted second appointment under the same tracking ID",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M31",
+      "actor": "Delivery courier",
+      "place": "Kor · My route → Second attempt",
+      "action": "Match the depot release to the held parcel and reopen the original delivery record.",
+      "proof": "Custody log links the depot release to attempt two",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Shop receiver",
+      "place": "Orgo · Print shop → Parcel receipt",
+      "action": "Check the parcel ID and give the courier a signed, dated receipt for the second visit.",
+      "proof": "Signed receipt completes the original tracking history",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The usual receiver has left for the day",
+    "pattern": "M13",
+    "actor": "Delivery courier",
+    "place": "Orgo · Redelivery → Recipient check",
+    "action": "Check whether the substitute appears on the shop’s authorized recipient list.",
+    "proof": "Verified recipient recorded against the pending handoff",
+    "recovery": "Ask the coordinator to verify the substitute with the shop or register a new hold and return appointment."
+  }
+}

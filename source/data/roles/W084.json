@@ -1,0 +1,112 @@
+{
+  "id": "W084",
+  "role": "Artist",
+  "roleFr": "Artiste",
+  "group": "Culture and community",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Rétablir le contexte d’une vidéo de sept secondes",
+  "origins": [
+    {
+      "world": "ksm-jeremie",
+      "name": "Jérémie Lemoine",
+      "part": "artist",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06",
+        "D08"
+      ]
+    }
+  ],
+  "title": "Seven seconds without the request",
+  "trigger": "A clip starts as an officer introduces a dance. The artist’s request for the introduction falls just outside the seven-second cut.",
+  "finish": "The public edit includes the artist’s request and agreed credit. The original recording stays with its contributor.",
+  "measure": "Seconds a viewer needs to find who proposed the introduction when starting from the short clip.",
+  "why": "The artist can identify the missing exchange and decide how much of their account to share.",
+  "boundary": "Keep the full recording in the review space. Limit release to the agreed edit and credit. An introduction conveys no wider permission.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M46",
+      "actor": "Artist",
+      "place": "Konnaxion · Dance clip → Context request",
+      "action": "Flag the cut and explain what was said just before the introduction.",
+      "proof": "A request links the seven-second clip to the missing exchange",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Videographer",
+      "place": "Kreative · Recording → Source sequence",
+      "action": "Match the first frame to the original and locate the request immediately before it.",
+      "proof": "One continuous excerpt spans the request and introduction",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M03",
+      "actor": "Artist",
+      "place": "Kor · My contribution → Credit",
+      "action": "Supply the preferred credit and define where the proposed edit may appear.",
+      "proof": "A credit line and a single proposed publication venue",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M20",
+      "actor": "Video editor",
+      "place": "Kreative · Dance clip → Review cut",
+      "action": "Prepare a preview with the exchange in order and the credit in view.",
+      "proof": "A numbered cut opens with the artist’s request",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M07",
+      "actor": "Artist",
+      "place": "Kor · My contribution → Preview",
+      "action": "Watch the cut and confirm the exact wording, venue and extent of the artist’s consent.",
+      "proof": "A response links the artist’s agreement to that cut and venue",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Video editor",
+      "place": "Konnaxion · Dance clip → Context",
+      "action": "Verify contributor permission and post the agreed cut beside the short clip.",
+      "proof": "A public link opens the approved exchange with its credit",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The subtitles cover the speaker label",
+    "pattern": "M24",
+    "actor": "Video editor",
+    "place": "Kreative · Review cut → Subtitles",
+    "action": "Move the subtitles clear of the speaker label and replay on a small screen.",
+    "proof": "Both the speaker and the request are legible throughout",
+    "recovery": "Split the caption into shorter lines and send a new preview for review."
+  }
+}

@@ -1,0 +1,5 @@
+# Four-branch mark
+
+`koali-mark.svg` is the unmodified [Koali Scenario Mosaic web mark](https://github.com/Rejean-McCormick/Koali-Scenario-Mosaic/blob/cedb255aa7d4f0361ccfd788705bf400f0b3c2cb/public/brand/koali-mark.svg). Its original viewBox is 209 × 92 and its fill is #1e6864. The Git blob is `95e696fecbd72587b367323b745439c2b33d548a`. See the [brand guide](https://github.com/Rejean-McCormick/Koali-Scenario-Mosaic/blob/cedb255aa7d4f0361ccfd788705bf400f0b3c2cb/docs/39_Koali_BRAND_IDENTITY.md).
+
+The same mark appears in [Orgo](https://github.com/Rejean-McCormick/Orgo/blob/117d7e99b1014243e94a25ddec7d13f77afa1708/apps/web/public/logo_k.svg), [Ekole](https://github.com/Rejean-McCormick/Ekole/blob/af623745dd4badb6cc7c8febfe4a5e69fd440263/enseignant-app/brand-logo.svg) and [Klinik](https://github.com/Rejean-McCormick/Klinik/blob/07dad2cc83656d97c820f11ef18b4db60dad022b/frontend/assets/logo-k.svg). Preserve the existing image in each product. [Konnaxion](https://github.com/Rejean-McCormick/Konnaxion/blob/860e0d1e50d0b9d233177dfb8fbdbae5b69a6d58/frontend/components/layout-components/LogoTitle.tsx) uses a separate LogoK.svg file and a suite home link.

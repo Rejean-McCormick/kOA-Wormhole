@@ -1,0 +1,115 @@
+{
+  "id": "W047",
+  "role": "Cook",
+  "roleFr": "Cuisinier",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Documenter un essai de substitution pour l’atlas de recettes",
+  "origins": [
+    {
+      "world": "ksm-recipes",
+      "name": "Louise",
+      "part": "cook",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D03",
+        "D05",
+        "D08",
+        "D10"
+      ]
+    }
+  ],
+  "title": "A pear trial for the recipe atlas",
+  "trigger": "The recipe atlas has an apple slaw and no notes on pears. The kitchen has enough fruit for a side-by-side trial.",
+  "finish": "A reader can trace one attributed texture observation to both samples and the unchanged original recipe.",
+  "measure": "Number of sample details a second cook must ask for before repeating the comparison.",
+  "why": "The cook can keep the portions and bowls alike so tasters can describe the effect of changing the fruit.",
+  "boundary": "Share the approved tasting excerpt and trial conditions. Keep personal restrictions private and limit claims to this comparison.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M16",
+      "actor": "Cook",
+      "place": "Kristal Recipes · Apple slaw → Trial",
+      "action": "Link a trial to the current recipe and fix equal fruit weights and serving sizes.",
+      "proof": "Dated recipe reference and two equal portions",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M15",
+      "actor": "Kitchen assistant",
+      "place": "Orgo · Prep bench → Tasting bowls",
+      "action": "Set out matching bowls with separate labels for apple and pear.",
+      "proof": "Two labelled bowls of the same size",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Cook",
+      "place": "Kristal Recipes · Trial → Ingredients",
+      "action": "Confirm the fruit on hand and the kitchen’s clearance for both samples.",
+      "proof": "Both samples cleared for this tasting",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M20",
+      "actor": "Cook",
+      "place": "Orgo · Prep bench → Sample pair",
+      "action": "Make one bowl with each fruit and record the weights and serving time.",
+      "proof": "Two sample records differing only in fruit",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M55",
+      "actor": "Taster",
+      "place": "Kor · Tasting notes → Approved excerpt",
+      "action": "Compare the crunch of both samples and approve one observation for sharing.",
+      "proof": "Approved texture note and chosen credit",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Cook",
+      "place": "Kristal Recipes · Atlas → Trial notes",
+      "action": "Post the approved excerpt and verify the links to both samples and the source.",
+      "proof": "Attributed trial note linked to the unchanged recipe",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "One bowl sat longer before tasting",
+    "pattern": "M32",
+    "actor": "Cook",
+    "place": "Orgo · Sample pair → Serving times",
+    "action": "Compare the time each sample waited before it reached the taster.",
+    "proof": "Matched waiting times on the replacement pair",
+    "recovery": "Prepare a new pair together and set the earlier samples aside from this comparison."
+  }
+}

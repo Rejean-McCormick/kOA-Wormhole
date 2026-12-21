@@ -1,0 +1,100 @@
+{
+  "id": "W044",
+  "role": "Shelf stocker",
+  "roleFr": "Commis à la mise en rayon",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Retrouver six tasses sans doubler le stock",
+  "origins": [],
+  "title": "Six mugs hiding at the end of the aisle",
+  "trigger": "The stock screen shows six speckled mugs in aisle four. The shelf is bare.",
+  "finish": "A second stocker can locate all six mugs and the inventory still totals six.",
+  "measure": "Time from opening the item record to finding the mugs on display.",
+  "why": "The shelf stocker can see temporary displays that the permanent aisle map misses.",
+  "boundary": "A location change leaves the quantity on hand unchanged. Send any actual shortfall to inventory control for review.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Shelf stocker",
+      "place": "Orgo · Aisle four → Shelf count",
+      "action": "Scan the shelf tag and record the empty facing for the speckled mug.",
+      "proof": "Zero mugs at the tagged shelf position",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Display coordinator",
+      "place": "Orgo · Promotions → Display moves",
+      "action": "Find the move slip for the weekend display near the tills.",
+      "proof": "Slip showing six mugs moved from aisle four",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Stockroom clerk",
+      "place": "Orgo · Back room → Overflow bins",
+      "action": "Check reserve bins for the same mug code and record the count.",
+      "proof": "Zero matching mugs in reserve",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Shelf stocker",
+      "place": "Orgo · Display → Location count",
+      "action": "Count the display and reconcile shelf, reserve and display totals with the slip.",
+      "proof": "Six on display and six in total",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M42",
+      "actor": "Shelf stocker",
+      "place": "Orgo · Item record → Temporary location",
+      "action": "Add the display location and its removal date while retaining the home shelf.",
+      "proof": "One stock record with two named locations",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M32",
+      "actor": "Stockroom clerk",
+      "place": "Orgo · Item search → Locate mugs",
+      "action": "Start from the corrected record and find the six mugs without asking for directions.",
+      "proof": "Timed lookup ending at the correct display",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The display moved again",
+    "pattern": "M31",
+    "actor": "Shelf stocker",
+    "place": "Orgo · Display → Latest moves",
+    "action": "Check for moves recorded since the display count.",
+    "proof": "Current display and latest count time",
+    "recovery": "Recount at the new location and replace the stale location note before saving."
+  }
+}

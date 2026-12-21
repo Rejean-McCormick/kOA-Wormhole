@@ -1,0 +1,88 @@
+{
+  "id": "W022",
+  "role": "Family physician",
+  "roleFr": "Médecin de famille",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Confirmer le suivi d’une demande de consultation sans réponse",
+  "origins": [],
+  "title": "The referral with no return call",
+  "trigger": "A patient has a referral receipt for the hearing clinic but cannot tell which office will call about a booking.",
+  "finish": "The patient identifies the booking contact and date for the next call. The family practice has a named follow-up owner.",
+  "measure": "Days from the referral receipt to the patient confirming who will call and when.",
+  "why": "The family physician can connect an intake receipt to a follow-up commitment the patient can check.",
+  "boundary": "Use the referral number for scheduling. Keep the reason for referral in the restricted record.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Family physician",
+      "place": "Klinik · Referrals → H62",
+      "action": "Match the patient’s receipt to the clinic and the date on referral H62.",
+      "proof": "H62 linked to the hearing clinic receipt",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M26",
+      "actor": "Intake coordinator",
+      "place": "Orgo · Hearing clinic → Intake",
+      "action": "Confirm receipt of H62 and name the booking desk and its next call date.",
+      "proof": "Intake acknowledgement with booking desk and call date",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M07",
+      "actor": "Patient",
+      "place": "Kor · H62 → Contact options",
+      "action": "Choose a private callback channel and confirm whether a message may be left.",
+      "proof": "Callback choice and permission recorded for H62",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Family physician",
+      "place": "Klinik · H62 → Follow-up",
+      "action": "Agree on the call date with intake and name the practice contact if the call is missed.",
+      "proof": "Call plan with a practice contact and permitted channel",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Patient",
+      "place": "Kor · My referrals → H62",
+      "action": "Read back who will call, when to expect it and whom to contact if the call is missed.",
+      "proof": "Patient confirmation of both contacts and the expected date",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The booking desk moved",
+    "pattern": "M38",
+    "actor": "Intake coordinator",
+    "place": "Orgo · Clinic directory → Call routing",
+    "action": "Check the extension on the receipt against the current desk directory.",
+    "proof": "Working extension verified by the booking desk",
+    "recovery": "Request the desk’s current extension and replace the old one on the call plan."
+  }
+}

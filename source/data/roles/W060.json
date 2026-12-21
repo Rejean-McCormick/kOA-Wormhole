@@ -1,0 +1,112 @@
+{
+  "id": "W060",
+  "role": "Procurement officer",
+  "roleFr": "Agent d’approvisionnement",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Comparer des offres après une précision tardive sur les quantités",
+  "origins": [
+    {
+      "world": "pilote-meubles",
+      "name": "Claire",
+      "part": "library furnishings coordinator",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07",
+        "D17"
+      ]
+    }
+  ],
+  "title": "A late question about carton sizes",
+  "trigger": "A supplier clarifies its carton size after the comparison sheet for library folders has gone to the review panel.",
+  "finish": "The panel receives a traceable comparison showing the original submissions and how the late note was handled.",
+  "measure": "Number of comparison rows the panel cannot trace to an accepted source.",
+  "why": "The procurement officer can reveal when suppliers use the same term for different quantities of folders.",
+  "boundary": "This simulation ends at panel review. Keep submissions separate and refer decisions about late material to the authorized chair.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M16",
+      "actor": "Procurement officer",
+      "place": "Orgo · Folder request → Original responses",
+      "action": "Preserve the submitted versions and the comparison sheet the panel first received.",
+      "proof": "Dated baseline with a reference for each supplier",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Procurement officer",
+      "place": "Orgo · Supplier messages → Late note",
+      "action": "Match the note to the supplier’s carton line and record its arrival time.",
+      "proof": "Timestamped note linked to one original line",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M35",
+      "actor": "Panel chair",
+      "place": "Orgo · Panel review → Clarification",
+      "action": "Record whether the late clarification may enter the comparison and on what terms.",
+      "proof": "Written direction on use of the late note",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M06",
+      "actor": "Procurement officer",
+      "place": "Orgo · Comparison → Pack quantities",
+      "action": "Compare folders per carton using permitted sources and flag any unknown quantities.",
+      "proof": "Source-linked quantities with unresolved cells marked",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Panel reviewer",
+      "place": "Orgo · Comparison → Independent check",
+      "action": "Recreate each carton quantity and verify how the chair’s direction was applied.",
+      "proof": "Checked rows and documented treatment of the late note",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M25",
+      "actor": "Procurement officer",
+      "place": "Orgo · Panel packet → Version history",
+      "action": "Send the checked comparison with the original sheet and obtain the panel’s receipt.",
+      "proof": "Panel acknowledgement of the linked versions",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "A supplier uses packs inside cartons",
+    "pattern": "M32",
+    "actor": "Procurement officer",
+    "place": "Orgo · Comparison → Unit definitions",
+    "action": "Look for both packs per carton and folders per pack in the accepted submission.",
+    "proof": "Source for both factors or an explicit unknown",
+    "recovery": "Rebuild the carton quantity from both recorded factors or mark it unresolved and return the row for review."
+  }
+}

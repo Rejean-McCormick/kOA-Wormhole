@@ -1,0 +1,410 @@
+{
+  "id": "pilote-meubles",
+  "number": 14,
+  "title": "Table 17 waits its turn",
+  "domain": "Furniture making and municipal procurement",
+  "hook": "The shop has 23 ash tables ready to pack. A scratch runs across the last tabletop. When Maude arrives for the evening shift, how will she find table 17 and know who can clear it for delivery?",
+  "start": "The Battures municipal library has ordered 24 reading tables. Claire lays a paper cutout of an open atlas on plan A. The lamp cord crosses the page. She asks the shop to move the cable opening on all 24 tables.",
+  "finish": "Claire counts 16 tables in the main hall and 8 on the mezzanine. She opens her atlas on table 17. The cord runs behind the lamp. Back at the shop, Anaïs finds the signed receipt and the inspection record for table 17 under the same order.",
+  "discussion": "If the truck arrives while Maude is refinishing table 17, what can Rémi prepare? Whose decision does he still need before the whole order can leave?",
+  "measure": "At shift change, time how long it takes to find the approved plan and the next table number. Count the records opened and the questions asked of the outgoing shift. Check that table 01 counts once and that the shipping list excludes table 17 until it passes reinspection.",
+  "systems": [
+    "Orgo",
+    "Konnaxion"
+  ],
+  "roles": [
+    {
+      "name": "Anaïs",
+      "role": "shop project manager",
+      "entry": "Orgo · Orders → B24. Match the municipal purchase order to Claire’s request.",
+      "limit": "Set up the order lines and close the order after acceptance. Claire signs for the library.",
+      "resume": "B24 → Order lines. Check room totals and unresolved issues."
+    },
+    {
+      "name": "Noé",
+      "role": "furniture drafter",
+      "entry": "Orgo · B24 → Plans. Open Claire’s annotated sketch.",
+      "limit": "Revise the drawing and explain the change. Claire approves the new version.",
+      "resume": "Plans → Compare A and B. Find the chair symbol and the request that prompted the change."
+    },
+    {
+      "name": "Rémi",
+      "role": "inventory and shipping coordinator",
+      "entry": "Orgo · B24 → Reservations. Check how many ash tops are available.",
+      "limit": "Reserve materials, pack cleared tables and arrange delivery. Judith releases tables held for rework.",
+      "resume": "Shipping → B24. Check the packing list by room and the loading dock booking."
+    },
+    {
+      "name": "Claire",
+      "role": "library furnishings coordinator",
+      "entry": "Konnaxion · Battures Library → Order B24. Review the drawing from the reader’s seat.",
+      "limit": "Approve the plan, accept the first table and sign for delivery. Shift notes stay in the shop.",
+      "resume": "B24 → My decisions. Find the approved plan, the photo of table 01 and the rooms to check."
+    },
+    {
+      "name": "Éloi",
+      "role": "day shift cabinetmaker",
+      "entry": "Orgo · My shift → B24. Check the drawing and the first assigned number.",
+      "limit": "Build the first table and the approved run. Claire accepts table 01 after Judith inspects it.",
+      "resume": "My shift → Handoff. Check the last finished table and Maude’s acknowledgement."
+    },
+    {
+      "name": "Judith",
+      "role": "quality inspector",
+      "entry": "Orgo · Inspections → B24. Compare the first table with the drawing and finish sample.",
+      "limit": "Accept or hold individual tables and inspect repairs. Refer drawing changes to Noé.",
+      "resume": "Inspections → Open issues. Review table 17 with the first inspection record and the new photo."
+    },
+    {
+      "name": "Maude",
+      "role": "evening shift cabinetmaker",
+      "entry": "Orgo · Handoffs → B24. Check the last tag with Éloi.",
+      "limit": "Take over the remaining work and return repaired pieces to Judith for inspection.",
+      "resume": "My shift → Rework. Find the table, the reported defect and the person waiting for a response."
+    }
+  ],
+  "steps": [
+    {
+      "id": "D01",
+      "stage": "T0",
+      "actor": "Anaïs",
+      "when": "Day 1 · 8 am",
+      "place": "Konnaxion · Battures request → Orgo · Order B24",
+      "question": "The purchase order calls for one delivery. Claire’s sketch puts the tables in two rooms. How will the team track each table on arrival?",
+      "action": "Open B24. Assign 01–16 to the main hall and 17–24 to the mezzanine. Attach the sketch and purchase order.",
+      "alternative": "Enter one line for 24 tables and leave the room assignments in Claire’s message.",
+      "recovery": "A single line hides room mix-ups. Add the 24 numbers to the existing order.",
+      "result": "Noé receives the sketch while Rémi checks the ash inventory. Both work from B24.",
+      "visible": "B24 open. One delivery covers the main hall and the mezzanine."
+    },
+    {
+      "id": "D02",
+      "stage": "T0",
+      "actor": "Noé",
+      "when": "Day 1 · 9 am",
+      "place": "Orgo · Order B24 → Plans",
+      "question": "Claire drew her atlas on the sketch and wrote “on the right.” From which side of the table should Noé read that note?",
+      "action": "Create plan B from A. Draw the chair and put the opening at the back right from the seated reader’s perspective.",
+      "alternative": "Move the opening to the right side of the page and replace the drawing on the order.",
+      "recovery": "Turning the page changes which side looks right. Restore A and submit B with the chair as a reference.",
+      "result": "Claire can compare the drawings and see where the lamp will sit beside the atlas.",
+      "visible": "Plan B submitted for all 24 tables. Plan A retained."
+    },
+    {
+      "id": "D03",
+      "stage": "T0",
+      "actor": "Rémi",
+      "when": "Day 1 · 9 am",
+      "place": "Orgo · Inventory → B24 reservations",
+      "question": "Lot F8 contains 26 ash tops. Two already carry another order number. How many can Rémi set aside for B24?",
+      "action": "Reserve the 24 available tops in F8, including the one for the first table.",
+      "alternative": "Reserve 24 tops for the run and one more for the first table.",
+      "recovery": "The first table counts toward the 24. Remove the extra reservation and leave the other order’s two tops in place.",
+      "result": "Éloi can find the reserved lot. Work on table 01 also needs Claire’s approval of the drawing.",
+      "visible": "24 tops reserved from F8, including table 01."
+    },
+    {
+      "id": "D04",
+      "stage": "T1",
+      "actor": "Claire",
+      "when": "Day 1 · 11 am",
+      "place": "Konnaxion · Order B24 → Compare plans",
+      "question": "From the chair drawn on B, the cord runs behind the lamp. What can Claire approve at this point?",
+      "action": "Approve plan B for both rooms and ask to see table 01 before the production run.",
+      "alternative": "Reply “Looks good” to the original message, which still contains plan A.",
+      "recovery": "The reply points to A. Open the comparison and record approval against B for all 24 numbers.",
+      "result": "Plan B becomes the shop reference. Once the ash is reserved, Éloi can build table 01 only.",
+      "visible": "B approved for 24 tables. First piece due for review."
+    },
+    {
+      "id": "D05",
+      "stage": "T1",
+      "actor": "Éloi",
+      "when": "Day 2 · 8 am",
+      "place": "Orgo · My shift → B24 first piece",
+      "question": "Lot F8 is reserved and Claire has approved B. How can Éloi keep the first table in the main hall count?",
+      "action": "Build table 01 to plan B, link its tag to F8 and attach a photo from the reader’s seat.",
+      "alternative": "Create a separate sample outside the order and leave all 24 lines open for production.",
+      "recovery": "The sample already uses a reserved top. Link that piece to line 01 before inspection.",
+      "result": "Judith receives the drawing, lot and photo for table 01. The other 23 lines remain on hold.",
+      "visible": "Table 01 built. 23 tables waiting."
+    },
+    {
+      "id": "D06",
+      "stage": "T1",
+      "actor": "Judith",
+      "when": "Day 2 · 2 pm",
+      "place": "Orgo · Inspections → Table 01",
+      "question": "The photo shows the opening clearly. How can Judith also verify the finish the library requested?",
+      "action": "Check table 01 against plan B and the approved matte ash sample. Record both findings and invite Claire to review the piece.",
+      "alternative": "Submit the photo of the opening with a single check mark for the entire table.",
+      "recovery": "The finish remains unverified. Find the sample and complete the inspection at the table.",
+      "result": "Claire receives the photo and inspection findings. She can try table 01 at the shop.",
+      "visible": "Opening and finish verified. Awaiting library approval."
+    },
+    {
+      "id": "D07",
+      "stage": "T1",
+      "actor": "Claire",
+      "when": "Day 3 · 9 am",
+      "place": "Konnaxion · B24 → First table",
+      "question": "Claire puts the lamp on table 01 and opens the atlas. She can turn the pages without catching the cord. What can she tell the shop?",
+      "action": "Accept table 01 under plan B and authorize the remaining 23 tables to match it.",
+      "alternative": "Confirm plan B again in the discussion about the opening.",
+      "recovery": "The shop needs the decision on the finished piece. Open table 01 and specify which numbers the approval covers.",
+      "result": "Éloi can start tables 02–12. Rémi can arrange a delivery slot with the library.",
+      "visible": "Table 01 accepted. Production authorized for 02–24."
+    },
+    {
+      "id": "D08",
+      "stage": "T2",
+      "actor": "Éloi",
+      "when": "Day 5 · 3:45 pm",
+      "place": "Orgo · My shift → Hand off work",
+      "question": "Éloi finishes table 12. He has opened the record for 13 to look ahead. What should Maude see when she arrives?",
+      "action": "Record the 11 finished tables from 02 through 12. Assign 13–24 to Maude with plan B.",
+      "alternative": "Write “Resume after the last open record” in the shift note.",
+      "recovery": "The last open record is 13. Check the tag on the last finished table and set the next number to 13.",
+      "result": "The handoff shows 12 finished tables including 01. Éloi stays responsible until Maude responds.",
+      "visible": "01–12 finished. Handoff offered for 13–24."
+    },
+    {
+      "id": "D09",
+      "stage": "T2",
+      "actor": "Maude",
+      "when": "Day 5 · 4 pm",
+      "place": "Orgo · Handoffs → Accept B24",
+      "question": "Maude finds table 12 on the cart and a paper copy of plan A in the binder. What should she check before taking over?",
+      "action": "Match table 12 to Éloi’s record, set aside the outdated copy and accept the remaining 12 lines under B.",
+      "alternative": "Accept the whole cart and leave the drawing check for the next inspection.",
+      "recovery": "Copy A leaves the next steps unclear. Reopen Claire’s decision and confirm that work resumes at 13.",
+      "result": "Éloi receives Maude’s acknowledgement. Her first table of the evening is 13.",
+      "visible": "Maude takes over at table 13 under B."
+    },
+    {
+      "id": "D10",
+      "stage": "T2",
+      "actor": "Rémi",
+      "when": "Day 5 · 4 pm",
+      "place": "Konnaxion · Delivery B24 → Orgo · Calendar",
+      "question": "The library offers the loading dock on the morning of day 10. Production is under way. What can Rémi confirm now?",
+      "action": "Book 8 to 9 am for one complete delivery and attach the room assignments.",
+      "alternative": "Mark all 24 tables ready to ship so the appointment appears on the calendar.",
+      "recovery": "The booking covers dock access. Restore the production statuses and enter the time on the calendar.",
+      "result": "Claire and Rémi share the same appointment. The shipping list still depends on the shop inspections.",
+      "visible": "Dock booked for day 10 from 8 to 9 am."
+    },
+    {
+      "id": "D11",
+      "stage": "T3",
+      "actor": "Maude",
+      "when": "Day 7 · 8 pm",
+      "place": "Orgo · My shift → B24 production run",
+      "question": "Maude’s 12 tables will go to two rooms. How can she keep track of the ones bound for the mezzanine?",
+      "action": "Finish tables 13–24 under B and link each tag to its room before requesting inspection.",
+      "alternative": "Enter 12 completed pieces against the main hall cart number.",
+      "recovery": "The total would be right, but the last eight would lose their destination. Review tags 17–24.",
+      "result": "Judith sees 23 production pieces ready for inspection and the already accepted table 01.",
+      "visible": "24 tables built. 23 production inspections pending."
+    },
+    {
+      "id": "D12",
+      "stage": "T3",
+      "actor": "Judith",
+      "when": "Day 8 · 11 am",
+      "place": "Orgo · Inspections → Table 17 issue",
+      "question": "At the end of inspection, Judith finds a scratch on table 17. The rest of the run passes. What can Rémi prepare?",
+      "action": "Hold table 17 with a photo of the scratch, assign the repair to Maude and release the 22 other production pieces.",
+      "alternative": "Hold all eight mezzanine tables under one note that reads “Check top.”",
+      "recovery": "That would hold back seven tables that passed. Find the tag in the photo and limit the hold to 17.",
+      "result": "Including table 01, Rémi can pack 23 pieces. Maude receives one line for repair.",
+      "visible": "23 tables cleared for packing. Table 17 needs rework."
+    },
+    {
+      "id": "D13",
+      "stage": "T4",
+      "actor": "Maude",
+      "when": "Day 8 · 4 pm",
+      "place": "Orgo · Rework → Table 17",
+      "question": "After the repair, table 17 has its matte finish back. How can Maude help Judith check the same spot?",
+      "action": "Attach a second photo from the same angle to table 17 and request another inspection.",
+      "alternative": "Replace the original photo with the new one and return table 17 to the packing list.",
+      "recovery": "That removes the comparison. Restore the original record and send both views to Judith.",
+      "result": "Judith can locate the repaired piece and the original scratch. Table 17 remains on hold.",
+      "visible": "Table 17 repaired. Reinspection requested."
+    },
+    {
+      "id": "D14",
+      "stage": "T4",
+      "actor": "Rémi",
+      "when": "Day 8 · 4 pm",
+      "place": "Orgo · Shipping → B24 packages",
+      "question": "Rémi packs the tables while Maude works on 17. What should the draft packing slip show?",
+      "action": "Pack 16 tables for the main hall and 7 for the mezzanine. Leave line 17 open on the slip.",
+      "alternative": "Prepare the final slip for 24 tables using the quantities on the purchase order.",
+      "recovery": "The slip would include a piece still on hold. Count the cleared tags again.",
+      "result": "The 23 packages carry room labels. The open line links to the record for table 17.",
+      "visible": "23 packages ready. The mezzanine still needs table 17."
+    },
+    {
+      "id": "D15",
+      "stage": "T4",
+      "actor": "Judith",
+      "when": "Day 9 · 8 am",
+      "place": "Orgo · Open issues → Reinspect table 17",
+      "question": "Judith has both photos and the table in front of her. What lets Rémi add the last package?",
+      "action": "Compare the finish on table 17 with the sample in person, record the result and sign the release.",
+      "alternative": "Close the issue as of the time Maude uploaded the repair photo.",
+      "recovery": "The upload time records the repair. Enter Judith’s inspection findings before releasing the table.",
+      "result": "Rémi receives the release for number 17. Both photos and both inspections remain on record.",
+      "visible": "Judith cleared table 17 for packing."
+    },
+    {
+      "id": "D16",
+      "stage": "T5",
+      "actor": "Rémi",
+      "when": "Day 10 · 8:15 am",
+      "place": "Orgo · Shipping B24 → Konnaxion · Delivery slip",
+      "question": "The dock is booked, 23 packages are ready and Judith has cleared 17. How can Rémi check the truck carries the right pieces?",
+      "action": "Pack table 17 and match all 24 tags to the slip by room before departure. Hand both groups to Claire at the dock.",
+      "alternative": "Add one package to the draft count and send the slip as soon as the total reaches 24.",
+      "recovery": "A duplicate number can hide a missing one. Check each tag from 01 to 24 and its destination.",
+      "result": "Claire receives all 24 numbers and both destinations. The repair photos stay in Orgo.",
+      "visible": "24 tables delivered to the dock. Room checks under way."
+    },
+    {
+      "id": "D17",
+      "stage": "T5",
+      "actor": "Claire",
+      "when": "Day 10 · 10 am",
+      "place": "Konnaxion · Slip B24 → Receipt by room",
+      "question": "Claire counts 16 tables in the main hall. On the mezzanine, she opens her atlas on table 17. What else should she check before signing?",
+      "action": "Check the numbers and condition of the tables in each room against the slip. Confirm the 16 and the 8, then sign.",
+      "alternative": "Sign based on the dock total and count the mezzanine seats at the end of the day.",
+      "recovery": "A room swap could go unnoticed. Review both lists before signing or flag the affected lines.",
+      "result": "Claire confirms that all 24 tables arrived in good condition in their assigned rooms. Anaïs receives her decision.",
+      "visible": "16 accepted in the main hall and 8 on the mezzanine."
+    },
+    {
+      "id": "D18",
+      "stage": "T5",
+      "actor": "Anaïs",
+      "when": "Day 10 · 10:15 am",
+      "place": "Orgo · Order B24 → Close order",
+      "question": "Claire has signed the receipt. The scratch photo still appears in the history. How can Anaïs verify the order is complete?",
+      "action": "Match the 24 accepted numbers to the order, check the release for table 17 and close B24 once all issues are resolved.",
+      "alternative": "Delete the scratch record so all 24 lines show the same history.",
+      "recovery": "The first finding explains the second inspection. Keep both decisions and filter for unresolved issues.",
+      "result": "The library can find its signed receipt. The shop can trace table 17 from lot F8 to the mezzanine.",
+      "visible": "B24 closed. 24 tables accepted, no open issues."
+    }
+  ],
+  "tests": [
+    {
+      "event": "The link printed in Maude’s binder opens plan A after B was approved.",
+      "response": "Maude pauses at 13, finds B through Claire’s decision and gets the link corrected before continuing.",
+      "proof": "The link reopens B. Table 12 remains the last day shift piece and 13 the first evening shift piece."
+    },
+    {
+      "event": "Claire approves plan B, then asks to see the finish on table 01 again.",
+      "response": "Judith rechecks the finish on 01. Éloi waits for Claire to accept the revised piece before starting the run.",
+      "proof": "Plan B stays approved. No table from 02 to 24 enters production before Claire accepts 01."
+    },
+    {
+      "event": "The truck arrives while table 17 still awaits reinspection.",
+      "response": "Rémi holds the 23 packed tables, alerts Claire and agrees on a new time if Judith cannot release 17 in time.",
+      "proof": "The draft slip lists 16 and 7 tags. The complete order cannot leave before Judith signs."
+    },
+    {
+      "event": "Claire finds 17 in the main hall and 16 on the mezzanine. Both room totals are correct.",
+      "response": "Claire flags the two lines. Rémi arranges the swap and Claire checks the tags again before signing.",
+      "proof": "Closure waits for confirmation of both corrected locations. The shop can still review the repair to table 17."
+    }
+  ],
+  "stages": [
+    {
+      "id": "T0",
+      "title": "The lamp and the atlas",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t0-task-01",
+          "title": "Assign 24 tables to two rooms"
+        },
+        {
+          "id": "pilote-meubles-t0-task-02",
+          "title": "Revise the drawing and reserve ash in parallel"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "title": "The first table",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t1-task-01",
+          "title": "Get approval for B and build 01 from the reserved lot"
+        },
+        {
+          "id": "pilote-meubles-t1-task-02",
+          "title": "Inspect the piece and get Claire’s approval for the run"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Handoff at table 13",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t2-task-01",
+          "title": "Confirm the last finished table and the next number"
+        },
+        {
+          "id": "pilote-meubles-t2-task-02",
+          "title": "Book the loading dock with the library"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "A scratch on table 17",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t3-task-01",
+          "title": "Finish the run under plan B"
+        },
+        {
+          "id": "pilote-meubles-t3-task-02",
+          "title": "Inspect the run and isolate the table that needs work"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "The first 23 packages",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t4-task-01",
+          "title": "Repair table 17 while the other tables are packed"
+        },
+        {
+          "id": "pilote-meubles-t4-task-02",
+          "title": "Check the repair and sign the release"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "From the main hall to the mezzanine",
+      "tasks": [
+        {
+          "id": "pilote-meubles-t5-task-01",
+          "title": "Match all tags and deliver the 24 tables together"
+        },
+        {
+          "id": "pilote-meubles-t5-task-02",
+          "title": "Get signed acceptance by room and close B24"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "W086",
+  "role": "Spectator",
+  "roleFr": "Spectateur",
+  "group": "Culture and community",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Fournir aux archives le seul extrait autorisé du spectacle",
+  "origins": [
+    {
+      "world": "ksm-jeremie",
+      "name": "Aïda Éloïse",
+      "part": "spectator",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D11"
+      ]
+    }
+  ],
+  "title": "A duet in the background",
+  "trigger": "A spectator offers footage of a puppet bow to the local archive. A duet from the next act starts as the camera swings towards the crowd.",
+  "finish": "The archive plays one agreed excerpt in its reading room, with the show title and date. The spectator keeps the full recording.",
+  "measure": "Seconds of material outside the agreed interval that a visitor can see or hear in the reading room.",
+  "why": "The spectator who recorded both acts knows where one performance ends and the next begins.",
+  "boundary": "Release only the excerpt covered by the contributors’ permissions. Keep the crowd, the duet and the rest of the recording private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "Spectator",
+      "place": "Kor · My recordings → Archive offer",
+      "action": "Offer the puppet bow for a reading-room display and describe what follows it.",
+      "proof": "An offer names the act, date and one display location",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Spectator",
+      "place": "Kreative · Private copy → Time marks",
+      "action": "Mark the start of the bow and stop before the first note of the duet or view of the crowd.",
+      "proof": "A proposed interval and notes on the adjacent material",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M28",
+      "actor": "Archivist",
+      "place": "Orgo · Puppet show → Display review",
+      "action": "Ask the festival’s permissions lead which part of the act the archive may show.",
+      "proof": "A written answer covers the bow at the reading-room station",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M20",
+      "actor": "Spectator",
+      "place": "Kreative · Archive offer → Excerpt",
+      "action": "Export only the agreed interval and add the show title and date to a separate card.",
+      "proof": "One excerpt and its context card with no source-file link",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Archivist",
+      "place": "Orgo · Archive offer → Playback check",
+      "action": "Watch the excerpt with sound and compare its limits with both permissions.",
+      "proof": "A signed check excludes the duet, crowd and private footage",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M49",
+      "actor": "Archivist",
+      "place": "Kristal · Reading room → Puppet show",
+      "action": "Enable playback at the agreed station and test the visitor view and the public index.",
+      "proof": "The station plays the excerpt and the public index has no video",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The player suggests the next act",
+    "pattern": "M14",
+    "actor": "Spectator",
+    "place": "Kreative · Excerpt → Sharing settings",
+    "action": "Remove the playlist link and test the end of the standalone clip.",
+    "proof": "Playback stops on the bow without a suggestion",
+    "recovery": "Export the excerpt as an independent file and play it through to the end."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "W056",
+  "role": "Human resources adviser",
+  "roleFr": "Conseiller en ressources humaines",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Essayer un aménagement sans révéler la demande personnelle",
+  "origins": [],
+  "title": "A quieter place for the morning brief",
+  "trigger": "An employee asks privately for a quieter place to join the morning team briefing.",
+  "finish": "The employee confirms the trial arrangement works and the team calendar reveals only the room booking.",
+  "measure": "Number of people outside the designated review group who can see the reason for the request.",
+  "why": "The adviser can translate an individual request into a practical booking while keeping the explanation private.",
+  "boundary": "Simulate coordination of a trial arrangement only. The employee reviews the wording before the adviser shares any scheduling request.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Human resources adviser",
+      "place": "Orgo · Private requests → Morning brief",
+      "action": "Ask what would help during the briefing and record the employee’s preferred setup.",
+      "proof": "Restricted request for a quiet meeting space",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M07",
+      "actor": "Employee",
+      "place": "Kor · Private request → Sharing choices",
+      "action": "Review the proposed room request and agree on the wording and recipients.",
+      "proof": "Dated permission for the scheduling message",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M14",
+      "actor": "Human resources adviser",
+      "place": "Orgo · Private requests → Booking excerpt",
+      "action": "Send only the agreed room features, time and duration to the coordinator.",
+      "proof": "Verified excerpt with restricted notes excluded",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M10",
+      "actor": "Room coordinator",
+      "place": "Orgo · Meeting spaces → Morning booking",
+      "action": "Reserve a quiet room with a connection to the team briefing for the trial.",
+      "proof": "Room confirmation with a neutral calendar title",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M55",
+      "actor": "Employee",
+      "place": "Kor · Trial → Private response",
+      "action": "Try the room during the brief and report privately whether it meets the request.",
+      "proof": "Employee’s assessment after the first briefing",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Human resources adviser",
+      "place": "Orgo · Trial review → Calendar preview",
+      "action": "Check the employee’s response and verify what colleagues can see on the calendar.",
+      "proof": "Confirmed trial outcome and team view of the room booking",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The calendar copied a private note",
+    "pattern": "M40",
+    "actor": "Human resources adviser",
+    "place": "Orgo · Booking excerpt → Visibility",
+    "action": "Check the event preview for text inherited from the restricted request.",
+    "proof": "Clean team preview and a restricted incident record",
+    "recovery": "Restrict the event, replace the copied note with the agreed title and follow up on any prior exposure."
+  }
+}

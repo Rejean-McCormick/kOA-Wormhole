@@ -1,0 +1,124 @@
+{
+  "id": "W016",
+  "role": "Secondary school teacher",
+  "roleFr": "Enseignant du secondaire",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Distinguer une mesure manquante d’une valeur stable",
+  "origins": [
+    {
+      "world": "ksm-ekole-secondary",
+      "name": "Elias",
+      "part": "teacher",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D06",
+        "D09",
+        "D12"
+      ]
+    },
+    {
+      "world": "ksm-math-atlas",
+      "name": "Elias",
+      "part": "mathematics teacher",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05"
+      ]
+    }
+  ],
+  "title": "The greenhouse log with a gap",
+  "trigger": "One S6 lab report says the light stayed constant during a trial. Another shows a blank minute when the display paused.",
+  "finish": "Both groups receive feedback that separates a missing reading from a measured value that stayed the same.",
+  "measure": "Count conclusions on the revised reports that still rely on the missing minute.",
+  "why": "The teacher can assess how pupils handle uncertainty even when the class cannot recover the original reading.",
+  "boundary": "Work from simulated readings. Keep group assessments private and use an anonymous extract for the class discussion.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M08",
+      "actor": "Secondary school teacher",
+      "place": "Ékole · S6 → Lab rubric",
+      "action": "Ask each group to support each claim with a time, a value and any gap in the record.",
+      "proof": "Rubric covering observation and uncertainty",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "First group",
+      "place": "Akor · S6 → Display notes",
+      "action": "Identify which displayed values led the group to describe the light as constant.",
+      "proof": "Annotated display notes before and after the pause",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Second group",
+      "place": "Akor · S6 → Sample file",
+      "action": "Find the missing minute in the source file and mark the neighbouring samples.",
+      "proof": "Source extract with a blank between timed readings",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M06",
+      "actor": "Secondary school teacher",
+      "place": "Ékole · S6 → Evidence review",
+      "action": "Compare the display notes with the sample file and highlight the unobserved interval.",
+      "proof": "Timeline separating recorded values from the gap",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M57",
+      "actor": "Secondary school teacher",
+      "place": "Ékole · S6 → Group feedback",
+      "action": "Apply the rubric to each report and ask each group to qualify its conclusion.",
+      "proof": "Separate feedback tied to the same timeline",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Secondary school teacher",
+      "place": "Ékole · S6 → Revised reports",
+      "action": "Check that both revisions describe what remains unknown during the pause.",
+      "proof": "Two revised conclusions with the missing minute marked",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The export fills empty cells with zeros",
+    "pattern": "M42",
+    "actor": "Second group",
+    "place": "Akor · S6 → Export settings",
+    "action": "Regenerate the extract with missing values left blank and compare it to the source.",
+    "proof": "Corrected extract preserving the missing sample",
+    "recovery": "Attach the original source view and mark the affected cell by hand if the export still changes it."
+  }
+}

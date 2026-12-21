@@ -1,0 +1,100 @@
+{
+  "id": "W018",
+  "role": "School principal",
+  "roleFr": "Direction d’école",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Reloger deux classes sans perdre les accès adaptés",
+  "origins": [],
+  "title": "Two classes leave the east wing",
+  "trigger": "The east wing closes for a morning exhibition. Two classes need separate accessible rooms for the same period.",
+  "finish": "Both teachers confirm a suitable room and route, and families receive the correct destination for their class.",
+  "measure": "Count wrong-room arrivals and requests for new directions on the morning of the move.",
+  "why": "The principal can see competing room requests across classes and resolve conflicts before families set out.",
+  "boundary": "Share room numbers and routes by class. Keep individual accommodation records and the reasons for them private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "School principal",
+      "place": "Orgo · Timetable → East wing move",
+      "action": "List the two class sizes, shared time period and access requirements for each room.",
+      "proof": "Two room requests for the same morning",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Timetable clerk",
+      "place": "Orgo · Rooms → Morning holds",
+      "action": "Hold two distinct rooms with enough seats for the requested period.",
+      "proof": "Two room holds with capacities and times",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Facilities coordinator",
+      "place": "Orgo · Campus map → Access round",
+      "action": "Check which alternate rooms have an available step-free route from the main entrance.",
+      "proof": "Dated room list with observed access routes",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "School principal",
+      "place": "Orgo · East wing move → Room matches",
+      "action": "Match both holds to the route list and assign one suitable room to each class.",
+      "proof": "Two room assignments with checked routes",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M26",
+      "actor": "Teaching team",
+      "place": "Ékole · My class → Room change",
+      "action": "Have each teacher confirm the assigned room and the route from the main entrance.",
+      "proof": "Acknowledgements from both classroom teachers",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M47",
+      "actor": "School principal",
+      "place": "Ékole · Families → Morning notice",
+      "action": "Send each class its room and route and verify delivery to both class lists.",
+      "proof": "Two delivered notices matched to the assignments",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The choir also holds room 12",
+    "pattern": "M34",
+    "actor": "School principal",
+    "place": "Orgo · Room 12 → Booking review",
+    "action": "Review the overlapping holds with the timetable clerk and agree on separate rooms.",
+    "proof": "Revised bookings with no overlap",
+    "recovery": "Choose a replacement from the checked room list and renew the hold before assigning either class."
+  }
+}

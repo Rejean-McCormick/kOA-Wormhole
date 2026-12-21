@@ -1,0 +1,122 @@
+{
+  "id": "W006",
+  "role": "Driver",
+  "roleFr": "Automobiliste",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Distinguer deux lieux dans un compte rendu traduit",
+  "origins": [
+    {
+      "world": "ksm-police-ops",
+      "name": "Lina",
+      "part": "driver",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D10"
+      ]
+    },
+    {
+      "world": "ksm-vehicle-diagnostics",
+      "name": "Patrick",
+      "part": "owner",
+      "kind": "related",
+      "step": "D01",
+      "decisions": [
+        "D01"
+      ]
+    }
+  ],
+  "title": "Two places on the wharf road",
+  "trigger": "After a mock roadside conversation, the driver requests a Spanish copy. The record places the sign at the meeting point.",
+  "finish": "The driver can distinguish the meeting point from the reported sign location on the revised Spanish copy.",
+  "measure": "Count requests the driver makes before both locations are labelled correctly on the copy.",
+  "why": "The driver can identify which bend was visible from the approach and explain the difference in their own words.",
+  "boundary": "Use fictional encounter Q17. Limit the exercise to language access and record correction. Leave any legal finding open.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Driver",
+      "place": "Kor · Q17 → Copy request",
+      "action": "Request a paper copy in Spanish and mark the two locations that need separate labels.",
+      "proof": "Q17 request with language, format and two landmarks",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Driver",
+      "place": "Kor · Q17 → My account",
+      "action": "Describe the sign beyond the bend and the meeting point by the wharf gate.",
+      "proof": "Driver’s account with two distinct map pins",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Records clerk",
+      "place": "PoliceOps · Q17 → Original notes",
+      "action": "Find the dated location note and identify who recorded the meeting point.",
+      "proof": "Original note tied to the gate and its author",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Records clerk",
+      "place": "PoliceOps · Q17 → Revised copy",
+      "action": "Label each location by source and retain the earlier wording in the history.",
+      "proof": "Revision separating the gate from the reported sign",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Language reviewer",
+      "place": "diK · Spanish copy → Map key",
+      "action": "Check that the two Spanish labels preserve the source and location of each entry.",
+      "proof": "Reviewed Spanish key for the current revision",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Driver",
+      "place": "Kor · Q17 → Copy receipt",
+      "action": "Read both labels on paper and acknowledge receipt of the checked revision.",
+      "proof": "Receipt naming the revision and both locations",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The printer drops the map key",
+    "pattern": "M24",
+    "actor": "Records clerk",
+    "place": "PoliceOps · Q17 → Print preview",
+    "action": "Check that the map and both Spanish labels fit the paper copy.",
+    "proof": "Preview with both pins and their key",
+    "recovery": "Print the key on a second page bearing the same revision and deliver both pages together."
+  }
+}

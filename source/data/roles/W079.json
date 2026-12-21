@@ -1,0 +1,100 @@
+{
+  "id": "W079",
+  "role": "Production machine operator",
+  "roleFr": "Opérateur de machine de production",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Valider la première étiquette avant la production en série",
+  "origins": [],
+  "title": "A missing accent on the first label",
+  "trigger": "The first sample for a run of exhibit labels reads “Ecole”. The approved reference for the exhibit reads “École”.",
+  "finish": "The reviewer accepts the corrected first sample and the production queue links the run to that exact sample.",
+  "measure": "Number of additional labels recorded as produced before the corrected sample receives approval.",
+  "why": "The operator can catch a one-character difference in the first example before the batch repeats it.",
+  "boundary": "This exercise records a production hold and sample approval. Equipment settings and machine operation stay outside the workflow.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Production machine operator",
+      "place": "Orgo · Exhibit labels → First sample",
+      "action": "Record the missing accent on sample 01 and place the remaining order on hold.",
+      "proof": "Sample image and production hold linked to the order",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Content editor",
+      "place": "Kristal · Exhibit → Approved wording",
+      "action": "Verify the spelling and issue date on the signed exhibit reference.",
+      "proof": "Approved entry shows “École” with the initial accent",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Production machine operator",
+      "place": "Orgo · Label run → Batch history",
+      "action": "Record the sample ID and check the number of labels logged before the hold.",
+      "proof": "Batch record shows one sample and no production labels",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Content editor",
+      "place": "Orgo · Exhibit labels → Proof revision",
+      "action": "Link the corrected proof to sample 01 and the signed wording for another review.",
+      "proof": "Revised proof shows the initial É and cites sample 01",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Production machine operator",
+      "place": "Orgo · Label run → Sample 02",
+      "action": "Compare the supplied second sample with the corrected proof and attach a close-up.",
+      "proof": "Sample 02 record shows the approved accent and wording",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M35",
+      "actor": "Quality inspector",
+      "place": "Orgo · Label run → Sample approval",
+      "action": "Approve sample 02 for this order and verify the reference in the production queue.",
+      "proof": "Release for the order points to sample 02 alone",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The proof link opens the first sample",
+    "pattern": "M15",
+    "actor": "Production machine operator",
+    "place": "Orgo · Label run → Review links",
+    "action": "Open the approval request as a reviewer and check the sample ID on its attachment.",
+    "proof": "Review link opens sample 02 and its matching close-up",
+    "recovery": "Replace the outdated attachment, preserve the first sample in history and request review again."
+  }
+}

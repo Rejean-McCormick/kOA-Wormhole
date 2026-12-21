@@ -1,0 +1,99 @@
+{
+  "id": "W068",
+  "role": "Plumber",
+  "roleFr": "Plombier",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Réviser un devis lorsque la pièce à commander change",
+  "origins": [],
+  "title": "The part on the quote has changed",
+  "trigger": "At a scheduled repair visit, the part reference on the supplier slip differs from the one the customer approved.",
+  "finish": "The customer accepts the revised quote and confirms a return visit tied to the corrected part reference.",
+  "measure": "Number of return appointments booked before both the revised quote and part availability are confirmed.",
+  "why": "The plumber can identify which line changed during the visit and make that change visible before the customer decides.",
+  "boundary": "The exercise covers the quote and appointment. Leave part selection and any repair decisions to the qualified service team.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Plumber",
+      "place": "Orgo · Visit V8 → Part discrepancy",
+      "action": "Record both part references and flag the original quote for review.",
+      "proof": "V8 discrepancy links the supplier slip to quote Q1",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Parts coordinator",
+      "place": "Orgo · Parts desk → V8",
+      "action": "Verify the service team’s corrected reference against the supplier confirmation.",
+      "proof": "Confirmed reference and earliest available date",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M18",
+      "actor": "Plumber",
+      "place": "Orgo · V8 → Quote Q2",
+      "action": "Draft Q2 with the changed line, revised total and earliest return date.",
+      "proof": "Q2 comparison showing the change from Q1",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M07",
+      "actor": "Customer",
+      "place": "Kor · My quotes → Q2",
+      "action": "Review the revised line and terms and record the choice to proceed with Q2.",
+      "proof": "Dated customer acceptance tied to Q2",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M10",
+      "actor": "Plumber",
+      "place": "Orgo · V8 → Return visit",
+      "action": "Book a return slot after the confirmed availability date and send the Q2 link.",
+      "proof": "Return booking linked to the accepted quote and part",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M37",
+      "actor": "Customer",
+      "place": "Kor · My visits → V8",
+      "action": "Read back the appointment date and the accepted quote number to the plumber.",
+      "proof": "Customer confirmation of one return visit under Q2",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The supplier moves the delivery date",
+    "pattern": "M43",
+    "actor": "Plumber",
+    "place": "Orgo · Parts desk → Revised date",
+    "action": "Compare the new date with the terms the customer accepted on Q2.",
+    "proof": "Customer decision on the changed appointment window",
+    "recovery": "Send the revised timing for fresh agreement and keep the return slot open until the customer replies."
+  }
+}

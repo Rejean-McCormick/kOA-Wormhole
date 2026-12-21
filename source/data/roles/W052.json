@@ -1,0 +1,87 @@
+{
+  "id": "W052",
+  "role": "Office receptionist",
+  "roleFr": "Réceptionniste de bureau",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Accueillir une personne en l’absence de son contact",
+  "origins": [],
+  "title": "A visitor without a host",
+  "trigger": "A visitor arrives to drop off exhibition prints and the curator is away from the office.",
+  "finish": "The visitor leaves with a handover receipt and the curator can locate the prints with the authorized alternate.",
+  "measure": "Minutes the visitor waits for an authorized person to receive the prints.",
+  "why": "The receptionist can find a permitted alternate while keeping a visitor informed at the front desk.",
+  "boundary": "Confirm the appointment privately. Keep staff schedules, absence reasons and storage locations out of the visitor’s receipt.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Office receptionist",
+      "place": "Orgo · Front desk → Appointments",
+      "action": "Match the appointment reference and the expected print delivery.",
+      "proof": "Verified appointment for an exhibition drop-off",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M11",
+      "actor": "Office receptionist",
+      "place": "Orgo · Host directory → Approved alternates",
+      "action": "Ask the designated collections assistant to meet the visitor at reception.",
+      "proof": "Named alternate accepts the handover",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M37",
+      "actor": "Office receptionist",
+      "place": "Orgo · Visit → Delivery list",
+      "action": "Read back the number of wrapped prints and check it with the visitor.",
+      "proof": "Visitor-confirmed package count",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M36",
+      "actor": "Collections assistant",
+      "place": "Orgo · Collection intake → Receipt",
+      "action": "Count the wrapped prints with the visitor and sign for the packages received.",
+      "proof": "Dated receipt and internal custody reference",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M53",
+      "actor": "Office receptionist",
+      "place": "Orgo · Visit → Handover copies",
+      "action": "Give the visitor a receipt and send the internal reference to the curator’s inbox.",
+      "proof": "Visitor copy issued and internal notice delivered",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "One package is for another exhibition",
+    "pattern": "M02",
+    "actor": "Collections assistant",
+    "place": "Orgo · Collection intake → Exhibition codes",
+    "action": "Compare the exhibition code on each package with the appointment.",
+    "proof": "Corrected list for this exhibition only",
+    "recovery": "Return the other package to the visitor and agree on a separate appointment for it."
+  }
+}

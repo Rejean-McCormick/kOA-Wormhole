@@ -1,0 +1,99 @@
+{
+  "id": "W099",
+  "role": "Insurance claims adjuster",
+  "roleFr": "Expert en sinistre",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Obtenir la photo manquante et confirmer les pièces reçues",
+  "origins": [],
+  "title": "The empty third photo slot",
+  "trigger": "A simulated claim lists three photos of a damaged cabinet. The reviewer can open only the front and side views.",
+  "finish": "The reviewer can open the missing hinge view and the sender has a receipt identifying the three files reviewed.",
+  "measure": "Count repeat requests for images already present in the file.",
+  "why": "The adjuster can pinpoint the missing view so the sender can supply one image and keep the rest of the submission intact.",
+  "boundary": "Use fictional images in a private exercise. Record receipt and readability only. Leave coverage, fault and payment undecided.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Insurance claims adjuster",
+      "place": "Orgo · Cabinet file → Photo list",
+      "action": "Flag the empty hinge slot and pause the completeness check for that view.",
+      "proof": "Intake note showing two readable files and one missing view",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Intake clerk",
+      "place": "Orgo · Cabinet file → Upload log",
+      "action": "Check the original receipt for a third file or a failed transfer.",
+      "proof": "Receipt lists two files and a failed hinge upload",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M52",
+      "actor": "Insurance claims adjuster",
+      "place": "Orgo · Cabinet file → Private reply",
+      "action": "Name the two views already received and request just the hinge image.",
+      "proof": "Private request for one view under the original reference",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Claimant",
+      "place": "Kor · My submission → Missing view",
+      "action": "Attach the hinge photo to the open slot and check its preview before resubmitting.",
+      "proof": "New receipt for the hinge image in slot three",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "File reviewer",
+      "place": "Orgo · Cabinet file → Review copy",
+      "action": "Open each file from the review copy and record which view it shows.",
+      "proof": "Dated checklist for the front, side and hinge views",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Insurance claims adjuster",
+      "place": "Orgo · Cabinet file → Receipt",
+      "action": "Send the three file references and obtain confirmation that the sender received the list.",
+      "proof": "Acknowledged receipt linked to the review checklist",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The thumbnail opens a side view",
+    "pattern": "M23",
+    "actor": "Insurance claims adjuster",
+    "place": "Orgo · Photo list → Original attachments",
+    "action": "Compare the file behind slot three with the hinge upload receipt and check the full image.",
+    "proof": "Full hinge image and preview both match the new receipt",
+    "recovery": "Ask intake to relink the original hinge upload and rebuild its preview before review."
+  }
+}

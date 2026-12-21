@@ -1,0 +1,101 @@
+{
+  "id": "W014",
+  "role": "Adult learner",
+  "roleFr": "Apprenant adulte",
+  "group": "Education and learning",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Reprendre une leçon sur le périmètre après une interruption",
+  "origins": [
+    {
+      "world": "ksm-math-atlas",
+      "name": "Julien",
+      "part": "young independent learner",
+      "kind": "related",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D02",
+        "D06",
+        "D12"
+      ]
+    }
+  ],
+  "title": "The square I left on the kitchen table",
+  "trigger": "An adult learner pauses a Math Atlas lesson after counting ten outside edges on a row of four square tiles.",
+  "finish": "The learner reopens the example and explains why four tiles arranged as a square have only eight outside edges.",
+  "measure": "Count earlier pages reopened before the learner can resume the unfinished comparison unaided.",
+  "why": "An independent learner can leave a question precise enough to restart the lesson days later.",
+  "boundary": "Keep rough work in the private notebook. Share only the two diagrams and the question selected for feedback.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M22",
+      "actor": "Adult learner",
+      "place": "Kristal Math · My notebook → Four tiles",
+      "action": "Draw the row, mark its ten outside edges and save a question about a square.",
+      "proof": "Row diagram with ten marks and one open question",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M31",
+      "actor": "Adult learner",
+      "place": "Kor · Continue learning → Four tiles",
+      "action": "Return to the saved question and arrange the four tiles in two rows of two.",
+      "proof": "Square placed beside the earlier row",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Adult learner",
+      "place": "Kristal Math · Four tiles → Tracing",
+      "action": "Trace the outside of the square once and mark the four shared edges separately.",
+      "proof": "Eight outer marks and four internal shared edges",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M33",
+      "actor": "Study partner",
+      "place": "Kristal Math · Shared examples → Review",
+      "action": "Recount both drawings and identify the extra shared edge in the square.",
+      "proof": "Independent counts of ten and eight",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M56",
+      "actor": "Adult learner",
+      "place": "Kristal Math · My notebook → Explanation",
+      "action": "Explain how the extra shared edge removes two sides from the outside count.",
+      "proof": "Learner’s explanation linked to both diagrams",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D03",
+    "title": "The saved page opens an older sketch",
+    "pattern": "M45",
+    "actor": "Adult learner",
+    "place": "Kor · Saved lessons → Notebook versions",
+    "action": "Match the paper drawing to the saved question using the ten edge marks.",
+    "proof": "Restored row and question on one notebook page",
+    "recovery": "Copy the marked row into a fresh entry and link the earlier sketch for comparison."
+  }
+}

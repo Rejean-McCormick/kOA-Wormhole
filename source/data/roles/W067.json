@@ -1,0 +1,100 @@
+{
+  "id": "W067",
+  "role": "Electrician",
+  "roleFr": "Électricien",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Organiser l’accès à un local pour une visite de service",
+  "origins": [],
+  "title": "A service visit behind a locked door",
+  "trigger": "A community centre wants a service visit before rehearsal. Only the caretaker can admit the visitor to the booked room.",
+  "finish": "The centre signs the attendance record for the agreed room and receives the promised visit report.",
+  "measure": "Minutes between the scheduled appointment and confirmed admission to the booked room.",
+  "why": "The electrician can catch a gap between a confirmed appointment and actual access before a visit is wasted.",
+  "boundary": "Coordinate access and receipt of the visit report only. Keep entry credentials out of the appointment and its attachments.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Electrician",
+      "place": "Orgo · Service requests → Centre",
+      "action": "Confirm the room, rehearsal deadline and who will sign for the visit.",
+      "proof": "Service request with room, deadline and signing contact",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Electrician",
+      "place": "Kor · My visits → Centre",
+      "action": "Reserve a 30-minute visit ending before rehearsal and send the proposed time.",
+      "proof": "Provisional visit slot with the request number",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Caretaker",
+      "place": "Orgo · Centre → Room access",
+      "action": "Verify the room booking and record when an authorized host can meet the visitor.",
+      "proof": "Host availability and agreed meeting point",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Electrician",
+      "place": "Orgo · Appointments → Centre visit",
+      "action": "Check that the host window covers the visit and confirm the time with the centre.",
+      "proof": "One accepted appointment naming the host and room",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M22",
+      "actor": "Electrician",
+      "place": "Orgo · Centre visit → Attendance",
+      "action": "Log admission and departure times and attach the visit report to the appointment.",
+      "proof": "Dated attendance record and report for the booked room",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M36",
+      "actor": "Centre coordinator",
+      "place": "Orgo · Centre → Visit sign-off",
+      "action": "Compare the attendance record with the booking and sign for the report received.",
+      "proof": "Centre signature linked to the visit and report",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The caretaker calls in sick",
+    "pattern": "M11",
+    "actor": "Centre coordinator",
+    "place": "Orgo · Centre visit → Host coverage",
+    "action": "Check whether a replacement host has accepted the same room and time.",
+    "proof": "Named authorized replacement confirms the booking",
+    "recovery": "Obtain another host’s acceptance or move the appointment to a newly confirmed window."
+  }
+}

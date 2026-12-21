@@ -1,0 +1,100 @@
+{
+  "id": "W069",
+  "role": "Building superintendent",
+  "roleFr": "Concierge d’immeuble",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Déplacer une réunion pendant une panne d’ascenseur",
+  "origins": [],
+  "title": "The elevator notice and the library booking",
+  "trigger": "An elevator outage overlaps a book club meeting upstairs. Two tenants privately ask for a step-free way to attend.",
+  "finish": "The club confirms a ground-floor room and both tenants acknowledge the revised meeting details privately.",
+  "measure": "Minutes from the first access request to confirmation of an accessible meeting location.",
+  "why": "The superintendent can connect a building-wide outage notice to the specific room bookings it affects.",
+  "boundary": "Publish the location and outage period only. Keep individual requests and replies in private tenant records.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Building superintendent",
+      "place": "Orgo · Building desk → Access requests",
+      "action": "Link the two private requests to the club booking and note the access needed.",
+      "proof": "Two restricted requests linked to one event",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Building manager",
+      "place": "Orgo · Service calendar → Elevator",
+      "action": "Match the confirmed outage window to the meeting time and affected floor.",
+      "proof": "Verified overlap between the outage and club booking",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Club organizer",
+      "place": "Orgo · Room bookings → Ground floor",
+      "action": "Reserve the available ground-floor room for the same time and group size.",
+      "proof": "Room G2 held for the original meeting time",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M13",
+      "actor": "Building superintendent",
+      "place": "Orgo · Access review → Room G2",
+      "action": "Verify the recorded step-free route and room booking for the entire outage overlap.",
+      "proof": "Access check and confirmed booking for G2",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M48",
+      "actor": "Building superintendent",
+      "place": "Konnaxion · Building notices → Book club",
+      "action": "Post the new room and outage window and check the notice in the tenant view.",
+      "proof": "Tenant notice shows G2 and no private requests",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M47",
+      "actor": "Building superintendent",
+      "place": "Orgo · Access requests → Replies",
+      "action": "Send each tenant a private update and record both replies to the new arrangements.",
+      "proof": "Two private acknowledgements of the G2 meeting",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The room calendar shows another event",
+    "pattern": "M44",
+    "actor": "Building manager",
+    "place": "Orgo · Room bookings → Conflicts",
+    "action": "Check whether the club has exclusive use of G2 for the required time.",
+    "proof": "A confirmed room reservation with no overlap",
+    "recovery": "Resolve the conflict with the organizer or book another suitable room and repeat the access check."
+  }
+}

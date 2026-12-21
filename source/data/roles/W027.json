@@ -1,0 +1,100 @@
+{
+  "id": "W027",
+  "role": "Pharmacist",
+  "roleFr": "Pharmacien",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Corriger deux avis de collecte pour un seul retrait",
+  "origins": [],
+  "title": "Two pickup alerts for one collection",
+  "trigger": "A customer shows two pickup alerts for one collection already signed out at the pharmacy counter.",
+  "finish": "The customer receives one clarification. The duplicate reminder is suppressed and the original collection receipt remains available.",
+  "measure": "Count additional alerts for the same collection after the reminder queue is corrected.",
+  "why": "The pharmacist can link a customer’s concern to the actual pickup record before changing a notification.",
+  "boundary": "This exercise concerns notification records only. Keep product names and personal details out of the reminder log.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Pharmacist",
+      "place": "Orgo · Pharmacy counter → Alert review",
+      "action": "Ask for the two alert references and the collection receipt number.",
+      "proof": "Review ticket containing two alerts and receipt P83",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Counter clerk",
+      "place": "Orgo · Collection log → P83",
+      "action": "Trace P83 to the completed counter entry and record its time.",
+      "proof": "One dated collection with a receipt reference",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M23",
+      "actor": "Notification coordinator",
+      "place": "Orgo · Reminder queue → Delivery log",
+      "action": "Match both alert identifiers to the queue entries and their original event.",
+      "proof": "Two alert identifiers linked to the same event",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M41",
+      "actor": "Pharmacist",
+      "place": "Orgo · Alert review → Duplicate hold",
+      "action": "Check the event against P83 and suppress only the repeat reminder for that collection.",
+      "proof": "Duplicate stopped and original receipt retained",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M52",
+      "actor": "Pharmacist",
+      "place": "Orgo · P83 → Private reply",
+      "action": "Explain why two notices appeared and ask whether the message resolves the concern.",
+      "proof": "One private clarification citing the collection receipt",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Customer",
+      "place": "Kor · My messages → P83",
+      "action": "Confirm receipt of the clarification and flag any further duplicate alert.",
+      "proof": "Customer acknowledgement with no repeat alert outstanding",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "Another collection shares the reminder batch",
+    "pattern": "M14",
+    "actor": "Notification coordinator",
+    "place": "Orgo · Reminder queue → Batch preview",
+    "action": "Preview the affected alert IDs before applying the hold.",
+    "proof": "Only the repeated alert for P83 is selected",
+    "recovery": "Remove the batch selection and rebuild the hold from the individual alert ID."
+  }
+}

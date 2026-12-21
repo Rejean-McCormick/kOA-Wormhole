@@ -1,0 +1,127 @@
+{
+  "id": "W013",
+  "role": "University student",
+  "roleFr": "Étudiant universitaire",
+  "group": "Education and learning",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Faire reconnaître le travail de chacun sur une carte du campus",
+  "origins": [
+    {
+      "world": "ksm-university",
+      "name": "Lina",
+      "part": "geography student",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D03",
+        "D06",
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-university",
+      "name": "Jo",
+      "part": "design student",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D05",
+        "D12"
+      ]
+    }
+  ],
+  "title": "Lunch lines on opposite sides of campus",
+  "trigger": "The C4 team wants a map of the faster lunch line. The east counter took three minutes and the west took seven at a later hour.",
+  "finish": "The campus map shows two dated observations, their limits and separate credits for fieldwork and map design.",
+  "measure": "Count readers who can locate both observations and explain why the map cannot predict tomorrow’s wait.",
+  "why": "The student mapper knows how the location, timing and design of a symbol can change the claim readers take away.",
+  "boundary": "Use aggregate queue times. Publish only agreed credits and keep individual assessment notes in the course record.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "University student",
+      "place": "Ékole · C4 → Map question",
+      "action": "Define a map of two observed waits with the counter, date and time on each point.",
+      "proof": "Map scope limited to the two observations",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Field partner",
+      "place": "Orgo · C4 → Stopwatch notes",
+      "action": "Check the start and end times for each line against the original sheets.",
+      "proof": "Two source records with separate time windows",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M20",
+      "actor": "University student",
+      "place": "Kristal · C4 → Campus sketch",
+      "action": "Place both counters on the floor plan and try a label beside each entrance.",
+      "proof": "Draft showing the east and west entrances",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "University student",
+      "place": "Orgo · C4 → Map proof",
+      "action": "Attach the timed observations to their locations and credit fieldwork and design.",
+      "proof": "Map proof with two times and two contributor roles",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Peer reviewer",
+      "place": "Ékole · C4 → Reader check",
+      "action": "Explain what a visitor can infer and flag any symbol that implies a forecast.",
+      "proof": "Reader note distinguishing observation from prediction",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "University student",
+      "place": "Konnaxion · C4 → Campus exhibit",
+      "action": "Confirm both credits and post the map with a note about the different hours.",
+      "proof": "Exhibit copy with agreed credits and timing caveat",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The exhibit crops the credits",
+    "pattern": "M24",
+    "actor": "University student",
+    "place": "Konnaxion · C4 → Small-screen preview",
+    "action": "Check the map and contributor line at the narrowest exhibit width.",
+    "proof": "Full credits visible with the two points",
+    "recovery": "Move the credits into the caption and ask the field partner to check the new preview."
+  }
+}

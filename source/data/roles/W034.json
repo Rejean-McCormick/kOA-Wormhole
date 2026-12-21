@@ -1,0 +1,100 @@
+{
+  "id": "W034",
+  "role": "Municipal councillor",
+  "roleFr": "Conseiller municipal",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Préparer une assemblée accessible avec une présidence indépendante",
+  "origins": [],
+  "title": "A meeting room everyone can reach",
+  "trigger": "The neighbourhood forum needs step-free access. The councillor who organized it volunteers with one of the two proposed venues.",
+  "finish": "An independent chair records the room choice and the public invitation includes a verified step-free route and a contact for access requests.",
+  "measure": "Count access questions left unanswered after a resident follows the invitation from the street entrance to the room.",
+  "why": "The councillor can bring residents’ access needs into the meeting plan while making their connection to a venue visible.",
+  "boundary": "Use the fictional forum’s agreed division of roles. The chair chooses the venue. Individual access requests stay private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Municipal councillor",
+      "place": "Konnaxion · Neighbourhood forum → Access needs",
+      "action": "Summarize the request for a step-free room and a contact for access questions.",
+      "proof": "Meeting brief with two access requirements",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "Municipal councillor",
+      "place": "Orgo · Forum planning → Disclosures",
+      "action": "Record the volunteer connection and pass the venue choice to the independent chair.",
+      "proof": "Dated disclosure with the chair’s acknowledgement",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Access coordinator",
+      "place": "Orgo · Venue visits → Entrance routes",
+      "action": "Walk the route at both venues and record the doorway, lift and room details.",
+      "proof": "Two route descriptions with dated observations",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M06",
+      "actor": "Forum chair",
+      "place": "Orgo · Forum planning → Venue comparison",
+      "action": "Compare both routes with the brief and record the independent room choice and reasons.",
+      "proof": "Chair’s decision referencing both routes and the disclosure",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M24",
+      "actor": "Municipal councillor",
+      "place": "Konnaxion · Forum → Invitation preview",
+      "action": "Add the chosen route and a private contact for access requests to the invitation.",
+      "proof": "Invitation with the room, entrance route and contact",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Forum chair",
+      "place": "Konnaxion · Forum → Public invitation",
+      "action": "Publish the invitation and check the route and contact from the public view.",
+      "proof": "Working route and contact links on the public notice",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The route photo includes a sign-in sheet",
+    "pattern": "M14",
+    "actor": "Access coordinator",
+    "place": "Orgo · Venue visits → Photo review",
+    "action": "Check the proposed route photo for names before it reaches the invitation.",
+    "proof": "Reviewed entrance image with no attendee details",
+    "recovery": "Replace the photo with a fresh view of the entrance and review the public preview."
+  }
+}

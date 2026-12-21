@@ -1,0 +1,113 @@
+{
+  "id": "W035",
+  "role": "Municipal project coordinator",
+  "roleFr": "Coordonnateur municipal",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Attendre le constat sur place avant d’annoncer la réouverture",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Joëlle",
+      "part": "city coordinator",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D09",
+        "D12"
+      ]
+    }
+  ],
+  "title": "The permit says open but the gate is shut",
+  "trigger": "The city authorized reopening the Mill Lane market entrance. A vendor reports that the delivery gate is still locked.",
+  "finish": "A dated field confirmation and a public notice agree on the gate and reopening time. The vendor confirms the delivery route is usable.",
+  "measure": "Minutes between verified gate access and the corrected notice appearing in the vendor’s view.",
+  "why": "The coordinator can keep a permit decision, a field observation and a public update on distinct timelines.",
+  "boundary": "Use a fictional market entrance. Keep the vendor’s contact information in the private ticket and publish only confirmed access details.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Municipal project coordinator",
+      "place": "Orgo · Mill Lane → Gate discrepancy",
+      "action": "Flag the conflict and keep the entrance listed as closed pending a field report.",
+      "proof": "Access ticket with the vendor report and a pending check",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Permit clerk",
+      "place": "Orgo · Permits → Market entrance",
+      "action": "Confirm the authorization time and which gate the decision covers.",
+      "proof": "Dated decision naming the Mill Lane delivery gate",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Site supervisor",
+      "place": "Orgo · Market round → Delivery gate",
+      "action": "Check the gate label and record when the site team confirms access is restored.",
+      "proof": "Dated field confirmation naming the gate and access time",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Municipal project coordinator",
+      "place": "Orgo · Mill Lane → Access timeline",
+      "action": "Check both gate labels and retain the authorization and actual opening times separately.",
+      "proof": "Two distinct times linked to the same gate",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M48",
+      "actor": "Municipal project coordinator",
+      "place": "Konnaxion · Market access → Gate notice",
+      "action": "Publish the observed opening time and check the notice in the vendor view.",
+      "proof": "Verified notice linked to the dated field confirmation",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M36",
+      "actor": "Vendor",
+      "place": "Kor · Deliveries → Mill Lane",
+      "action": "Compare the notice with the gate and confirm the delivery route is usable.",
+      "proof": "Vendor confirmation of the correct gate and usable route",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The map pin sits on the pedestrian entrance",
+    "pattern": "M42",
+    "actor": "Municipal project coordinator",
+    "place": "Konnaxion · Market map → Gate pin",
+    "action": "Move the marker to the verified delivery gate and check the label in the preview.",
+    "proof": "Delivery marker matches the gate on the site record",
+    "recovery": "Request a corrected location from the site supervisor and rebuild the map preview."
+  }
+}

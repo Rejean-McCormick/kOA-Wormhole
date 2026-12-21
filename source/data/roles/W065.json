@@ -1,0 +1,99 @@
+{
+  "id": "W065",
+  "role": "Construction labourer",
+  "roleFr": "Manœuvre en construction",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Retrouver six boîtes manquantes au troisième étage",
+  "origins": [],
+  "title": "Six boxes short on the third floor",
+  "trigger": "The renovation list calls for 18 boxes of floor tiles for level three. The delivery count shows only 12.",
+  "finish": "All 18 boxes are accounted for on level three and the foreperson sees the revised room schedule.",
+  "measure": "Hours between the first count of 12 and receipt of the six outstanding boxes.",
+  "why": "The labourer sees the actual count in the assigned room before a delivery slip turns into a schedule promise.",
+  "boundary": "Record quantities and destinations. Leave substitutions and changes to the renovation schedule to the foreperson.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Construction labourer",
+      "place": "Orgo · Renovation → Level three",
+      "action": "Record the box labels, room and count against the morning delivery.",
+      "proof": "Dated count of 12 boxes in the level three store",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M23",
+      "actor": "Construction labourer",
+      "place": "Orgo · Materials → Tile order",
+      "action": "Match the 12 labels to the order for 18 and list the missing numbers.",
+      "proof": "Six unaccounted box numbers on the level three order",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Receiving clerk",
+      "place": "Orgo · Dock log → Split deliveries",
+      "action": "Find the unloading record for the six labels and check their recorded destination.",
+      "proof": "Dock entry placing six boxes in the level two store",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Construction foreperson",
+      "place": "Orgo · Floor teams → Room schedule",
+      "action": "Arrange the transfer with both floor teams and adjust the room handover time.",
+      "proof": "Transfer owner, agreed time and revised room slot",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M36",
+      "actor": "Construction labourer",
+      "place": "Orgo · Level three → Transfer receipt",
+      "action": "Compare the arriving labels with the missing numbers and sign for the six boxes.",
+      "proof": "Receipt for all six missing labels at level three",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Construction labourer",
+      "place": "Orgo · Shortages → Tile order",
+      "action": "Recount the 18 distinct labels, close the shortage and notify the foreperson.",
+      "proof": "Closed shortage linked to the revised room schedule",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "Two boxes carry the same label",
+    "pattern": "M41",
+    "actor": "Receiving clerk",
+    "place": "Orgo · Transfer → Label conflict",
+    "action": "Flag the repeated number and hold both entries out of the receiving count.",
+    "proof": "Two disputed entries linked to one label conflict",
+    "recovery": "Check the original packing list, correct the duplicate with the sender and rescan both boxes."
+  }
+}

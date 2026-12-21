@@ -1,0 +1,135 @@
+{
+  "id": "W082",
+  "role": "News editor",
+  "roleFr": "Rédacteur en chef",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Rectifier la date du traversier dans tous les canaux",
+  "origins": [
+    {
+      "world": "ksm-recipes",
+      "name": "Ana",
+      "part": "atlas reviewer",
+      "kind": "related",
+      "step": "D09",
+      "decisions": [
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-news-evidence",
+      "name": "Simon",
+      "part": "editor",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07",
+        "D09"
+      ]
+    }
+  ],
+  "title": "The ferry date in yesterday’s inbox",
+  "trigger": "The newsroom announced a Monday ferry restart. The operator now says Monday is a test run and public service resumes Thursday.",
+  "finish": "The article, its listing and a follow-up to the original newsletter all point readers to the corrected public sailing date.",
+  "measure": "Time between confirmation from the operator and delivery of the last correction to a test inbox.",
+  "why": "A news editor can follow a date from a headline into mailed copies that a page edit cannot change.",
+  "boundary": "Keep the sent issue intact. Give the correction its own date and link. Keep subscriber addresses inside the mailing service.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M38",
+      "actor": "News editor",
+      "place": "Kristal · Ferry desk → Operator notices",
+      "action": "Compare the operator’s two notices and mark which date applies to passengers.",
+      "proof": "The updated notice identifies Thursday as the public restart",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M42",
+      "actor": "Web producer",
+      "place": "Orgo · Ferry article → Page preview",
+      "action": "Revise the headline, body and listing and add a dated correction to the preview.",
+      "proof": "Three corrected passages linked to the new notice",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M18",
+      "actor": "Newsletter producer",
+      "place": "Orgo · Sent issues → Ferry follow-up",
+      "action": "Draft a correction for the original mailing list with the stable article link.",
+      "proof": "A draft names the earlier issue and gives the Thursday date",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M35",
+      "actor": "News editor",
+      "place": "Orgo · Corrections → Release review",
+      "action": "Check the date across both drafts and approve the page update before the mailing.",
+      "proof": "An approval records the two versions and their release order",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M48",
+      "actor": "Web producer",
+      "place": "Konnaxion · Ferry article → Live listing",
+      "action": "Publish the revision and verify the article from its public listing.",
+      "proof": "A live listing opens the corrected story at its old address",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M47",
+      "actor": "Newsletter producer",
+      "place": "Orgo · Ferry follow-up → Original audience",
+      "action": "Send the approved correction to the issue’s recipients and the newsroom test inbox.",
+      "proof": "A dispatch receipt links the correction to the original issue",
+      "needs": [
+        "D05"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D07",
+      "pattern": "M54",
+      "actor": "News editor",
+      "place": "Kor · Test inbox → Ferry article",
+      "action": "Open the received correction and follow both the new and original links to the story.",
+      "proof": "Both links reach Thursday’s date and the dated correction",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A station screen carries the old headline",
+    "pattern": "M51",
+    "actor": "Web producer",
+    "place": "Konnaxion · Listings → Station feed",
+    "action": "Withdraw the obsolete headline from the station feed and check the display.",
+    "proof": "The station preview no longer advertises a Monday sailing",
+    "recovery": "Ask the screen operator to pull the cached card and confirm its removal."
+  }
+}

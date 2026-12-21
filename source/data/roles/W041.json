@@ -1,0 +1,112 @@
+{
+  "id": "W041",
+  "role": "Shopkeeper",
+  "roleFr": "Commerçant",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Confirmer un créneau de livraison après la réouverture de la rue",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Mireille",
+      "part": "shopkeeper",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D14"
+      ]
+    }
+  ],
+  "title": "A truckload of pots on Market Lane",
+  "trigger": "Roadwork closes the garden shop’s loading lane on the day a truck is due with clay pots.",
+  "finish": "The carrier accepts a delivery slot that fits the confirmed reopening and the shop’s receiving hours.",
+  "measure": "Minutes from the notice of restored access to the carrier’s booking receipt.",
+  "why": "The shopkeeper knows which entrance a truck can use and when staff can unload fragile goods.",
+  "boundary": "The city confirms access. Keep the load, the driver’s contact details and the shop’s staffing schedule in the private booking.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Shopkeeper",
+      "place": "Konnaxion · My street → Market Lane",
+      "action": "Match the loading entrance on the order to the affected block.",
+      "proof": "Block and entrance linked to the order",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M13",
+      "actor": "Street coordinator",
+      "place": "Konnaxion · Site updates → Vehicle access",
+      "action": "Check the crew’s reopening report and post the verified time for trucks.",
+      "proof": "Dated access notice for Market Lane",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Receiving clerk",
+      "place": "Orgo · Receiving → Today’s crew",
+      "action": "List periods when two staff can unload the pots before closing.",
+      "proof": "Staffed receiving windows",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M06",
+      "actor": "Shopkeeper",
+      "place": "Orgo · Pot order → Delivery options",
+      "action": "Compare staffed periods with restored access and propose the earliest full slot.",
+      "proof": "Proposed start and end time for unloading",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M10",
+      "actor": "Carrier dispatcher",
+      "place": "Orgo · Delivery request → Truck calendar",
+      "action": "Reserve the truck for the proposed slot and return the booking number.",
+      "proof": "Carrier receipt for the lane and time",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M32",
+      "actor": "Shopkeeper",
+      "place": "Orgo · Pot order → Confirmed arrival",
+      "action": "Check the booked entrance and times against the notice and the receiving roster.",
+      "proof": "Verified delivery slot on the shop calendar",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A later notice mentions pedestrians only",
+    "pattern": "M38",
+    "actor": "Street coordinator",
+    "place": "Konnaxion · Market Lane → Crew report",
+    "action": "Check whether the later notice changes the confirmed access for trucks.",
+    "proof": "Current truck access entry with a timestamp",
+    "recovery": "Keep the booking pending and obtain a truck access update from the crew."
+  }
+}

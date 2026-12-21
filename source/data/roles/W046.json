@@ -1,0 +1,100 @@
+{
+  "id": "W046",
+  "role": "Restaurant server",
+  "roleFr": "Serveur de restaurant",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Déplacer une commande de groupe en gardant une seule facture",
+  "origins": [],
+  "title": "Dessert goes to table twelve",
+  "trigger": "A party of eight moves from a draughty table just as dessert orders reach the kitchen.",
+  "finish": "Eight desserts arrive at table twelve and the original order stays on one open bill.",
+  "measure": "Count of dessert tickets reissued or delivered to the old table after the move.",
+  "why": "The server sees both the guests’ new seats and the order already moving through the kitchen.",
+  "boundary": "Share the table and seat numbers with service staff. Keep guest contact details in the reservation.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Restaurant server",
+      "place": "Orgo · Dining room → Table seven",
+      "action": "Confirm that all eight guests want to move together before dessert.",
+      "proof": "Move request linked to the open bill",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Host",
+      "place": "Orgo · Floor plan → Table twelve",
+      "action": "Reserve eight places and mark the new table ready.",
+      "proof": "Table twelve held for the party",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Kitchen expediter",
+      "place": "Orgo · Dessert queue → Open tickets",
+      "action": "Find the eight desserts already in progress and note which are ready.",
+      "proof": "Original dessert ticket with eight portions",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Restaurant server",
+      "place": "Orgo · Open bill → Move party",
+      "action": "Seat the party, move the existing bill and send the new table number to the kitchen.",
+      "proof": "One bill and one ticket now linked to table twelve",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M26",
+      "actor": "Kitchen expediter",
+      "place": "Orgo · Dessert queue → Destination",
+      "action": "Read back the new destination on the original ticket before releasing the plates.",
+      "proof": "Table twelve acknowledged on the kitchen ticket",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Restaurant server",
+      "place": "Orgo · Table twelve → Served items",
+      "action": "Confirm all eight desserts reached the guests and check the bill for duplicate lines.",
+      "proof": "Eight desserts served and billed once",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A second booking claims table twelve",
+    "pattern": "M23",
+    "actor": "Host",
+    "place": "Orgo · Floor plan → Booking history",
+    "action": "Check the arrival times on both bookings before moving the party.",
+    "proof": "Separate confirmed tables for the overlapping bookings",
+    "recovery": "Hold the move until the later group agrees to a suitable alternative and update both bookings."
+  }
+}

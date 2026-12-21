@@ -1,0 +1,99 @@
+{
+  "id": "W029",
+  "role": "Home support worker",
+  "roleFr": "Auxiliaire à domicile",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Remplacer une visite manquée en conservant son historique",
+  "origins": [],
+  "title": "The missed Tuesday visit",
+  "trigger": "A resident reports that Tuesday’s agreed home support visit did not take place. A replacement worker has an opening on Wednesday.",
+  "finish": "The resident confirms the replacement visit took place. The missed Tuesday visit remains visible in the service record.",
+  "measure": "Hours from the missed-visit report to a replacement time accepted by the resident.",
+  "why": "The home support worker can check with the resident what remains unfinished and record what actually happened.",
+  "boundary": "Keep entry details and household notes in the assigned worker’s private view. Use a visit code on the roster.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Home support worker",
+      "place": "Orgo · My visits → Tuesday V32",
+      "action": "Record the resident’s report against V32 and flag the visit for replacement.",
+      "proof": "V32 marked missed with the report time",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M11",
+      "actor": "Roster coordinator",
+      "place": "Orgo · Coverage → Wednesday",
+      "action": "Offer the Wednesday opening to a replacement worker and obtain a response.",
+      "proof": "Worker acceptance with a proposed arrival window",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M07",
+      "actor": "Resident",
+      "place": "Kor · My visits → Replacement offer",
+      "action": "Check the replacement worker’s name and accept the proposed window.",
+      "proof": "Resident agreement to the new worker and time",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M25",
+      "actor": "Home support worker",
+      "place": "Orgo · V32 → Replacement V33",
+      "action": "Link V33 to the missed visit and hand over only the agreed unfinished items.",
+      "proof": "Linked visits with an accepted list of outstanding items",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M22",
+      "actor": "Replacement worker",
+      "place": "Orgo · My visits → V33",
+      "action": "Record the visit time and review the completed items with the resident.",
+      "proof": "V33 visit note and resident confirmation of completion",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Home support worker",
+      "place": "Orgo · Coverage review → V32",
+      "action": "Verify the resident’s confirmation and close the request with V32 still marked missed.",
+      "proof": "V33 completed and V32 retained as a missed visit",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "An old roster still lists Tuesday’s worker",
+    "pattern": "M31",
+    "actor": "Replacement worker",
+    "place": "Orgo · My visits → Assignment refresh",
+    "action": "Reopen V33 from the accepted handoff and compare the current assignment.",
+    "proof": "V33 displays the agreed replacement worker",
+    "recovery": "Ask the roster coordinator to correct the assignment and refresh the visit list."
+  }
+}

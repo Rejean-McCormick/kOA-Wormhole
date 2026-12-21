@@ -1,0 +1,100 @@
+{
+  "id": "W045",
+  "role": "Customer service representative",
+  "roleFr": "Agent du service à la clientèle",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Regrouper deux plaintes portant sur le même bris",
+  "origins": [],
+  "title": "Two messages about one broken handle",
+  "trigger": "A customer starts a chat about a broken suitcase handle, then calls after the chat disconnects.",
+  "finish": "The customer gets one reply in the chosen channel and can reopen the same case with either reference.",
+  "measure": "Number of times the customer repeats the damage description after switching channels.",
+  "why": "The representative can preserve the customer’s first account and prevent two teams from promising different remedies.",
+  "boundary": "Confirm the customer’s identity through the approved private channel before linking any records. Keep transcripts out of shared queues.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Customer service representative",
+      "place": "Orgo · Phone desk → Verified contact",
+      "action": "Locate the caller’s order after the private identity check.",
+      "proof": "Verified order reference on the call",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M11",
+      "actor": "Customer service representative",
+      "place": "Orgo · Phone desk → Follow-up",
+      "action": "Take responsibility for the return call and note the preferred reply channel.",
+      "proof": "One callback owner and the customer’s channel choice",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Chat agent",
+      "place": "Orgo · Chat history → Lost sessions",
+      "action": "Find the interrupted chat and its attachment for the verified order.",
+      "proof": "Chat reference and handle photo",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Customer service representative",
+      "place": "Orgo · Compare cases → Suitcase",
+      "action": "Confirm that the order line and the damaged part match across both contacts.",
+      "proof": "Two contact references linked to one incident",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M25",
+      "actor": "Chat agent",
+      "place": "Orgo · Chat queue → Linked case",
+      "action": "Transfer the photo and mark the chat as covered by the accepted phone case.",
+      "proof": "One active response task with both references",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M52",
+      "actor": "Customer service representative",
+      "place": "Orgo · Linked case → Reply",
+      "action": "Send the next step on the chosen channel once and test both references.",
+      "proof": "Single delivered response linked from both contacts",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The order contains two identical suitcases",
+    "pattern": "M37",
+    "actor": "Customer service representative",
+    "place": "Orgo · Call notes → Item details",
+    "action": "Ask which luggage tag is on the damaged case and check it against the photo.",
+    "proof": "Tag linked to the right complaint",
+    "recovery": "If the tags differ, find the chat for the other suitcase and keep the two incidents separate."
+  }
+}

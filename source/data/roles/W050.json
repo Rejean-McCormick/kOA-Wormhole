@@ -1,0 +1,100 @@
+{
+  "id": "W050",
+  "role": "Small business owner",
+  "roleFr": "Propriétaire de PME",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Changer de fournisseur sans interrompre les livraisons",
+  "origins": [],
+  "title": "The first Friday with a new supplier",
+  "trigger": "A small print shop must change its weekly paper supplier without missing a Friday run of café menus.",
+  "finish": "The first new shipment passes a sample print and only the new supplier has next Friday’s order.",
+  "measure": "Number of missed or overlapping deliveries during the supplier change.",
+  "why": "The owner can line up the last old delivery, the first new delivery and the customer’s print deadline.",
+  "boundary": "Give suppliers the paper specification and delivery terms. Keep customer artwork and the other supplier’s correspondence private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M08",
+      "actor": "Small business owner",
+      "place": "Orgo · Menu run → Paper requirements",
+      "action": "Record the sheet size, finish, weekly quantity and latest delivery time.",
+      "proof": "Agreed receiving and sample print criteria",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Office coordinator",
+      "place": "Orgo · Standing orders → Final shipment",
+      "action": "Obtain the outgoing supplier’s last confirmed delivery date.",
+      "proof": "Final shipment notice for the existing order",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "New supplier",
+      "place": "Orgo · Supplier request → Availability",
+      "action": "Confirm the stock specification and the first Friday available for delivery.",
+      "proof": "Written offer with stock code, quantity and date",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M12",
+      "actor": "Small business owner",
+      "place": "Orgo · Delivery calendar → Supplier change",
+      "action": "Set the first order after the last old delivery and reserve a sample print slot.",
+      "proof": "Dated trial order with no overlapping delivery",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Press operator",
+      "place": "Orgo · Paper intake → Sample print",
+      "action": "Check the first shipment and compare a sample print with the approved menu.",
+      "proof": "Receiving count and accepted print sample",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M29",
+      "actor": "Small business owner",
+      "place": "Orgo · Standing orders → Next Friday",
+      "action": "Confirm the series with the new supplier and check next Friday’s order list.",
+      "proof": "One active weekly order and a supplier receipt",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The suppliers leave a Friday uncovered",
+    "pattern": "M44",
+    "actor": "Small business owner",
+    "place": "Orgo · Delivery calendar → Coverage gap",
+    "action": "Identify the uncovered run and request one extra shipment from the outgoing supplier.",
+    "proof": "Written confirmation of the extra shipment",
+    "recovery": "Move the final old date to cover the gap and recalculate the first new delivery."
+  }
+}

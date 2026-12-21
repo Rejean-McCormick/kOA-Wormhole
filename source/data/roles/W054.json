@@ -1,0 +1,100 @@
+{
+  "id": "W054",
+  "role": "Accountant",
+  "roleFr": "Comptable",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Expliquer un écart de fin de mois sur les cartons expédiés",
+  "origins": [],
+  "title": "The cartons that crossed month-end",
+  "trigger": "A warehouse report shows a jump in May dispatches. April and May exports label their date columns differently.",
+  "finish": "The reporting lead can reproduce the gap and trace it to cartons counted by different dates.",
+  "measure": "Number of cartons in the original gap still unexplained after comparing both periods.",
+  "why": "The accountant can connect a change in a report’s date rule to the specific rows it affects.",
+  "boundary": "Work with sample reporting extracts. Keep the two original close reports intact and leave any formal adjustment to a separate review.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M16",
+      "actor": "Accountant",
+      "place": "Orgo · Close review → April and May",
+      "action": "Save each export with its run date, row count and original column headings.",
+      "proof": "Two read-only extracts with recorded totals",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Reporting analyst",
+      "place": "Kristal · Report definitions → Dispatch date",
+      "action": "Find which export used packing dates and which used carrier pickup dates.",
+      "proof": "Dated definitions for both report versions",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Dispatch clerk",
+      "place": "Orgo · Shipping log → Month-end pickups",
+      "action": "List cartons packed in April and collected by the carrier in May.",
+      "proof": "Carton identifiers with both recorded dates",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Accountant",
+      "place": "Orgo · Variance review → Carton comparison",
+      "action": "Compare carton counts under each date rule and isolate the rows that move.",
+      "proof": "Side-by-side totals and the affected carton list",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M56",
+      "actor": "Accountant",
+      "place": "Orgo · Variance review → Explanation",
+      "action": "Trace one carton through both reports and show how the affected rows explain the gap.",
+      "proof": "Worked example linked to the full difference",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M33",
+      "actor": "Reporting analyst",
+      "place": "Orgo · Close review → Reproduction",
+      "action": "Repeat the comparison from the saved extracts and verify the explanation.",
+      "proof": "Same gap reproduced with every carton accounted for",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A carton number was reused",
+    "pattern": "M04",
+    "actor": "Dispatch clerk",
+    "place": "Orgo · Shipping log → Carrier references",
+    "action": "Check the carrier reference and depot for both uses of the carton number.",
+    "proof": "Two distinct shipment references",
+    "recovery": "Pair each row with its depot and carrier record, then repeat the carton comparison."
+  }
+}

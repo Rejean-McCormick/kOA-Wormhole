@@ -1,0 +1,122 @@
+{
+  "id": "W083",
+  "role": "Reader and witness",
+  "roleFr": "Lecteur témoin",
+  "group": "Culture and community",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Signaler un arrêt mal localisé sans apparaître dans le reportage",
+  "origins": [
+    {
+      "world": "ksm-math-atlas",
+      "name": "Noah",
+      "part": "sceptical reader",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D13"
+      ]
+    },
+    {
+      "world": "ksm-news-evidence",
+      "name": "Marc",
+      "part": "reader and witness",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D11"
+      ]
+    }
+  ],
+  "title": "The bench that never moved",
+  "trigger": "A neighbourhood story says the bus stop moved with its bench. A regular rider still boards at the old stop and wants to report it privately.",
+  "finish": "The rider finds the corrected boarding point on the public page and receives the newsroom’s reply without appearing in the story.",
+  "measure": "Number of times the rider must disclose contact details before receiving a private response.",
+  "why": "A frequent rider can distinguish a moved bench from a change in where the bus stops.",
+  "boundary": "Keep the reply address and travel routine in the private ticket. Publish the stop number and the verified public location only.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Reader and witness",
+      "place": "Konnaxion · Bus story → Private feedback",
+      "action": "Select the sentence about the move and describe boarding beside the original stop sign.",
+      "proof": "A private report links the sentence to the stop number",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M14",
+      "actor": "Reader and witness",
+      "place": "Kor · My reports → Reply choices",
+      "action": "Choose a private reply and withhold permission to publish the account or name.",
+      "proof": "A receipt records the reply channel and sharing limits",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Local reporter",
+      "place": "Kristal · Transit → Stop register",
+      "action": "Check the stop number and boarding location against the current transit notice.",
+      "proof": "The transit record confirms the stop remained in place",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Local reporter",
+      "place": "Orgo · Bus story → Revision",
+      "action": "Correct the boarding point and cite the transit notice in the revised sentence.",
+      "proof": "A correction distinguishes the bench move from the stop location",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M52",
+      "actor": "News editor",
+      "place": "Konnaxion · Bus story → Reader reply",
+      "action": "Post the checked correction and send its link through the original private ticket.",
+      "proof": "The public revision and the private reply share a reference",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Reader and witness",
+      "place": "Kor · My reports → Public story",
+      "action": "Open the reply link and check the stop location and the absence of personal details.",
+      "proof": "The rider confirms the public wording and private response",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D03",
+    "title": "Both directions share the street name",
+    "pattern": "M04",
+    "actor": "Reader and witness",
+    "place": "Kor · My reports → Stop details",
+    "action": "Add the direction of travel from the sign to distinguish the two stops.",
+    "proof": "The report names one stop and direction",
+    "recovery": "Describe the nearest public landmark and ask the reporter to match the stop register."
+  }
+}

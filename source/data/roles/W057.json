@@ -1,0 +1,121 @@
+{
+  "id": "W057",
+  "role": "Union steward",
+  "roleFr": "Délégué syndical",
+  "group": "Office and labour relations",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Négocier l’affichage des horaires sans identifier un membre",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Sonia",
+      "part": "union steward",
+      "kind": "direct",
+      "step": "D08",
+      "decisions": [
+        "D08"
+      ]
+    },
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Maya",
+      "part": "union representative",
+      "kind": "direct",
+      "step": "D11",
+      "decisions": [
+        "D11"
+      ]
+    }
+  ],
+  "title": "A shared question about late rosters",
+  "trigger": "Several members report that weekend rosters arrive too late to arrange transport. One also asks for private support.",
+  "finish": "Members can read the employer’s posting commitment and the individual follow-up remains in a separate private case.",
+  "measure": "Days between the promised posting date and the actual release of the next roster.",
+  "why": "The steward can raise a common scheduling issue without exposing the person seeking individual support.",
+  "boundary": "This exercise covers communications only. Individual accounts and representation choices stay in the private union workspace.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Union steward",
+      "place": "Orgo · Union inbox → Roster concerns",
+      "action": "Record the shared timing concern and ask what members agree to raise together.",
+      "proof": "Agreed group question about publication dates",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M14",
+      "actor": "Union steward",
+      "place": "Orgo · Union inbox → Private follow-up",
+      "action": "Open a restricted case for the member and agree on a private callback time.",
+      "proof": "Private case with a callback owner and date",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Roster coordinator",
+      "place": "Orgo · Roster archive → Release times",
+      "action": "Retrieve the release dates of the last two weekend rosters.",
+      "proof": "Two dated publication entries with names removed",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M24",
+      "actor": "Union steward",
+      "place": "Orgo · Collective issues → Posting request",
+      "action": "Use the release dates to ask for a posting commitment and check for identifying details.",
+      "proof": "Group request cleared of personal accounts",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M52",
+      "actor": "Roster coordinator",
+      "place": "Orgo · Posting request → Reply",
+      "action": "Confirm when and where the next weekend roster will appear.",
+      "proof": "Dated commitment naming the posting channel",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M47",
+      "actor": "Union steward",
+      "place": "Konnaxion · Members → Roster update",
+      "action": "Post the commitment for members and verify the private callback remains separate.",
+      "proof": "Member-visible date and separate restricted follow-up",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A date points to a single member",
+    "pattern": "M32",
+    "actor": "Union steward",
+    "place": "Orgo · Collective issues → Draft preview",
+    "action": "Check whether the date and team description identify a member together.",
+    "proof": "Revised wording approved for collective use",
+    "recovery": "Group the examples by posting week and ask the members to review the revised wording."
+  }
+}

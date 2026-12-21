@@ -1,0 +1,100 @@
+{
+  "id": "W073",
+  "role": "Bus driver",
+  "roleFr": "Chauffeur d’autobus",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Vérifier le nouvel arrêt et la correspondance des voyageurs",
+  "origins": [],
+  "title": "Which stop serves the community centre?",
+  "trigger": "The trip sheet lists a temporary bus stop. A rider needs to meet the community centre shuttle at a step-free stop.",
+  "finish": "The rider confirms the temporary stop and the shuttle attendant acknowledges the agreed transfer.",
+  "measure": "Minutes from the rider’s transfer request to confirmation by the connecting shuttle.",
+  "why": "The bus driver can spot the difference between a route bulletin and the stop a connecting service expects to use.",
+  "boundary": "Use only approved stop information in this simulation. Keep the rider’s contact details out of route notices.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Bus driver",
+      "place": "Orgo · Route 8 → Transfer request",
+      "action": "Record the requested connection and the need for a step-free meeting point.",
+      "proof": "Trip reference and requested transfer time",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Transit dispatcher",
+      "place": "Kristal · Route 8 → Current bulletin",
+      "action": "Verify the temporary stop code, effective dates and recorded access features.",
+      "proof": "Active bulletin lists stop T8 and step-free access",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Shuttle attendant",
+      "place": "Orgo · Centre shuttle → Connections",
+      "action": "Reserve a transfer window for the requested trip pending the confirmed stop code.",
+      "proof": "Transfer window held for the Route 8 connection",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Bus driver",
+      "place": "Orgo · Route 8 → Connection board",
+      "action": "Match T8 to the transfer window and obtain the attendant’s agreement to meet there.",
+      "proof": "Both services confirm the same stop code and time",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Bus driver",
+      "place": "Orgo · Transfer request → Rider reply",
+      "action": "Explain the confirmed stop change and ask the rider to identify the meeting point.",
+      "proof": "Rider confirms T8 and the community centre shuttle",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Shuttle attendant",
+      "place": "Orgo · Centre shuttle → Handoff log",
+      "action": "Acknowledge the transfer to the driver and record the actual meeting time.",
+      "proof": "Dated T8 handoff linked to the original request",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The bulletin expires before the trip",
+    "pattern": "M38",
+    "actor": "Transit dispatcher",
+    "place": "Kristal · Route 8 → Next bulletin",
+    "action": "Check which approved stop and access entry applies at the exact transfer time.",
+    "proof": "Stop and access entry valid throughout the transfer",
+    "recovery": "Obtain the replacement bulletin and confirm a new meeting point with the shuttle before notifying the rider."
+  }
+}

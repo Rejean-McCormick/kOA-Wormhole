@@ -1,0 +1,147 @@
+{
+  "id": "W019",
+  "role": "University professor",
+  "roleFr": "Professeur universitaire",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Réexaminer la contribution d’un étudiant à la conception d’une carte",
+  "origins": [
+    {
+      "world": "ksm-university",
+      "name": "Olivier",
+      "part": "professor",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D07"
+      ]
+    },
+    {
+      "world": "ksm-university",
+      "name": "Fatima",
+      "part": "assessor",
+      "kind": "related",
+      "step": "D10",
+      "decisions": [
+        "D10",
+        "D11"
+      ]
+    },
+    {
+      "world": "ksm-math-atlas",
+      "name": "Maya",
+      "part": "department member",
+      "kind": "related",
+      "step": "D07",
+      "decisions": [
+        "D07",
+        "D11"
+      ]
+    }
+  ],
+  "title": "Who drew the cafeteria map?",
+  "trigger": "A student challenges the design portion of a C4 project assessment. The submitted campus map lists only the presenter.",
+  "finish": "The student receives a reasoned review tied to the design evidence, and the team can see the agreed contributor credits.",
+  "measure": "Count disputed assessment criteria that still lack an explanation linked to a versioned contribution.",
+  "why": "The professor can trace a student’s work across drafts and apply the course rubric to contributions made away from the podium.",
+  "boundary": "Keep the appeal and individual assessment private. Share only contributor credits agreed by the team.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M46",
+      "actor": "University professor",
+      "place": "Ékole · C4 → Review request",
+      "action": "Record the disputed design criterion and ask which map version shows the student’s work.",
+      "proof": "Review request linked to the design criterion",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M09",
+      "actor": "Student",
+      "place": "Kor · My work → C4 evidence",
+      "action": "Attach the dated legend sketch and the draft sent to the team before the presentation.",
+      "proof": "Two dated contributions linked to the request",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Course assistant",
+      "place": "Orgo · C4 → Submission history",
+      "action": "Find the team’s submitted map and the version history of its legend.",
+      "proof": "Submission and legend history with author labels",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "University professor",
+      "place": "Ékole · C4 → Contribution review",
+      "action": "Match the student’s sketch and draft to the submitted legend and document the credit.",
+      "proof": "Contribution record tied to the final map",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M43",
+      "actor": "University professor",
+      "place": "Ékole · C4 → Private decision",
+      "action": "Reassess the design criterion and send the student the reasons for the outcome.",
+      "proof": "Private decision citing the rubric and map version",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M42",
+      "actor": "Course assistant",
+      "place": "Orgo · C4 → Team credits",
+      "action": "Confirm the credit wording with the team and update the map caption.",
+      "proof": "Team-approved caption naming the design contribution",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M59",
+      "actor": "University professor",
+      "place": "Ékole · C4 → Review closure",
+      "action": "Verify delivery of the private decision and check the caption for assessment details.",
+      "proof": "Decision receipt and caption free of grades",
+      "needs": [
+        "D05",
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The legend was saved under a shared login",
+    "pattern": "M33",
+    "actor": "Course assistant",
+    "place": "Orgo · C4 → Contribution check",
+    "action": "Obtain an independent account of the handoff and match it to the dated drafts.",
+    "proof": "Corroborated draft history or an explicit gap",
+    "recovery": "Ask for the original handoff message and mark any unsupported attribution as unresolved."
+  }
+}

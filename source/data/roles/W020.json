@@ -1,0 +1,121 @@
+{
+  "id": "W020",
+  "role": "Vocational instructor",
+  "roleFr": "Formateur professionnel",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Vérifier une compétence acquise en atelier de couture",
+  "origins": [
+    {
+      "world": "ksm-ekole-secondary",
+      "name": "André",
+      "part": "workshop mentor",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D11"
+      ]
+    },
+    {
+      "world": "ksm-credentials",
+      "name": "Nadia",
+      "part": "workshop instructor",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03"
+      ]
+    }
+  ],
+  "title": "A second apron for the workshop",
+  "trigger": "An apprentice at a community sewing workshop wants feedback on placing a pocket independently after a guided example.",
+  "finish": "The apprentice can show which pocket met the agreed criteria unaided and name one skill to practise next.",
+  "measure": "Record the number of prompts needed on the second apron and the criteria met without help.",
+  "why": "The instructor can distinguish the apprentice’s own decisions from the help given during a demonstration.",
+  "boundary": "Use practice materials and a simulated workshop record. Describe observed work only and make no claim of trade certification.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M08",
+      "actor": "Vocational instructor",
+      "place": "Akor · Apron task → Criteria",
+      "action": "Agree on pocket position, alignment and a usable opening with the apprentice.",
+      "proof": "Three observable criteria on the practice sheet",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M20",
+      "actor": "Vocational instructor",
+      "place": "Akor · Practice sheet → Guided sample",
+      "action": "Demonstrate the first pocket and mark where the apprentice received help.",
+      "proof": "Guided apron labelled with the assistance given",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M19",
+      "actor": "Apprentice",
+      "place": "Akor · My attempt → Second apron",
+      "action": "Complete a second practice pocket and identify any point where help was needed.",
+      "proof": "Second apron with the apprentice’s assistance note",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M57",
+      "actor": "Vocational instructor",
+      "place": "Akor · Second apron → Observation",
+      "action": "Review the second pocket against each criterion and record any prompts separately.",
+      "proof": "Criterion-by-criterion observation of the second apron",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Apprentice",
+      "place": "EkoH · Practice record → My next try",
+      "action": "Point to the unaided work and describe one improvement for the next attempt.",
+      "proof": "Apprentice’s explanation and a chosen practice goal",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M58",
+      "actor": "Vocational instructor",
+      "place": "EkoH · Workshop → Evidence review",
+      "action": "Check the two sample labels and save the observation with the apprentice’s goal.",
+      "proof": "Dated record separating guided and independent work",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The sample tags came loose",
+    "pattern": "M04",
+    "actor": "Apprentice",
+    "place": "Akor · Practice sheet → Sample match",
+    "action": "Match each apron to its dated work photo and ask the instructor to check the labels.",
+    "proof": "Two sample identities confirmed against the photos",
+    "recovery": "If the photos are inconclusive, make a fresh independent sample and document it separately."
+  }
+}

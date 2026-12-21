@@ -1,0 +1,124 @@
+{
+  "id": "W081",
+  "role": "Journalist",
+  "roleFr": "Journaliste",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Distinguer le nombre d’entrées du nombre de billets",
+  "origins": [
+    {
+      "world": "ksm-news-evidence",
+      "name": "Émilie",
+      "part": "journalist",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D03",
+        "D08",
+        "D10"
+      ]
+    },
+    {
+      "world": "ksm-jeremie",
+      "name": "Émilie",
+      "part": "journalist",
+      "kind": "direct",
+      "step": "D12",
+      "decisions": [
+        "D12"
+      ]
+    }
+  ],
+  "title": "How many people came to the festival?",
+  "trigger": "A festival release claims 420 visitors. The box office lists 307 distinct tickets, and one reader remembers going through the gate three times.",
+  "finish": "The story reports 420 admissions on 307 distinct tickets and tells readers why the headcount is unknown.",
+  "measure": "Number of claims about attendance that a second reader can trace to a source with a defined unit.",
+  "why": "A journalist can ask what the gate actually counted before an estimate becomes the headline.",
+  "boundary": "Use aggregate figures. Keep the reader’s ticket and contact details out of the story. A single account can illustrate how re-entry worked.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Journalist",
+      "place": "Kristal · Festival → Releases",
+      "action": "Find the release with the visitor claim and save its date, wording and edition.",
+      "proof": "A dated excerpt containing the disputed figure",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "Box office manager",
+      "place": "Orgo · Festival → Gate log",
+      "action": "Explain which scans count as admissions and how returns appear in the ticket total.",
+      "proof": "A gate summary with 420 scans and 307 distinct ticket codes",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Journalist",
+      "place": "Orgo · Reporting → Reader interview",
+      "action": "Ask how the reader entered three times and record what may be quoted.",
+      "proof": "An agreed account of two returns on the same ticket",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Journalist",
+      "place": "Kristal · Reporting → Evidence",
+      "action": "Match each number to its unit and use the reader’s experience to illustrate re-entry.",
+      "proof": "A draft with two sourced counts and no inferred headcount",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Journalist",
+      "place": "Orgo · Story → Copy desk",
+      "action": "Ask a copy editor to test the headline and the quote against the source notes.",
+      "proof": "A second reading confirms both units and the agreed wording",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Copy editor",
+      "place": "Konnaxion · Festival → Story",
+      "action": "Publish the checked headline, figures and explanation of the counting limit.",
+      "proof": "Live copy pairs each count with its unit and identifies the source",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The gate total includes a test run",
+    "pattern": "M38",
+    "actor": "Box office manager",
+    "place": "Orgo · Gate log → Test scans",
+    "action": "Check the report filter against the pre-opening test log.",
+    "proof": "A dated export excludes all test scans",
+    "recovery": "Separate the test interval and send the corrected tally back to the reporter."
+  }
+}

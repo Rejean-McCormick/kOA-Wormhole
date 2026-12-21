@@ -1,0 +1,109 @@
+{
+  "id": "W023",
+  "role": "Specialist physician",
+  "roleFr": "Médecin spécialiste",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Faire accuser réception de la bonne version d’un rapport",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Hugo",
+      "part": "specialist physician",
+      "kind": "direct",
+      "step": "D12",
+      "decisions": [
+        "D12"
+      ]
+    },
+    {
+      "world": "ksm-health-continuity",
+      "name": "David",
+      "part": "responsible clinician",
+      "kind": "related",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D08"
+      ]
+    }
+  ],
+  "title": "A new cover sheet for report S14",
+  "trigger": "The referring office spots its old clinic code on the cover of signed report S14. The specialist receives a correction request.",
+  "finish": "The referring office acknowledges signed revision S14B and can distinguish it from the archived S14.",
+  "measure": "Minutes between the revised signature and acknowledgement of that exact version.",
+  "why": "The specialist can confirm what changed under the new signature without obscuring the first report.",
+  "boundary": "Use fictional report references. Only the cover sheet routing changes. Keep report content inside Klinik.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Specialist physician",
+      "place": "Klinik · Signed reports → S14",
+      "action": "Open a correction request for the clinic code and link it to signed report S14.",
+      "proof": "Dated request limited to the cover sheet",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Referral clerk",
+      "place": "Orgo · Routing directory → Clinic codes",
+      "action": "Confirm the new office code against the current entry for the referring team.",
+      "proof": "Dated directory entry for the receiving office",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M42",
+      "actor": "Specialist physician",
+      "place": "Klinik · S14 → Revision S14B",
+      "action": "Correct the cover sheet and preserve S14 with a link to the proposed revision.",
+      "proof": "S14B draft with the changed code highlighted",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M35",
+      "actor": "Specialist physician",
+      "place": "Klinik · S14B → Signature",
+      "action": "Compare both versions, sign S14B and release it to the confirmed office.",
+      "proof": "Signed revision with the office code and release time",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M26",
+      "actor": "Referring physician",
+      "place": "Klinik · Incoming reports → S14B",
+      "action": "Open the signed revision and return an acknowledgement naming the version received.",
+      "proof": "Receipt for S14B with S14 listed as superseded",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The preview still shows the old footer",
+    "pattern": "M32",
+    "actor": "Specialist physician",
+    "place": "Klinik · S14B → Print preview",
+    "action": "Check the office code on each page of the release preview.",
+    "proof": "Cover and footer carry the same current code",
+    "recovery": "Regenerate the preview from S14B and compare every page before signing."
+  }
+}

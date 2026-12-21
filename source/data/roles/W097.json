@@ -1,0 +1,112 @@
+{
+  "id": "W097",
+  "role": "Records officer",
+  "roleFr": "Technicien en gestion documentaire",
+  "group": "Industry and specialist services",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Archiver le procès-verbal approuvé en préservant le brouillon",
+  "origins": [
+    {
+      "world": "ksm-news-evidence",
+      "name": "Anne",
+      "part": "source manager",
+      "kind": "related",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D06"
+      ]
+    }
+  ],
+  "title": "Two files called final",
+  "trigger": "A committee clerk finds two copies of the May minutes marked final. They name different rooms for the next meeting.",
+  "finish": "The clerk retrieves the approved minutes from the archive. A records reviewer can still trace the earlier draft.",
+  "measure": "Time how long the clerk takes to find the approved copy by meeting date alone.",
+  "why": "The records officer keeps a draft available for review without letting it stand in for the approved minutes.",
+  "boundary": "Keep draft comments in the restricted archive. Give committee readers access only to the approved copy.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M09",
+      "actor": "Records officer",
+      "place": "Orgo · May meeting → Intake",
+      "action": "Register the two originals as C and D with their dates, sources and room references.",
+      "proof": "Two distinct entries under one meeting number",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Committee clerk",
+      "place": "Orgo · May meeting → Approval log",
+      "action": "Match the approval entry to the file reference and room named in the signed motion.",
+      "proof": "Motion links copy D to the garden room",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M14",
+      "actor": "Archive administrator",
+      "place": "Orgo · Archive → Test views",
+      "action": "Test separate reader and reviewer views with a sample draft and an approved sample.",
+      "proof": "Only the reviewer can open the sample draft",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M58",
+      "actor": "Records officer",
+      "place": "Orgo · May meeting → Archive",
+      "action": "File D as approved and C as a restricted draft. Link both to the motion for review.",
+      "proof": "Two retrievable originals with status and a reviewer link",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M49",
+      "actor": "Records officer",
+      "place": "Orgo · Committee index → May",
+      "action": "Give the clerk the reader view and check which entry appears in a date search.",
+      "proof": "One reader result for May pointing to D",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M32",
+      "actor": "Committee clerk",
+      "place": "Orgo · Committee index → Search",
+      "action": "Search by date as a reader and check the room against the signed motion.",
+      "proof": "Reader test finds D and the garden room with no draft link",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "An old bookmark opens the draft",
+    "pattern": "M51",
+    "actor": "Archive administrator",
+    "place": "Orgo · Archive → Earlier links",
+    "action": "Withdraw the draft’s old sharing link and test the bookmark in the reader view.",
+    "proof": "Reader denied on the old link while the reviewer retains C",
+    "recovery": "Remove the shared folder shortcut and repeat the reader test before opening the index."
+  }
+}

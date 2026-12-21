@@ -1,0 +1,100 @@
+{
+  "id": "W049",
+  "role": "Cleaner",
+  "roleFr": "Préposé à l’entretien ménager",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Rendre une salle disponible malgré une clé manquante",
+  "origins": [],
+  "title": "The hall key is missing",
+  "trigger": "A craft fair has ended. The cleaner arrives to reset the hall for choir practice and finds the key hook empty.",
+  "finish": "The choir organizer accepts the cleared hall and the authorized replacement key is back at the desk.",
+  "measure": "Minutes between the access request and handover of the reset hall.",
+  "why": "The cleaner can separate work that can start in the corridor from work that requires entry to the hall.",
+  "boundary": "The building attendant controls replacement keys. Keep key identifiers and custody details out of the event calendar.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Cleaner",
+      "place": "Orgo · Hall turnover → Entry issue",
+      "action": "Report the empty key hook and the time the choir needs the hall.",
+      "proof": "Access request tied to the choir booking",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M35",
+      "actor": "Building attendant",
+      "place": "Orgo · Key desk → Temporary issue",
+      "action": "Verify the hall assignment and issue a temporary key to the cleaner.",
+      "proof": "Recorded key issue to the assigned cleaner",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M15",
+      "actor": "Cleaner",
+      "place": "Orgo · Corridor → Reset cart",
+      "action": "Gather the reset supplies and open the choir’s seating plan outside the hall.",
+      "proof": "Prepared cart and current seating plan",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M19",
+      "actor": "Cleaner",
+      "place": "Orgo · Hall turnover → Choir layout",
+      "action": "Clear the craft tables, clean the hall and arrange chairs in the requested rows.",
+      "proof": "Completed reset list with chair count",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M36",
+      "actor": "Choir organizer",
+      "place": "Orgo · Choir booking → Walkthrough",
+      "action": "Compare the seating and clear floor area with the rehearsal plan.",
+      "proof": "Organizer’s acceptance of the reset hall",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Cleaner",
+      "place": "Orgo · Key desk → Turnover record",
+      "action": "Return the temporary key and attach its receipt to the accepted turnover.",
+      "proof": "Key return receipt and signed hall handover",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "A vendor left a box by the risers",
+    "pattern": "M41",
+    "actor": "Cleaner",
+    "place": "Orgo · Hall turnover → Found property",
+    "action": "Tag the box with the hall and event reference for the attendant.",
+    "proof": "Found-property receipt for the box",
+    "recovery": "Have the attendant collect the box and recheck the cleared riser area with the organizer."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "W039",
+  "role": "Lawyer",
+  "roleFr": "Avocat",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Remettre au client une seule version approuvée de sa lettre",
+  "origins": [
+    {
+      "world": "ksm-police-ops",
+      "name": "Éric",
+      "part": "legal reviewer",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04"
+      ]
+    }
+  ],
+  "title": "Two drafts of the client’s covering letter",
+  "trigger": "A client approved a covering letter for a document package. A second draft has a different attachment list and an older return address.",
+  "finish": "The client confirms receipt of a single approved letter and its matching attachments. Both earlier drafts remain traceable.",
+  "measure": "Count attachment or address differences found after the client approves the final preview.",
+  "why": "The lawyer can trace each disputed line back to the client’s instructions before authorizing a single version for release.",
+  "boundary": "Use invented correspondence and document labels. Restrict drafts to the file team and send only the approved package to the client.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M41",
+      "actor": "Lawyer",
+      "place": "Orgo · Client file L12 → Draft review",
+      "action": "Hold both drafts out of the outgoing queue and assign each a version label.",
+      "proof": "Drafts A and B retained with dispatch paused",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "File clerk",
+      "place": "Orgo · L12 → Client instructions",
+      "action": "Locate the latest dated return address supplied by the client and cite the source.",
+      "proof": "Verified address reference linked to the instruction date",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Legal assistant",
+      "place": "Orgo · L12 → Attachment register",
+      "action": "List the approved attachments and match each to its document reference.",
+      "proof": "Register of approved attachments with version IDs",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "Lawyer",
+      "place": "Orgo · L12 → Compare drafts",
+      "action": "Prepare version C using the verified address and register and mark both changes for review.",
+      "proof": "Draft C with sources for the address and enclosure list",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M07",
+      "actor": "Client",
+      "place": "Kor · Private correspondence → L12",
+      "action": "Check the new address and enclosure list and confirm the exact preview approved.",
+      "proof": "Dated client approval naming version C",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M35",
+      "actor": "Lawyer",
+      "place": "Orgo · L12 → Release review",
+      "action": "Compare the package to the approved preview and authorize only version C for dispatch.",
+      "proof": "Release record for C and its listed attachments",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M53",
+      "actor": "Legal assistant",
+      "place": "Orgo · L12 → Delivery receipts",
+      "action": "Deliver C through the agreed channel and obtain confirmation of the letter and enclosures.",
+      "proof": "Client receipt naming C and each enclosed document",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "A tracked comment appears on the print copy",
+    "pattern": "M14",
+    "actor": "Lawyer",
+    "place": "Orgo · L12 → Recipient preview",
+    "action": "Check the recipient copy for internal comments and compare it with the approved text.",
+    "proof": "Clean recipient preview matching the approved wording",
+    "recovery": "Remove the comment from the export and compare the result with the approved preview again."
+  }
+}

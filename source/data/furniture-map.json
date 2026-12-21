@@ -1,0 +1,147 @@
+{
+  "D01": {
+    "pattern": "M01",
+    "needs": [],
+    "proof": "B24 purchase order and 24 numbers assigned by room",
+    "guard": false
+  },
+  "D02": {
+    "pattern": "M16",
+    "needs": [
+      "D01"
+    ],
+    "proof": "Plan B linked to A with a chair marking the reader’s position",
+    "guard": false
+  },
+  "D03": {
+    "pattern": "M10",
+    "needs": [
+      "D01"
+    ],
+    "proof": "24 tops reserved from F8, including table 01",
+    "guard": false
+  },
+  "D04": {
+    "pattern": "M07",
+    "needs": [
+      "D02"
+    ],
+    "proof": "Claire’s approval of B for both rooms",
+    "guard": true
+  },
+  "D05": {
+    "pattern": "M20",
+    "needs": [
+      "D03",
+      "D04"
+    ],
+    "proof": "Photo of table 01 linked to plan B and lot F8",
+    "guard": false
+  },
+  "D06": {
+    "pattern": "M32",
+    "needs": [
+      "D05"
+    ],
+    "proof": "Judith’s checks of the opening and finish on 01",
+    "guard": true
+  },
+  "D07": {
+    "pattern": "M35",
+    "needs": [
+      "D06"
+    ],
+    "proof": "Claire’s acceptance of 01 and authorization for 02–24",
+    "guard": true
+  },
+  "D08": {
+    "pattern": "M25",
+    "needs": [
+      "D07"
+    ],
+    "proof": "Éloi’s record through 12 and handoff offer to Maude",
+    "guard": false
+  },
+  "D09": {
+    "pattern": "M27",
+    "needs": [
+      "D08"
+    ],
+    "proof": "Maude’s acknowledgement for 13–24 under B",
+    "guard": true
+  },
+  "D10": {
+    "pattern": "M10",
+    "needs": [
+      "D07"
+    ],
+    "proof": "Dock confirmed for day 10 from 8 to 9 am",
+    "guard": false
+  },
+  "D11": {
+    "pattern": "M21",
+    "needs": [
+      "D09"
+    ],
+    "proof": "Tags 13–24 linked to their assigned rooms",
+    "guard": false
+  },
+  "D12": {
+    "pattern": "M41",
+    "needs": [
+      "D11"
+    ],
+    "proof": "Photo of table 17 on hold and list of 23 cleared tables",
+    "guard": true
+  },
+  "D13": {
+    "pattern": "M42",
+    "needs": [
+      "D12"
+    ],
+    "proof": "Two views of table 17 and a reinspection request",
+    "guard": false
+  },
+  "D14": {
+    "pattern": "M23",
+    "needs": [
+      "D12"
+    ],
+    "proof": "Draft slip for 16 and 7 packages excluding 17",
+    "guard": false
+  },
+  "D15": {
+    "pattern": "M32",
+    "needs": [
+      "D13"
+    ],
+    "proof": "Judith’s signed release for table 17",
+    "guard": true
+  },
+  "D16": {
+    "pattern": "M30",
+    "needs": [
+      "D10",
+      "D14",
+      "D15"
+    ],
+    "proof": "Slip for 24 distinct numbers handed over at the dock",
+    "guard": true
+  },
+  "D17": {
+    "pattern": "M36",
+    "needs": [
+      "D16"
+    ],
+    "proof": "Claire’s signed receipt for 16 and 8 tables",
+    "guard": true
+  },
+  "D18": {
+    "pattern": "M59",
+    "needs": [
+      "D17"
+    ],
+    "proof": "Anaïs’s closure of B24 with 24 lines accepted and no open issues",
+    "guard": true
+  }
+}

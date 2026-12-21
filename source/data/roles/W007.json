@@ -1,0 +1,112 @@
+{
+  "id": "W007",
+  "role": "Patient",
+  "roleFr": "Patient",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": true,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Retrouver hors ligne la nouvelle heure de la navette",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Mathieu",
+      "part": "Innu patient",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D14"
+      ]
+    }
+  ],
+  "title": "The return shuttle after three",
+  "trigger": "An Innu patient on trip V26 learns the three o’clock shuttle will leave before the visit ends.",
+  "finish": "The patient can find the new pickup time and door in the chosen language with the phone offline.",
+  "measure": "Time the patient’s first successful lookup of the new door and departure without a connection.",
+  "why": "The patient knows which language and format will be useful on the trip home.",
+  "boundary": "Ask the patient to choose the language. Share trip details with the travel team and keep clinical information out of the itinerary.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Patient",
+      "place": "Kor · My trips → V26",
+      "action": "Request a later ride and choose Innu-aimun audio with a printed backup.",
+      "proof": "V26 request with language and format preferences",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Travel coordinator",
+      "place": "HospitalOps · V26 → Return seats",
+      "action": "Reserve a later seat and confirm the departure time and pickup door.",
+      "proof": "Booking with the new time and door",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M24",
+      "actor": "Interpreter",
+      "place": "diK · V26 → Audio directions",
+      "action": "Prepare the requested audio from the confirmed itinerary and check the door name.",
+      "proof": "Audio linked to the revised booking",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M22",
+      "actor": "Travel coordinator",
+      "place": "HospitalOps · V26 → Travel card",
+      "action": "Print the updated time, door and booking reference on a pocket card.",
+      "proof": "Dated card bearing the revised trip reference",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M37",
+      "actor": "Patient",
+      "place": "Kor · V26 → Travel preview",
+      "action": "Listen to the recording and point out the same time and door on the card.",
+      "proof": "Matching pickup details identified by the patient",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Patient",
+      "place": "Kor · Offline trips → V26",
+      "action": "Open the saved audio offline and use the card to confirm where to meet the shuttle.",
+      "proof": "Successful offline replay and pickup check",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The phone still plays the first recording",
+    "pattern": "M45",
+    "actor": "Patient",
+    "place": "Kor · Offline trips → Saved copies",
+    "action": "Compare the saved trip reference with the revised card and refresh the audio.",
+    "proof": "Saved recording bearing the current trip reference",
+    "recovery": "Ask the travel coordinator to resend the checked recording and try it offline again."
+  }
+}

@@ -1,0 +1,4875 @@
+{
+  "workshops": [
+    {
+      "id": "ksm-roadworks",
+      "title": "The delivery truck on Maple Street",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Mireille",
+          "role": "shopkeeper",
+          "app": "Konnaxion",
+          "area": "My street",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Joëlle",
+          "role": "city coordinator",
+          "app": "Konnaxion",
+          "area": "Section A mandate",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Martin",
+          "role": "worker",
+          "app": "Orgo",
+          "area": "Shift assignment",
+          "support": [
+            "Kor"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Nadia",
+          "role": "site supervisor",
+          "app": "Orgo",
+          "area": "Site access",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Martin",
+          "role": "worker",
+          "app": "Orgo",
+          "area": "Work discrepancy",
+          "support": [
+            "Kor"
+          ],
+          "proposal": {
+            "after": [
+              "D04"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Inès",
+          "role": "engineer",
+          "app": "Orgo",
+          "area": "Plan revision",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Nadia",
+          "role": "site supervisor",
+          "app": "Orgo",
+          "area": "Shift dependencies",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Sonia",
+          "role": "union steward",
+          "app": "Konnaxion",
+          "area": "Relief coverage",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Joëlle",
+          "role": "city coordinator",
+          "app": "Konnaxion",
+          "area": "Closure notice",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Luc",
+          "role": "site inspector",
+          "app": "Orgo",
+          "area": "Inspection findings",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Luc",
+          "role": "site inspector",
+          "app": "Orgo",
+          "area": "Inspection clearance",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Joëlle",
+          "role": "city coordinator",
+          "app": "Konnaxion",
+          "area": "Reopening authorization",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D13",
+          "actor": "Nadia",
+          "role": "site supervisor",
+          "app": "Orgo",
+          "area": "Access confirmation",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D12"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D14",
+          "actor": "Mireille",
+          "role": "shopkeeper",
+          "app": "Konnaxion",
+          "area": "Block notice",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09",
+              "D13"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-ekole",
+      "title": "One ramp and twelve bread rolls",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Julie",
+          "role": "teacher",
+          "app": "Ékole Québec",
+          "area": "Lesson preparation",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Hugo",
+          "role": "activity leader",
+          "app": "Akor",
+          "area": "Supervision check",
+          "support": [
+            "Ékole",
+            "Roblox"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Émile",
+          "role": "eight-year-old student",
+          "app": "Ékole",
+          "area": "My route",
+          "support": [
+            "Roblox"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Amira",
+          "role": "student in class",
+          "app": "Ékole",
+          "area": "Basket workshop",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Lou",
+          "role": "student in class",
+          "app": "Ékole",
+          "area": "Bakery plan",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03",
+              "D04"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Sophie",
+          "role": "parent",
+          "app": "Ékole",
+          "area": "Family messages",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Julie",
+          "role": "teacher",
+          "app": "Orgo",
+          "area": "Mission reminders",
+          "support": [
+            "Ékole"
+          ],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Lou",
+          "role": "student in class",
+          "app": "Ékole",
+          "area": "Revised floor plan",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05",
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Hugo",
+          "role": "activity leader",
+          "app": "Ékole",
+          "area": "Catch-up materials",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Émile",
+          "role": "eight-year-old student",
+          "app": "Ékole",
+          "area": "Delivery trial",
+          "support": [
+            "Roblox"
+          ],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Lou",
+          "role": "student in class",
+          "app": "Ékole",
+          "area": "My basket count",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Julie",
+          "role": "teacher",
+          "app": "Ékole",
+          "area": "Student feedback",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-ekole-secondary",
+      "title": "The greenhouse with two suns",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Rosalie",
+          "role": "student",
+          "app": "Ékole",
+          "area": "Project roles",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Nathan",
+          "role": "student",
+          "app": "Orgo",
+          "area": "Project dependencies",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Elias",
+          "role": "teacher",
+          "app": "Ékole",
+          "area": "Placement approvals",
+          "support": [
+            "Akor"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "André",
+          "role": "workshop mentor",
+          "app": "Akor",
+          "area": "Placement notebook",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Laurence",
+          "role": "student",
+          "app": "Ékole",
+          "area": "Private project messages",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Elias",
+          "role": "teacher",
+          "app": "Orgo",
+          "area": "Team assignments",
+          "support": [
+            "Ékole"
+          ],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Nathan",
+          "role": "student",
+          "app": "Orgo",
+          "area": "Sensor trials",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D04",
+              "D06"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Rosalie",
+          "role": "student",
+          "app": "Orgo",
+          "area": "Comparison offer",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Elias",
+          "role": "teacher",
+          "app": "Ékole",
+          "area": "Drawing comparison",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Laurence",
+          "role": "student",
+          "app": "Ékole",
+          "area": "Learning deadlines",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "André",
+          "role": "workshop mentor",
+          "app": "Akor",
+          "area": "Workshop feedback",
+          "support": [
+            "Ékole"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Elias",
+          "role": "teacher",
+          "app": "Ékole",
+          "area": "Interpretation results",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D10",
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-university",
+      "title": "Four minutes faster at the cafeteria?",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Olivier",
+          "role": "professor",
+          "app": "Ékole",
+          "area": "Course materials",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Lina",
+          "role": "geography student",
+          "app": "Ékole",
+          "area": "Mentoring appointment",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Lina",
+          "role": "geography student",
+          "app": "Konnaxion",
+          "area": "Symposium discussion",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Jo",
+          "role": "design student",
+          "app": "Konnaxion",
+          "area": "Timing objection",
+          "support": [
+            "Katalyse"
+          ],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Jo",
+          "role": "design student",
+          "app": "Akor",
+          "area": "Map assignment",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Lina",
+          "role": "geography student",
+          "app": "Orgo",
+          "area": "Analysis handoff",
+          "support": [
+            "Katalyse"
+          ],
+          "proposal": {
+            "after": [
+              "D04",
+              "D05"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Olivier",
+          "role": "professor",
+          "app": "Ékole",
+          "area": "Assessment criteria",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Lina",
+          "role": "geography student",
+          "app": "Ékole",
+          "area": "Study break",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D06",
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Lina",
+          "role": "geography student",
+          "app": "Ékole",
+          "area": "Private appeal",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Fatima",
+          "role": "assessor",
+          "app": "Ékole",
+          "area": "Assessment evidence",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Fatima",
+          "role": "assessor",
+          "app": "Ékole",
+          "area": "Learning recognition",
+          "support": [
+            "EkoH"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Jo",
+          "role": "design student",
+          "app": "Orgo",
+          "area": "Map credits",
+          "support": [
+            "Ékole"
+          ],
+          "proposal": {
+            "after": [
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-police-ops",
+      "title": "The sign past the bend",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Lina",
+          "role": "driver",
+          "app": "Kor",
+          "area": "Language and format",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "Kristal-Law",
+          "area": "Local source search",
+          "support": [
+            "PoliceOps"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "Kristal-Law",
+          "area": "Related provisions",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Éric",
+          "role": "legal reviewer",
+          "app": "PoliceOps",
+          "area": "Edition review",
+          "support": [
+            "Kristal-Law"
+          ],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "Location verification",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Inès",
+          "role": "interpreter",
+          "app": "Orgo",
+          "area": "Interpretation assignment",
+          "support": [
+            "diK"
+          ],
+          "proposal": {
+            "after": [
+              "D04",
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "Public copy preview",
+          "support": [
+            "Kristal-Law"
+          ],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Sophie",
+          "role": "supervisor",
+          "app": "PoliceOps",
+          "area": "Paper delivery",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "Observation report",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Lina",
+          "role": "driver",
+          "app": "Kor",
+          "area": "Correction request",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08",
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-hospital-ops",
+      "title": "The three o’clock shuttle",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Mathieu",
+          "role": "Innu patient",
+          "app": "Kor",
+          "area": "Trip preferences",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Anne",
+          "role": "hospital coordinator",
+          "app": "HospitalOps",
+          "area": "Travel and lodging",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Paul",
+          "role": "transport agent",
+          "app": "HospitalOps",
+          "area": "Pickup confirmation",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Élise",
+          "role": "language reviewer and interpreter",
+          "app": "Kor",
+          "area": "Directions review",
+          "support": [
+            "diK"
+          ],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Jo",
+          "role": "orderly",
+          "app": "Orgo",
+          "area": "Escort assignment",
+          "support": [
+            "HospitalOps"
+          ],
+          "proposal": {
+            "after": [
+              "D04"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Marie",
+          "role": "nurse",
+          "app": "Klinik",
+          "area": "Visit assistance",
+          "support": [
+            "diK"
+          ],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Marie",
+          "role": "nurse",
+          "app": "Klinik",
+          "area": "Consultation timing",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Marie",
+          "role": "nurse",
+          "app": "Klinik",
+          "area": "Travel handoff",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Anne",
+          "role": "hospital coordinator",
+          "app": "HospitalOps",
+          "area": "Return transport",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Élise",
+          "role": "language reviewer and interpreter",
+          "app": "Kor",
+          "area": "Revised itinerary",
+          "support": [
+            "diK"
+          ],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Maya",
+          "role": "union representative",
+          "app": "Konnaxion",
+          "area": "Shift coverage trends",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Hugo",
+          "role": "specialist physician",
+          "app": "Klinik",
+          "area": "Discharge versions",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D13",
+          "actor": "Jo",
+          "role": "orderly",
+          "app": "Orgo",
+          "area": "Departure check",
+          "support": [
+            "HospitalOps"
+          ],
+          "proposal": {
+            "after": [
+              "D10",
+              "D11",
+              "D12"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D14",
+          "actor": "Mathieu",
+          "role": "Innu patient",
+          "app": "Kor",
+          "area": "Offline instructions",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D13"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-health-continuity",
+      "title": "Two times for one examination",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Louis",
+          "role": "coordinator",
+          "app": "Orgo",
+          "area": "Episode handoff",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "David",
+          "role": "responsible clinician",
+          "app": "Klinik",
+          "area": "Reference candidates",
+          "support": [
+            "Pathos"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Camille",
+          "role": "care professional",
+          "app": "Klinik",
+          "area": "Observation source",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Sarah",
+          "role": "reviewer",
+          "app": "Pathos",
+          "area": "Time field definition",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Camille",
+          "role": "care professional",
+          "app": "Klinik",
+          "area": "Observation comparison",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Louis",
+          "role": "coordinator",
+          "app": "Orgo",
+          "area": "Review assignment",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Sarah",
+          "role": "reviewer",
+          "app": "Pathos",
+          "area": "Import review",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D04",
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "David",
+          "role": "responsible clinician",
+          "app": "Klinik",
+          "area": "Summary amendment",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06",
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Sarah",
+          "role": "reviewer",
+          "app": "Klinik",
+          "area": "Offline glossary",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Louis",
+          "role": "coordinator",
+          "app": "Orgo",
+          "area": "Access recovery",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Camille",
+          "role": "care professional",
+          "app": "Klinik",
+          "area": "Amendment receipt",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-credentials",
+      "title": "An hour at the mending table",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "EkoH",
+          "area": "Seam repairs",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "EkoH",
+          "area": "Sharing preview",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Nadia",
+          "role": "workshop instructor",
+          "app": "EkoH",
+          "area": "Workshop log",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "EkoH",
+          "area": "Credential wording",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Luc",
+          "role": "library coordinator",
+          "app": "Konnaxion",
+          "area": "Neighbourhood request",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "Keen Konnect",
+          "area": "Availability and credentials",
+          "support": [
+            "EkoH"
+          ],
+          "proposal": {
+            "after": [
+              "D04",
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Luc",
+          "role": "library coordinator",
+          "app": "Orgo",
+          "area": "Volunteer offers",
+          "support": [
+            "Kor"
+          ],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "Kor",
+          "area": "Table assignment",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Camille",
+          "role": "volunteer",
+          "app": "Kor",
+          "area": "Slot release",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Éloi",
+          "role": "relief volunteer",
+          "app": "Kor",
+          "area": "Relief assignment",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Luc",
+          "role": "library coordinator",
+          "app": "Orgo",
+          "area": "Repair receipts",
+          "support": [
+            "EkoH"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-vehicle-diagnostics",
+      "title": "Yesterday’s clue",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Patrick",
+          "role": "owner",
+          "app": "Kor",
+          "area": "Incident report",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Éric",
+          "role": "mechanic",
+          "app": "VehiculeDiag",
+          "area": "Model compatibility",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Sonia",
+          "role": "apprentice",
+          "app": "VehiculeDiag",
+          "area": "Observation history",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Éric",
+          "role": "mechanic",
+          "app": "VehiculeDiag",
+          "area": "Session hypotheses",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Sonia",
+          "role": "apprentice",
+          "app": "VehiculeDiag",
+          "area": "Record comparison",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D04"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Éric",
+          "role": "mechanic",
+          "app": "VehiculeDiag",
+          "area": "Exclusion log",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Kim",
+          "role": "peer reviewer",
+          "app": "Orgo",
+          "area": "Technical review",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Éric",
+          "role": "mechanic",
+          "app": "VehiculeDiag",
+          "area": "Owner explanation",
+          "support": [
+            "Kor"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Sonia",
+          "role": "apprentice",
+          "app": "Konnaxion",
+          "area": "Training proposal",
+          "support": [
+            "VehiculeDiag"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Kim",
+          "role": "peer reviewer",
+          "app": "Konnaxion",
+          "area": "Proposed model change",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D08",
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-recipes",
+      "title": "The pear missing from the atlas",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Louise",
+          "role": "cook",
+          "app": "Kristal Recipes",
+          "area": "Family trial",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Marc",
+          "role": "parent",
+          "app": "Kristal Recipes",
+          "area": "Units and constraints",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Louise",
+          "role": "cook",
+          "app": "Kristal Recipes",
+          "area": "Quantity calculation",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Camille",
+          "role": "family member",
+          "app": "Orgo",
+          "area": "Equipment notes",
+          "support": [
+            "Kristal Recipes"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Louise",
+          "role": "cook",
+          "app": "Kristal Recipes",
+          "area": "Variation proposal",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03",
+              "D04"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Marc",
+          "role": "parent",
+          "app": "Kristal Recipes",
+          "area": "Ingredient checks",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Camille",
+          "role": "family member",
+          "app": "Kristal Recipes",
+          "area": "Tasting notebook",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Louise",
+          "role": "cook",
+          "app": "Konnaxion",
+          "area": "Contribution preview",
+          "support": [
+            "Kristal Recipes"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Ana",
+          "role": "atlas reviewer",
+          "app": "Konnaxion",
+          "area": "Variation comparison",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Louise",
+          "role": "cook",
+          "app": "Kristal Recipes",
+          "area": "Sources and credits",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-math-atlas",
+      "title": "The two edges that disappear",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Julien",
+          "role": "young independent learner",
+          "app": "Kristal Math",
+          "area": "Notebook versions",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Julien",
+          "role": "young independent learner",
+          "app": "Kristal Math",
+          "area": "Placement assumptions",
+          "support": [
+            "Katalyse"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Léa",
+          "role": "early reader",
+          "app": "Konnaxion",
+          "area": "Reading notes",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Noah",
+          "role": "sceptical reader",
+          "app": "Konnaxion",
+          "area": "Counterexample",
+          "support": [
+            "Kristal Math"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Elias",
+          "role": "mathematics teacher",
+          "app": "Kristal Math",
+          "area": "Edge count",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03",
+              "D04"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Julien",
+          "role": "young independent learner",
+          "app": "Kristal Math",
+          "area": "Revised conjecture",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Maya",
+          "role": "department member",
+          "app": "Orgo",
+          "area": "Independent review",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Léa",
+          "role": "early reader",
+          "app": "Konnaxion",
+          "area": "Credit request",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Sophie",
+          "role": "fictional researcher",
+          "app": "Katalyse",
+          "area": "Proof reconstruction",
+          "support": [
+            "Kompiler"
+          ],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Sophie",
+          "role": "fictional researcher",
+          "app": "Katalyse",
+          "area": "Review opinion",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Maya",
+          "role": "department member",
+          "app": "Orgo",
+          "area": "Result acceptance",
+          "support": [
+            "Kristal Math"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Julien",
+          "role": "young independent learner",
+          "app": "Kristal Math",
+          "area": "Contribution credits",
+          "support": [
+            "EkoH"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D13",
+          "actor": "Noah",
+          "role": "sceptical reader",
+          "app": "Kristal Math",
+          "area": "Objection history",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D11",
+              "D12"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-news-evidence",
+      "title": "The festival’s 420 admissions",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Anne",
+          "role": "source manager",
+          "app": "Kristal",
+          "area": "Festival report",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Émilie",
+          "role": "journalist",
+          "app": "Médiathèque",
+          "area": "Article references",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Émilie",
+          "role": "journalist",
+          "app": "Kristal",
+          "area": "Story draft",
+          "support": [
+            "Médiathèque"
+          ],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Simon",
+          "role": "editor",
+          "app": "Konstellation",
+          "area": "Citation review",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D02",
+              "D03"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Marc",
+          "role": "reader and witness",
+          "app": "Konnaxion",
+          "area": "Reader feedback",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D04"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Anne",
+          "role": "source manager",
+          "app": "Kristal",
+          "area": "Report correction",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Simon",
+          "role": "editor",
+          "app": "Konstellation",
+          "area": "Affected passages",
+          "support": [
+            "Orgo"
+          ],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Émilie",
+          "role": "journalist",
+          "app": "Orgo",
+          "area": "Draft comparison",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Simon",
+          "role": "editor",
+          "app": "Orgo",
+          "area": "Publication review",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Émilie",
+          "role": "journalist",
+          "app": "Konnaxion",
+          "area": "Correction notice",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Marc",
+          "role": "reader and witness",
+          "app": "Konnaxion",
+          "area": "Published sources",
+          "support": [
+            "Kristal"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ksm-jeremie",
+      "title": "The seven seconds everyone saw",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Aïda Éloïse",
+          "role": "spectator",
+          "app": "Konnaxion",
+          "area": "Witness account",
+          "support": [],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "Encounter observations",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "Kristal-Law",
+          "area": "Cited texts",
+          "support": [
+            "PoliceOps"
+          ],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Nadia",
+          "role": "event coordinator",
+          "app": "Orgo",
+          "area": "Site authority",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "Information copy",
+          "support": [
+            "Kristal-Law"
+          ],
+          "proposal": {
+            "after": [
+              "D03",
+              "D04"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Jérémie Lemoine",
+          "role": "artist",
+          "app": "Kor",
+          "area": "Document receipt",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Nadia",
+          "role": "event coordinator",
+          "app": "Orgo",
+          "area": "Zone confirmation",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Jérémie Lemoine",
+          "role": "artist",
+          "app": "Kor",
+          "area": "Performance agreement",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Alex",
+          "role": "officer",
+          "app": "PoliceOps",
+          "area": "On-site introduction",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Nadia",
+          "role": "event coordinator",
+          "app": "Orgo",
+          "area": "Event timing",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Aïda Éloïse",
+          "role": "spectator",
+          "app": "Médiathèque",
+          "area": "Clip permissions",
+          "support": [
+            "Kreative"
+          ],
+          "proposal": {
+            "after": [
+              "D10"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Émilie",
+          "role": "journalist",
+          "app": "Konnaxion",
+          "area": "Context correction",
+          "support": [
+            "ethiKos"
+          ],
+          "proposal": {
+            "after": [
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "pilote-meubles",
+      "title": "Table 17 waits its turn",
+      "steps": [
+        {
+          "id": "D01",
+          "actor": "Anaïs",
+          "role": "shop project manager",
+          "app": "Orgo",
+          "area": "Library order",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D02",
+          "actor": "Noé",
+          "role": "furniture drafter",
+          "app": "Orgo",
+          "area": "Furniture plans",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D03",
+          "actor": "Rémi",
+          "role": "inventory and shipping coordinator",
+          "app": "Orgo",
+          "area": "Material reservations",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D01"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D04",
+          "actor": "Claire",
+          "role": "library furnishings coordinator",
+          "app": "Konnaxion",
+          "area": "Plan approval",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D02"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D05",
+          "actor": "Éloi",
+          "role": "day shift cabinetmaker",
+          "app": "Orgo",
+          "area": "First piece",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D03",
+              "D04"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D06",
+          "actor": "Judith",
+          "role": "quality inspector",
+          "app": "Orgo",
+          "area": "Sample inspection",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D05"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D07",
+          "actor": "Claire",
+          "role": "library furnishings coordinator",
+          "app": "Konnaxion",
+          "area": "Production approval",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D06"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D08",
+          "actor": "Éloi",
+          "role": "day shift cabinetmaker",
+          "app": "Orgo",
+          "area": "Shift handoff",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D09",
+          "actor": "Maude",
+          "role": "evening shift cabinetmaker",
+          "app": "Orgo",
+          "area": "Incoming shift",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D08"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D10",
+          "actor": "Rémi",
+          "role": "inventory and shipping coordinator",
+          "app": "Orgo",
+          "area": "Dock booking",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D07"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D11",
+          "actor": "Maude",
+          "role": "evening shift cabinetmaker",
+          "app": "Orgo",
+          "area": "Production run",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D09"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D12",
+          "actor": "Judith",
+          "role": "quality inspector",
+          "app": "Orgo",
+          "area": "Finish inspection",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D11"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D13",
+          "actor": "Maude",
+          "role": "evening shift cabinetmaker",
+          "app": "Orgo",
+          "area": "Repair evidence",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D12"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D14",
+          "actor": "Rémi",
+          "role": "inventory and shipping coordinator",
+          "app": "Orgo",
+          "area": "Packing list",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D12"
+            ],
+            "guard": false,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D15",
+          "actor": "Judith",
+          "role": "quality inspector",
+          "app": "Orgo",
+          "area": "Reinspection",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D13"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D16",
+          "actor": "Rémi",
+          "role": "inventory and shipping coordinator",
+          "app": "Orgo",
+          "area": "Delivery slip",
+          "support": [
+            "Konnaxion"
+          ],
+          "proposal": {
+            "after": [
+              "D10",
+              "D14",
+              "D15"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D17",
+          "actor": "Claire",
+          "role": "library furnishings coordinator",
+          "app": "Konnaxion",
+          "area": "Room receipts",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D16"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        },
+        {
+          "id": "D18",
+          "actor": "Anaïs",
+          "role": "shop project manager",
+          "app": "Orgo",
+          "area": "Order closure",
+          "support": [],
+          "proposal": {
+            "after": [
+              "D17"
+            ],
+            "guard": true,
+            "controls": [
+              "Work item",
+              "Evidence",
+              "Prerequisite status",
+              "Explicit sign-off",
+              "Hold or return"
+            ],
+            "ownerReviewRequired": true
+          }
+        }
+      ]
+    }
+  ],
+  "participants": [
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Mireille",
+      "role": "shopkeeper",
+      "apps": [
+        "Konnaxion"
+      ],
+      "steps": [
+        "D01",
+        "D14"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Joëlle",
+      "role": "city coordinator",
+      "apps": [
+        "Konnaxion",
+        "Orgo"
+      ],
+      "steps": [
+        "D02",
+        "D09",
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Martin",
+      "role": "worker",
+      "apps": [
+        "Orgo",
+        "Kor"
+      ],
+      "steps": [
+        "D03",
+        "D05"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Nadia",
+      "role": "site supervisor",
+      "apps": [
+        "Orgo",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D04",
+        "D07",
+        "D13"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Inès",
+      "role": "engineer",
+      "apps": [
+        "Orgo",
+        "Kristal"
+      ],
+      "steps": [
+        "D06"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Sonia",
+      "role": "union steward",
+      "apps": [
+        "Konnaxion",
+        "Orgo"
+      ],
+      "steps": [
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-roadworks",
+      "actor": "Luc",
+      "role": "site inspector",
+      "apps": [
+        "Orgo",
+        "Kristal",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D10",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Julie",
+      "role": "teacher",
+      "apps": [
+        "Ékole Québec",
+        "Kristal",
+        "Orgo",
+        "Ékole"
+      ],
+      "steps": [
+        "D01",
+        "D07",
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Hugo",
+      "role": "activity leader",
+      "apps": [
+        "Akor",
+        "Ékole",
+        "Roblox"
+      ],
+      "steps": [
+        "D02",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Émile",
+      "role": "eight-year-old student",
+      "apps": [
+        "Ékole",
+        "Roblox"
+      ],
+      "steps": [
+        "D03",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Amira",
+      "role": "student in class",
+      "apps": [
+        "Ékole"
+      ],
+      "steps": [
+        "D04"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Lou",
+      "role": "student in class",
+      "apps": [
+        "Ékole"
+      ],
+      "steps": [
+        "D05",
+        "D08",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole",
+      "actor": "Sophie",
+      "role": "parent",
+      "apps": [
+        "Ékole"
+      ],
+      "steps": [
+        "D06"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole-secondary",
+      "actor": "Rosalie",
+      "role": "student",
+      "apps": [
+        "Ékole",
+        "Orgo"
+      ],
+      "steps": [
+        "D01",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole-secondary",
+      "actor": "Nathan",
+      "role": "student",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D02",
+        "D07"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole-secondary",
+      "actor": "Elias",
+      "role": "teacher",
+      "apps": [
+        "Ékole",
+        "Akor",
+        "Orgo"
+      ],
+      "steps": [
+        "D03",
+        "D06",
+        "D09",
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole-secondary",
+      "actor": "André",
+      "role": "workshop mentor",
+      "apps": [
+        "Akor",
+        "Ékole"
+      ],
+      "steps": [
+        "D04",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-ekole-secondary",
+      "actor": "Laurence",
+      "role": "student",
+      "apps": [
+        "Ékole"
+      ],
+      "steps": [
+        "D05",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-university",
+      "actor": "Olivier",
+      "role": "professor",
+      "apps": [
+        "Ékole",
+        "Kristal",
+        "Orgo"
+      ],
+      "steps": [
+        "D01",
+        "D07"
+      ]
+    },
+    {
+      "caseId": "ksm-university",
+      "actor": "Lina",
+      "role": "geography student",
+      "apps": [
+        "Ékole",
+        "Orgo",
+        "Konnaxion",
+        "Katalyse"
+      ],
+      "steps": [
+        "D02",
+        "D03",
+        "D06",
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-university",
+      "actor": "Jo",
+      "role": "design student",
+      "apps": [
+        "Konnaxion",
+        "Katalyse",
+        "Akor",
+        "Orgo",
+        "Ékole"
+      ],
+      "steps": [
+        "D04",
+        "D05",
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-university",
+      "actor": "Fatima",
+      "role": "assessor",
+      "apps": [
+        "Ékole",
+        "EkoH"
+      ],
+      "steps": [
+        "D10",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-police-ops",
+      "actor": "Lina",
+      "role": "driver",
+      "apps": [
+        "Kor"
+      ],
+      "steps": [
+        "D01",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-police-ops",
+      "actor": "Alex",
+      "role": "officer",
+      "apps": [
+        "Kristal-Law",
+        "PoliceOps"
+      ],
+      "steps": [
+        "D02",
+        "D03",
+        "D05",
+        "D07",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-police-ops",
+      "actor": "Éric",
+      "role": "legal reviewer",
+      "apps": [
+        "PoliceOps",
+        "Kristal-Law"
+      ],
+      "steps": [
+        "D04"
+      ]
+    },
+    {
+      "caseId": "ksm-police-ops",
+      "actor": "Inès",
+      "role": "interpreter",
+      "apps": [
+        "Orgo",
+        "diK"
+      ],
+      "steps": [
+        "D06"
+      ]
+    },
+    {
+      "caseId": "ksm-police-ops",
+      "actor": "Sophie",
+      "role": "supervisor",
+      "apps": [
+        "PoliceOps"
+      ],
+      "steps": [
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Mathieu",
+      "role": "Innu patient",
+      "apps": [
+        "Kor"
+      ],
+      "steps": [
+        "D01",
+        "D14"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Anne",
+      "role": "hospital coordinator",
+      "apps": [
+        "HospitalOps"
+      ],
+      "steps": [
+        "D02",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Paul",
+      "role": "transport agent",
+      "apps": [
+        "HospitalOps"
+      ],
+      "steps": [
+        "D03"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Élise",
+      "role": "language reviewer and interpreter",
+      "apps": [
+        "Kor",
+        "diK"
+      ],
+      "steps": [
+        "D04",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Jo",
+      "role": "orderly",
+      "apps": [
+        "Orgo",
+        "HospitalOps"
+      ],
+      "steps": [
+        "D05",
+        "D13"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Marie",
+      "role": "nurse",
+      "apps": [
+        "Klinik",
+        "diK",
+        "Orgo"
+      ],
+      "steps": [
+        "D06",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Maya",
+      "role": "union representative",
+      "apps": [
+        "Konnaxion"
+      ],
+      "steps": [
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-hospital-ops",
+      "actor": "Hugo",
+      "role": "specialist physician",
+      "apps": [
+        "Klinik"
+      ],
+      "steps": [
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-health-continuity",
+      "actor": "Louis",
+      "role": "coordinator",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D01",
+        "D06",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-health-continuity",
+      "actor": "David",
+      "role": "responsible clinician",
+      "apps": [
+        "Klinik",
+        "Pathos"
+      ],
+      "steps": [
+        "D02",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-health-continuity",
+      "actor": "Camille",
+      "role": "care professional",
+      "apps": [
+        "Klinik",
+        "Orgo"
+      ],
+      "steps": [
+        "D03",
+        "D05",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-health-continuity",
+      "actor": "Sarah",
+      "role": "reviewer",
+      "apps": [
+        "Pathos",
+        "Kristal",
+        "Klinik"
+      ],
+      "steps": [
+        "D04",
+        "D07",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-credentials",
+      "actor": "Camille",
+      "role": "volunteer",
+      "apps": [
+        "EkoH",
+        "Keen Konnect",
+        "Kor",
+        "Orgo"
+      ],
+      "steps": [
+        "D01",
+        "D02",
+        "D04",
+        "D06",
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-credentials",
+      "actor": "Nadia",
+      "role": "workshop instructor",
+      "apps": [
+        "EkoH"
+      ],
+      "steps": [
+        "D03"
+      ]
+    },
+    {
+      "caseId": "ksm-credentials",
+      "actor": "Luc",
+      "role": "library coordinator",
+      "apps": [
+        "Konnaxion",
+        "Orgo",
+        "Kor",
+        "EkoH"
+      ],
+      "steps": [
+        "D05",
+        "D07",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-credentials",
+      "actor": "Éloi",
+      "role": "relief volunteer",
+      "apps": [
+        "Kor",
+        "Orgo"
+      ],
+      "steps": [
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-vehicle-diagnostics",
+      "actor": "Patrick",
+      "role": "owner",
+      "apps": [
+        "Kor"
+      ],
+      "steps": [
+        "D01"
+      ]
+    },
+    {
+      "caseId": "ksm-vehicle-diagnostics",
+      "actor": "Éric",
+      "role": "mechanic",
+      "apps": [
+        "VehiculeDiag",
+        "Kristal",
+        "Kor"
+      ],
+      "steps": [
+        "D02",
+        "D04",
+        "D06",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-vehicle-diagnostics",
+      "actor": "Sonia",
+      "role": "apprentice",
+      "apps": [
+        "VehiculeDiag",
+        "Orgo",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D03",
+        "D05",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-vehicle-diagnostics",
+      "actor": "Kim",
+      "role": "peer reviewer",
+      "apps": [
+        "Orgo",
+        "Kristal",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D07",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-recipes",
+      "actor": "Louise",
+      "role": "cook",
+      "apps": [
+        "Kristal Recipes",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D01",
+        "D03",
+        "D05",
+        "D08",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-recipes",
+      "actor": "Marc",
+      "role": "parent",
+      "apps": [
+        "Kristal Recipes"
+      ],
+      "steps": [
+        "D02",
+        "D06"
+      ]
+    },
+    {
+      "caseId": "ksm-recipes",
+      "actor": "Camille",
+      "role": "family member",
+      "apps": [
+        "Orgo",
+        "Kristal Recipes"
+      ],
+      "steps": [
+        "D04",
+        "D07"
+      ]
+    },
+    {
+      "caseId": "ksm-recipes",
+      "actor": "Ana",
+      "role": "atlas reviewer",
+      "apps": [
+        "Konnaxion",
+        "Kristal"
+      ],
+      "steps": [
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Julien",
+      "role": "young independent learner",
+      "apps": [
+        "Kristal Math",
+        "Katalyse",
+        "EkoH"
+      ],
+      "steps": [
+        "D01",
+        "D02",
+        "D06",
+        "D12"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Léa",
+      "role": "early reader",
+      "apps": [
+        "Konnaxion",
+        "Orgo"
+      ],
+      "steps": [
+        "D03",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Noah",
+      "role": "sceptical reader",
+      "apps": [
+        "Konnaxion",
+        "Kristal Math"
+      ],
+      "steps": [
+        "D04",
+        "D13"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Elias",
+      "role": "mathematics teacher",
+      "apps": [
+        "Kristal Math"
+      ],
+      "steps": [
+        "D05"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Maya",
+      "role": "department member",
+      "apps": [
+        "Orgo",
+        "Kristal Math"
+      ],
+      "steps": [
+        "D07",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-math-atlas",
+      "actor": "Sophie",
+      "role": "fictional researcher",
+      "apps": [
+        "Katalyse",
+        "Kompiler",
+        "Orgo"
+      ],
+      "steps": [
+        "D09",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-news-evidence",
+      "actor": "Anne",
+      "role": "source manager",
+      "apps": [
+        "Kristal"
+      ],
+      "steps": [
+        "D01",
+        "D06"
+      ]
+    },
+    {
+      "caseId": "ksm-news-evidence",
+      "actor": "Émilie",
+      "role": "journalist",
+      "apps": [
+        "Médiathèque",
+        "Kristal",
+        "Orgo",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D02",
+        "D03",
+        "D08",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-news-evidence",
+      "actor": "Simon",
+      "role": "editor",
+      "apps": [
+        "Konstellation",
+        "Kristal",
+        "Orgo"
+      ],
+      "steps": [
+        "D04",
+        "D07",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-news-evidence",
+      "actor": "Marc",
+      "role": "reader and witness",
+      "apps": [
+        "Konnaxion",
+        "Kristal"
+      ],
+      "steps": [
+        "D05",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-jeremie",
+      "actor": "Aïda Éloïse",
+      "role": "spectator",
+      "apps": [
+        "Konnaxion",
+        "Médiathèque",
+        "Kreative"
+      ],
+      "steps": [
+        "D01",
+        "D11"
+      ]
+    },
+    {
+      "caseId": "ksm-jeremie",
+      "actor": "Alex",
+      "role": "officer",
+      "apps": [
+        "PoliceOps",
+        "Kristal-Law"
+      ],
+      "steps": [
+        "D02",
+        "D03",
+        "D05",
+        "D09"
+      ]
+    },
+    {
+      "caseId": "ksm-jeremie",
+      "actor": "Nadia",
+      "role": "event coordinator",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D04",
+        "D07",
+        "D10"
+      ]
+    },
+    {
+      "caseId": "ksm-jeremie",
+      "actor": "Jérémie Lemoine",
+      "role": "artist",
+      "apps": [
+        "Kor"
+      ],
+      "steps": [
+        "D06",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "ksm-jeremie",
+      "actor": "Émilie",
+      "role": "journalist",
+      "apps": [
+        "Konnaxion",
+        "ethiKos"
+      ],
+      "steps": [
+        "D12"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Anaïs",
+      "role": "shop project manager",
+      "apps": [
+        "Orgo",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D01",
+        "D18"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Noé",
+      "role": "furniture drafter",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D02"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Rémi",
+      "role": "inventory and shipping coordinator",
+      "apps": [
+        "Orgo",
+        "Konnaxion"
+      ],
+      "steps": [
+        "D03",
+        "D10",
+        "D14",
+        "D16"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Claire",
+      "role": "library furnishings coordinator",
+      "apps": [
+        "Konnaxion"
+      ],
+      "steps": [
+        "D04",
+        "D07",
+        "D17"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Éloi",
+      "role": "day shift cabinetmaker",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D05",
+        "D08"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Judith",
+      "role": "quality inspector",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D06",
+        "D12",
+        "D15"
+      ]
+    },
+    {
+      "caseId": "pilote-meubles",
+      "actor": "Maude",
+      "role": "evening shift cabinetmaker",
+      "apps": [
+        "Orgo"
+      ],
+      "steps": [
+        "D09",
+        "D11",
+        "D13"
+      ]
+    }
+  ]
+}

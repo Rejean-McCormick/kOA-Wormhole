@@ -1,0 +1,100 @@
+{
+  "id": "W031",
+  "role": "Cabinet minister",
+  "roleFr": "Ministre",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Limiter l’annonce du service du samedi aux deux régions visées",
+  "origins": [],
+  "title": "The extra opening day applies to two regions",
+  "trigger": "A draft public arts notice promises Saturday service everywhere. The approved pilot covers only Gull Inlet and Pine Valley.",
+  "finish": "Both regional pages carry the correct start date. The general programme page names the two participating regions.",
+  "measure": "Count public pages that still imply province-wide Saturday service after the release.",
+  "why": "The minister can tie public wording to the exact regional commitment approved for the pilot.",
+  "boundary": "Use fictional programme details. Publish the approved scope and service dates. Keep internal briefing comments in the review file.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "Cabinet minister",
+      "place": "Orgo · Arts pilot → Release brief",
+      "action": "Set the review scope to the two regions, Saturday hours and the effective date.",
+      "proof": "Release brief linked to the approved pilot decision",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Programme analyst",
+      "place": "Kristal · Pilot decision → Regional list",
+      "action": "Check the region names and start date against the dated decision.",
+      "proof": "Source passage naming Gull Inlet, Pine Valley and the start date",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Web editor",
+      "place": "Orgo · Programme pages → Release list",
+      "action": "Identify the general page and both regional pages that carry the Saturday notice.",
+      "proof": "Three page links with an editor assigned to each",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M24",
+      "actor": "Programme analyst",
+      "place": "Orgo · Release list → Revised wording",
+      "action": "Draft a general notice naming both regions and separate local notices with matching dates.",
+      "proof": "Three previews tied to the same pilot decision",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Cabinet minister",
+      "place": "Orgo · Arts pilot → Publication approval",
+      "action": "Read the three previews and authorize the dated text for the two-region pilot.",
+      "proof": "Recorded approval naming the three versions and scope",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Web editor",
+      "place": "Konnaxion · Arts programme → Public pages",
+      "action": "Publish the approved text and open each page from the public programme directory.",
+      "proof": "Three working links with matching dates and regional limits",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "A homepage tile still promises all regions",
+    "pattern": "M51",
+    "actor": "Web editor",
+    "place": "Konnaxion · Homepage → Campaign tiles",
+    "action": "Withdraw the old tile and check the public homepage for copies of its wording.",
+    "proof": "Public homepage free of the superseded claim",
+    "recovery": "Remove the scheduled repeat and route any replacement wording back for review."
+  }
+}

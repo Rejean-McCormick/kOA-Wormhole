@@ -1,0 +1,111 @@
+{
+  "id": "W058",
+  "role": "Team supervisor",
+  "roleFr": "Superviseur d’équipe",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Répartir les colis après une absence imprévue",
+  "origins": [
+    {
+      "world": "ksm-police-ops",
+      "name": "Sophie",
+      "part": "supervisor",
+      "kind": "related",
+      "step": "D08",
+      "decisions": [
+        "D08"
+      ]
+    }
+  ],
+  "title": "One absence before the parcel rush",
+  "trigger": "A sorter calls out before a busy shift. Two collection vans are due before the afternoon team arrives.",
+  "finish": "The first two van loads leave on schedule and the incoming team accepts the remaining sorting work.",
+  "measure": "Number of parcels left without an assigned shift after the handover.",
+  "why": "The supervisor can weigh collection times against actual sorting capacity and protect the next shift from an invisible backlog.",
+  "boundary": "Share assignments and workload on the shift board. Keep the personal reason for an absence off the board.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Team supervisor",
+      "place": "Orgo · Shift board → Sorting capacity",
+      "action": "Update the available sorting positions and record the gap before the next shift.",
+      "proof": "Revised capacity by hour",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M05",
+      "actor": "Dispatch lead",
+      "place": "Orgo · Collections → Departure order",
+      "action": "Group the parcels by van departure and identify what can wait until the afternoon.",
+      "proof": "Two timed loads and a deferrable parcel count",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Relief sorter",
+      "place": "Kor · Shift offer → Availability",
+      "action": "Confirm which sorting station and hours the relief shift can cover.",
+      "proof": "Accepted coverage for a specific station and time",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M11",
+      "actor": "Team supervisor",
+      "place": "Orgo · Sorting board → Reassign parcels",
+      "action": "Assign both van loads within confirmed coverage and label the deferred parcels.",
+      "proof": "Named owners for both loads and a separate waiting list",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M54",
+      "actor": "Team supervisor",
+      "place": "Orgo · Collections → Departure scans",
+      "action": "Check both departure scans and count parcels still waiting at shift change.",
+      "proof": "On-time departure records and remaining parcel count",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M27",
+      "actor": "Incoming supervisor",
+      "place": "Orgo · Shift handover → Afternoon queue",
+      "action": "Accept the waiting list and assign its first sorting position.",
+      "proof": "Accepted parcel count with an afternoon owner",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The first van arrives early",
+    "pattern": "M29",
+    "actor": "Team supervisor",
+    "place": "Orgo · Collections → Revised pickup",
+    "action": "Check the remaining sort time with dispatch before agreeing to an earlier pickup.",
+    "proof": "Confirmed collection time and revised load sequence",
+    "recovery": "Keep the booked departure if the earlier pickup would leave part of the first load behind."
+  }
+}

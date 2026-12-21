@@ -1,0 +1,124 @@
+{
+  "id": "W088",
+  "role": "Researcher",
+  "roleFr": "Chercheur",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Faire reproduire un décompte de côtés par une autre équipe",
+  "origins": [
+    {
+      "world": "ksm-health-continuity",
+      "name": "Sarah",
+      "part": "reviewer",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07",
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-math-atlas",
+      "name": "Sophie",
+      "part": "fictional researcher",
+      "kind": "direct",
+      "step": "D09",
+      "decisions": [
+        "D09",
+        "D10"
+      ]
+    }
+  ],
+  "title": "Can another lab count the edges?",
+  "trigger": "A math atlas links a proof about exposed tile edges to a drawing that has since changed. A second lab wants to reproduce the example.",
+  "finish": "A second lab rebuilds the four-tile staircase with ten exposed edges and explains why the square with eight falls outside the revised rule.",
+  "measure": "Number of undocumented choices the second lab needs to make to reconstruct both shapes.",
+  "why": "A researcher can preserve the exact drawing and assumptions needed to repeat a count after the atlas changes.",
+  "boundary": "Treat the review as a classroom exercise. Credit the original drawing and the counterexample separately. Make no claim about priority.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M16",
+      "actor": "Researcher",
+      "place": "Kristal Math · Tile rule → Baseline",
+      "action": "Pin the cited revision and its rule that each new tile shares exactly one full edge.",
+      "proof": "A versioned statement and dated link to the cited drawing",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "Researcher",
+      "place": "Katalyse · Tile notebook → Staircase",
+      "action": "Record four grid positions in placement order and tally the exposed edges after each tile.",
+      "proof": "A staircase with successive counts of 4, 6, 8 and 10",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Lab assistant",
+      "place": "Katalyse · Tile notebook → Square",
+      "action": "Lay the same four tiles in a square and note the final tile’s two shared edges.",
+      "proof": "A square with eight exposed edges and a marked fourth tile",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M09",
+      "actor": "Researcher",
+      "place": "Kristal Math · Reproduction → Lab packet",
+      "action": "Bundle both placement lists, their credits and the pinned statement without the counts.",
+      "proof": "A dated packet lets another lab work without seeing the answers",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M57",
+      "actor": "Independent researcher",
+      "place": "Katalyse · Lab packet → Independent count",
+      "action": "Rebuild both shapes and report the counts and the step that breaks the rule.",
+      "proof": "Independent totals of ten and eight with the excluded placement",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Researcher",
+      "place": "Kristal Math · Tile rule → Reproduction note",
+      "action": "Compare the two records and attach the verified count and its limits to the cited edition.",
+      "proof": "A repeatable example links both counts to the exact revision",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The grid axes are reversed",
+    "pattern": "M56",
+    "actor": "Researcher",
+    "place": "Katalyse · Lab packet → Grid key",
+    "action": "Show how to read each ordered pair using a separate practice point.",
+    "proof": "Both labs place the practice point in the same cell",
+    "recovery": "Label the axes and origin in the packet and repeat the practice placement."
+  }
+}

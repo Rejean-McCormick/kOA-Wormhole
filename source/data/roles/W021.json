@@ -1,0 +1,113 @@
+{
+  "id": "W021",
+  "role": "Registered nurse",
+  "roleFr": "Infirmière ou infirmier",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Expliquer deux heures différentes lors de la relève",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Marie",
+      "part": "nurse",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "world": "ksm-health-continuity",
+      "name": "Camille",
+      "part": "care professional",
+      "kind": "related",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D05",
+        "D11"
+      ]
+    }
+  ],
+  "title": "Two times on the shift board",
+  "trigger": "At shift change, Klinik shows a check-in at 7.40 am and a second entry at 8.05 am for visit K81.",
+  "finish": "The incoming nurse can explain both times and find the original entries from the corrected handoff.",
+  "measure": "Count shifts that request a second explanation after receiving the corrected handoff.",
+  "why": "The nurse knows which timestamp the next shift will use to reconstruct the visit.",
+  "boundary": "Keep visit details in Klinik. The shared shift board shows the correction owner and review status only.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Registered nurse",
+      "place": "Klinik · Visit K81 → Time review",
+      "action": "Flag both entries and ask what each clock records before passing on a time.",
+      "proof": "Review ticket linking both entries to K81",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Registration clerk",
+      "place": "Klinik · Arrival log → K81",
+      "action": "Check the desk receipt against the visit number and date.",
+      "proof": "Desk receipt showing arrival at 7.40 am",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Records clerk",
+      "place": "Klinik · Import queue → Batch receipt",
+      "action": "Find the import event for K81 and read the timestamp label.",
+      "proof": "Batch receipt showing upload at 8.05 am",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Registered nurse",
+      "place": "Klinik · K81 → Handoff note",
+      "action": "Label arrival and upload separately and link both receipts to the amended note.",
+      "proof": "Two labelled times with links to the original entries",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M27",
+      "actor": "Incoming nurse",
+      "place": "Orgo · Shift board → K81 review",
+      "action": "Open the amendment in Klinik and repeat which time records arrival.",
+      "proof": "Handoff acknowledgement citing the amendment and 7.40 am",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The bookmark opens yesterday’s shift",
+    "pattern": "M04",
+    "actor": "Incoming nurse",
+    "place": "Orgo · Shift board → Bookmarks",
+    "action": "Compare the visit number and shift date with the assignment.",
+    "proof": "Bookmark verified for the current K81 handoff",
+    "recovery": "Open K81 from the current assignment and replace the outdated bookmark."
+  }
+}

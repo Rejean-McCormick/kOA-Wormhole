@@ -1,0 +1,111 @@
+{
+  "id": "W063",
+  "role": "Civil engineer",
+  "roleFr": "Ingénieur civil",
+  "group": "Construction and buildings",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Limiter une révision aux travaux du secteur concerné",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Inès",
+      "part": "engineer",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06"
+      ]
+    }
+  ],
+  "title": "The line at Market Street",
+  "trigger": "A request to apply revision P2 to all of Maple Street reaches the engineer. The city decision names only sector A.",
+  "finish": "The revision register shows A12 and A13 under P2 in sector A. The sector B team confirms its existing plan is unchanged.",
+  "measure": "Number of assignments outside sector A that inherit P2 in a test of the revised register.",
+  "why": "The engineer can trace a revision to both its approved limits and the assignments that refer to it.",
+  "boundary": "This exercise records the scope of an approved revision. Any expansion needs a separate decision from the authorized reviewer.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Civil engineer",
+      "place": "Orgo · CH17 → Revision query",
+      "action": "Match the street name and project number to the request for P2.",
+      "proof": "One query linked to CH17 and the P2 record",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "City project officer",
+      "place": "Konnaxion · D17 → Approved limits",
+      "action": "Locate the signed decision and identify where the approved sector ends.",
+      "proof": "D17 excerpt placing the boundary at Market Street",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Civil engineer",
+      "place": "Kristal · P2 → Drawing index",
+      "action": "Collect the approved sheets and their task references on both sides of the boundary.",
+      "proof": "Sheet index with sector codes and task IDs",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M03",
+      "actor": "Civil engineer",
+      "place": "Orgo · Revision query → Scope",
+      "action": "Compare the index with D17 and list the assignments inside and outside the revision.",
+      "proof": "Scope note includes A12 and A13 and excludes sector B",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M33",
+      "actor": "Review engineer",
+      "place": "Orgo · Scope note → Second review",
+      "action": "Independently match each listed assignment to D17 and countersign the scope note.",
+      "proof": "Two dated reviews of the same scope note",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M16",
+      "actor": "Civil engineer",
+      "place": "Kristal · Plan register → Sector links",
+      "action": "Save the reviewed scope with P2 and test the links with both sector teams.",
+      "proof": "Sector A confirms P2 and sector B confirms its existing plan",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A sheet has no sector code",
+    "pattern": "M38",
+    "actor": "Civil engineer",
+    "place": "Kristal · Drawing index → Source sheet",
+    "action": "Compare the unlabelled entry with its signed source sheet and issue date.",
+    "proof": "Sector code verified against the source title block",
+    "recovery": "Obtain a corrected index from document control and repeat the match before including the sheet."
+  }
+}

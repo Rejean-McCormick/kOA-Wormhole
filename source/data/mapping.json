@@ -1,0 +1,1238 @@
+{
+  "ksm-roadworks": {
+    "D01": {
+      "pattern": "M01",
+      "needs": [],
+      "proof": "S17 lists pedestrian access and the requested delivery window separately.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M25",
+      "needs": [
+        "D01"
+      ],
+      "proof": "D17 is public and Nadia has accepted responsibility for CH17.",
+      "guard": true
+    },
+    "D03": {
+      "pattern": "M13",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Martin has accepted A12 for sector A under plan P1.",
+      "guard": true
+    },
+    "D04": {
+      "pattern": "M17",
+      "needs": [
+        "D03"
+      ],
+      "proof": "The crew confirms a 7 a.m. closure for A and verifies pedestrian access.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M40",
+      "needs": [
+        "D04"
+      ],
+      "proof": "A12 records the discrepancy and work stoppage. The refusal has a separate record.",
+      "guard": true
+    },
+    "D06": {
+      "pattern": "M16",
+      "needs": [
+        "D05"
+      ],
+      "proof": "P2 links back to P1 with confirmation of scope and receipt.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M31",
+      "needs": [
+        "D06"
+      ],
+      "proof": "A12 has clearance to resume under P2. A13 remains on hold.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M27",
+      "needs": [
+        "D07"
+      ],
+      "proof": "The incoming crew confirms P2, breaks and remaining work at noon.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M47",
+      "needs": [
+        "D08"
+      ],
+      "proof": "The closure notice promises a 3 p.m. update and estimates reopening at 4 p.m.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M32",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Issue R4 requests inspection evidence for the work under P2.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M36",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Luc clears R4 with supporting evidence and requests the city’s decision.",
+      "guard": true
+    },
+    "D12": {
+      "pattern": "M35",
+      "needs": [
+        "D11"
+      ],
+      "proof": "Nadia receives approval for sector A. Site confirmation is still pending.",
+      "guard": true
+    },
+    "D13": {
+      "pattern": "M50",
+      "needs": [
+        "D12"
+      ],
+      "proof": "Traffic resumed in A at 3.42 p.m. The crew verified pedestrian access.",
+      "guard": true
+    },
+    "D14": {
+      "pattern": "M54",
+      "needs": [
+        "D09",
+        "D13"
+      ],
+      "proof": "Mireille checks the 3.45 p.m. notice against the street. The city records the three-minute delay.",
+      "guard": true
+    }
+  },
+  "ksm-ekole": {
+    "D01": {
+      "pattern": "M15",
+      "needs": [],
+      "proof": "Order B12 sets the same challenge on paper and in audio.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M13",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Hugo tests the student view and paper kit and confirms adult supervision.",
+      "guard": true
+    },
+    "D03": {
+      "pattern": "M18",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Émile’s ramp on plan A reaches the blue door.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M11",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Lou knows where Amira placed the three baskets on the counter.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M22",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "proof": "Plan A shows three baskets of four rolls at the counter.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M26",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Julie acknowledges the private message stating how long Émile will be away.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M39",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Optional reminders are paused and Émile’s signed drawing remains on A.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M40",
+      "needs": [
+        "D05",
+        "D07"
+      ],
+      "proof": "B shows the new door and flags the gap. A is still available.",
+      "guard": false
+    },
+    "D09": {
+      "pattern": "M24",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Émile receives both annotated plans, Lou’s explanation and the printed order.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M42",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Lou moves the token to the counter on the corrected plan B.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M56",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Lou’s drawing and explanation show how three groups of five make fifteen.",
+      "guard": false
+    },
+    "D12": {
+      "pattern": "M57",
+      "needs": [
+        "D11"
+      ],
+      "proof": "Julie validates both solutions and gives each child feedback on their reasoning.",
+      "guard": true
+    }
+  },
+  "ksm-ekole-secondary": {
+    "D01": {
+      "pattern": "M12",
+      "needs": [],
+      "proof": "Elias confirms two paired sessions with a chance to swap roles.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M09",
+      "needs": [
+        "D01"
+      ],
+      "proof": "The data set, drawing and key link to two separate trials.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M13",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Tuesday’s workshop is confirmed. The lab visit has a response deadline.",
+      "guard": true
+    },
+    "D04": {
+      "pattern": "M17",
+      "needs": [
+        "D03"
+      ],
+      "proof": "The shared sheet shows Rosalie’s sun symbol for measured light.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M39",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Elias privately confirms the pause. Draft A stays in Laurence’s notebook.",
+      "guard": true
+    },
+    "D06": {
+      "pattern": "M14",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Elias checks the shared preview and scheduled reminders for private details.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M41",
+      "needs": [
+        "D04",
+        "D06"
+      ],
+      "proof": "Nathan verifies the simulated values using written labels. The symbol trial remains open.",
+      "guard": false
+    },
+    "D08": {
+      "pattern": "M18",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Rosalie signs proposal B and Laurence keeps credit for key A.",
+      "guard": false
+    },
+    "D09": {
+      "pattern": "M31",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Laurence can compare A and B, see the reason and find the unfinished trials.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M12",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Laurence selects one sentence and agrees on a second session with Elias.",
+      "guard": false
+    },
+    "D11": {
+      "pattern": "M35",
+      "needs": [
+        "D08"
+      ],
+      "proof": "André approves the annotated sketch and sends it to Elias for review.",
+      "guard": true
+    },
+    "D12": {
+      "pattern": "M57",
+      "needs": [
+        "D10",
+        "D11"
+      ],
+      "proof": "Elias credits all three contributions and limits the finding to the model tested.",
+      "guard": true
+    }
+  },
+  "ksm-university": {
+    "D01": {
+      "pattern": "M38",
+      "needs": [],
+      "proof": "C4 links to the credited video with a bookmark on timing.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M10",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Olivier confirms Lina’s booking with her timing question and both observations.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M18",
+      "needs": [
+        "D02"
+      ],
+      "proof": "H1 records Lina’s hypothesis and invites other explanations.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M33",
+      "needs": [
+        "D03"
+      ],
+      "proof": "O1 links to the times in H1 and proposes simultaneous observations.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M11",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Jo agrees to draw the map and Lina accepts the analysis.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M26",
+      "needs": [
+        "D04",
+        "D05"
+      ],
+      "proof": "Jo confirms reading Lina’s signed note N1.",
+      "guard": false
+    },
+    "D07": {
+      "pattern": "M08",
+      "needs": [
+        "D05"
+      ],
+      "proof": "The team receives criteria for the dated map and each individual explanation.",
+      "guard": false
+    },
+    "D08": {
+      "pattern": "M39",
+      "needs": [
+        "D06",
+        "D07"
+      ],
+      "proof": "Jo submits the map. N1 stays on file and only Lina’s exercise is paused.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M46",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Fatima accepts private appeal R2 and Jo removes the promised time saving.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M43",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Fatima restores credit for N1 and assesses Lina’s example against the stated criterion.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M57",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Fatima recognizes Lina’s explanation of the limits. Simultaneous observations are still needed.",
+      "guard": true
+    },
+    "D12": {
+      "pattern": "M30",
+      "needs": [
+        "D11"
+      ],
+      "proof": "The map credits both contributors and links to both observations, O1 and N1.",
+      "guard": true
+    }
+  },
+  "ksm-police-ops": {
+    "D01": {
+      "pattern": "M01",
+      "needs": [],
+      "proof": "Q17 records Lina’s request for a spoken explanation in Spanish and a paper copy.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M38",
+      "needs": [
+        "D01"
+      ],
+      "proof": "The local references show their editions. Lina’s account remains separate from Alex’s notes.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M09",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Q17 lists F4, E2 and P6 with the wharf section still to confirm.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M38",
+      "needs": [
+        "D03"
+      ],
+      "proof": "F4 revision 4 has a date. The outdated translation and affected passage are flagged.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M02",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Each location has a source and Éric has checked the reference’s scope.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M03",
+      "needs": [
+        "D04",
+        "D05"
+      ],
+      "proof": "Inès confirms her interpreting assignment. The written passage still needs review.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M24",
+      "needs": [
+        "D06"
+      ],
+      "proof": "C2 contains only cleared excerpts, sources, limits and a contact point.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M53",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Sophie removes C1 from the print queue. Lina’s receipt identifies the printed copy as C2.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M42",
+      "needs": [
+        "D06"
+      ],
+      "proof": "The revised report separates Lina’s account from Alex’s observations.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M46",
+      "needs": [
+        "D08",
+        "D09"
+      ],
+      "proof": "Receipt R9 links to C2. The clarification about the bend awaits review.",
+      "guard": true
+    }
+  },
+  "ksm-hospital-ops": {
+    "D01": {
+      "pattern": "M01",
+      "needs": [],
+      "proof": "V26 records Mathieu’s variety of Innu-aimun and his request for text and audio.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M12",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Both travel legs and the overnight stay show costs and who will call back.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M23",
+      "needs": [
+        "D02"
+      ],
+      "proof": "The carrier’s dated reply confirms pickup at the East Pavilion at 3 p.m.",
+      "guard": true
+    },
+    "D04": {
+      "pattern": "M37",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Mathieu identifies door E2 in both formats of P1.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M31",
+      "needs": [
+        "D04"
+      ],
+      "proof": "Jo resumes A26 at the lab after confirming an accessible route.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M28",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Mathieu locates the cafeteria, receives verified instructions and agrees on a meeting point.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M29",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Hugo confirms 3.15 p.m. The team reviews instructions and flags the return trip.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M25",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Anne takes responsibility for the return trip in V26 and promises a noon update.",
+      "guard": false
+    },
+    "D09": {
+      "pattern": "M10",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Mathieu confirms a car at O1 for 5 p.m. The shuttle booking is cancelled.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M37",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Mathieu identifies door O1 after checking the text and audio for P2.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M44",
+      "needs": [
+        "D09"
+      ],
+      "proof": "C8 records group trends. Anne confirms Jo’s availability separately.",
+      "guard": true
+    },
+    "D12": {
+      "pattern": "M33",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Hugo signs S3 and the team checks both formats before delivery.",
+      "guard": true
+    },
+    "D13": {
+      "pattern": "M17",
+      "needs": [
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "proof": "Jo witnesses Mathieu’s departure at O1 and sends Anne the time.",
+      "guard": true
+    },
+    "D14": {
+      "pattern": "M59",
+      "needs": [
+        "D13"
+      ],
+      "proof": "Mathieu plays S3 offline and confirms his arrival. Anne closes V26.",
+      "guard": true
+    }
+  },
+  "ksm-health-continuity": {
+    "D01": {
+      "pattern": "M04",
+      "needs": [],
+      "proof": "Louis checks permissions and assigns Camille a review limited to episode E42.",
+      "guard": true
+    },
+    "D02": {
+      "pattern": "M28",
+      "needs": [
+        "D01"
+      ],
+      "proof": "The request to review C2 and C3 links to X4.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M17",
+      "needs": [
+        "D02"
+      ],
+      "proof": "O1 attributes 8.20 a.m. to F4 and keeps hypothesis H1 separate.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M38",
+      "needs": [
+        "D03"
+      ],
+      "proof": "The review cites the definition for F4 in C2 and lists the formats it covers.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M40",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Discrepancy record R7 links O1, O2 and summary S1.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M25",
+      "needs": [
+        "D05"
+      ],
+      "proof": "David accepts clinical review of R7 and agrees to report back at handoff.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M39",
+      "needs": [
+        "D04",
+        "D05"
+      ],
+      "proof": "The merge is on hold. David receives import receipt B4 and the model’s limits.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M43",
+      "needs": [
+        "D06",
+        "D07"
+      ],
+      "proof": "Signed summary S2 distinguishes observation time from filing time. S1 remains available.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M14",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Louis receives the outage report. Offline access is limited to glossary C2.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M45",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Sarah’s access is revoked, S1 stays unsent and Camille accepts the handoff.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M26",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Camille acknowledges S2, Louis closes R7 and David takes responsibility for H1.",
+      "guard": true
+    }
+  },
+  "ksm-credentials": {
+    "D01": {
+      "pattern": "M09",
+      "needs": [],
+      "proof": "Private file C7 contains the date and cropped photos of the three seam repairs.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M14",
+      "needs": [
+        "D01"
+      ],
+      "proof": "The receipt gives only Nadia access to C7 for this review until Friday.",
+      "guard": true
+    },
+    "D03": {
+      "pattern": "M38",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Nadia checks her authority and limits draft A7 to the hand stitching she saw.",
+      "guard": true
+    },
+    "D04": {
+      "pattern": "M07",
+      "needs": [
+        "D03"
+      ],
+      "proof": "Camille’s private portfolio shows the confirmed A7 with its issuer and date.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M12",
+      "needs": [
+        "D01"
+      ],
+      "proof": "B9 lists two one-hour slots for hand mending starting at 11 am.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M49",
+      "needs": [
+        "D04",
+        "D05"
+      ],
+      "proof": "Only Luc receives A7 and Camille’s two available time slots for B9.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M18",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Camille receives separate offers. Éloi agrees only to a callback.",
+      "guard": false
+    },
+    "D08": {
+      "pattern": "M11",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Luc confirms both lobby assignments and updates the notice to families.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M47",
+      "needs": [
+        "D08"
+      ],
+      "proof": "The revised notice reopens the noon slot and keeps Camille’s first shift in place.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M27",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Luc confirms Éloi’s lobby assignment and sends him the two remaining bag numbers.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M23",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Luc matches five receipts to two shifts and gives each volunteer a private record.",
+      "guard": true
+    }
+  },
+  "ksm-vehicle-diagnostics": {
+    "D01": {
+      "pattern": "M03",
+      "needs": [],
+      "proof": "D27 limits the assignment to reviewing today’s symptom. No purchase is authorized.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M13",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Éric verifies that G2 covers the X2 and links it to D27.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M41",
+      "needs": [
+        "D02"
+      ],
+      "proof": "O2 stays in S7. S8 links to it as an earlier record.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M06",
+      "needs": [
+        "D03"
+      ],
+      "proof": "H1 and H2 remain open pending a check for an acknowledgement in S8.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M23",
+      "needs": [
+        "D04"
+      ],
+      "proof": "O1 and O3 refer to the same request in session S8 for model X2.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M43",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Review V3 cites O3 to rule out H1 and leaves H2 unconfirmed.",
+      "guard": false
+    },
+    "D07": {
+      "pattern": "M33",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Kim signs off only on the exclusion and requests the X2 appendix.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M52",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Patrick receives an explanation of the remaining uncertainty and a noon callback time.",
+      "guard": false
+    },
+    "D09": {
+      "pattern": "M20",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Sonia’s example M6 shows two fictional records with different session labels.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M60",
+      "needs": [
+        "D08",
+        "D09"
+      ],
+      "proof": "M6 includes a comparison test. D27 still points to G2.",
+      "guard": true
+    }
+  },
+  "ksm-recipes": {
+    "D01": {
+      "pattern": "M16",
+      "needs": [],
+      "proof": "Family trial P3 for three servings links to version 2 of F6.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M13",
+      "needs": [
+        "D01"
+      ],
+      "proof": "Marc keeps the quantities in grams and checks family constraints privately.",
+      "guard": true
+    },
+    "D03": {
+      "pattern": "M24",
+      "needs": [
+        "D02"
+      ],
+      "proof": "The 3/6 calculation gives 300 g of cabbage and 120 g of apples.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M15",
+      "needs": [
+        "D02"
+      ],
+      "proof": "The trial specifies the small blue bowl and leaves mixing time open for observation.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M18",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "proof": "Louise signs proposal V1 to replace the apples with 120 g of pears.",
+      "guard": false
+    },
+    "D06": {
+      "pattern": "M39",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Marc attaches private confirmations for the ingredients in V1 before the trial.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M55",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Camille’s and Louise’s separate impressions link to the quantities and bowl used in V1.",
+      "guard": false
+    },
+    "D08": {
+      "pattern": "M07",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Cam and Louise approve excerpt R8. Marc’s private checks stay out of it.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M06",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Ana links both trials and accepts the family observation. The substitution still needs comparison.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M58",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Louise verifies both credits and finds the quantities for V1 in her private notebook.",
+      "guard": true
+    }
+  },
+  "ksm-math-atlas": {
+    "D01": {
+      "pattern": "M48",
+      "needs": [],
+      "proof": "Julien’s dated conjecture V1 carries his name and original drawing.",
+      "guard": true
+    },
+    "D02": {
+      "pattern": "M03",
+      "needs": [
+        "D01"
+      ],
+      "proof": "V1 links to definitions of shared and exposed edges and their sources.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M17",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Dated note L1 records a gain of two exposed edges for one shared edge.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M40",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Square O1 has eight exposed edges against the ten predicted by V1.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M32",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "proof": "Elias’s signed calculation E1 compares the gains for one and two shared edges.",
+      "guard": true
+    },
+    "D06": {
+      "pattern": "M42",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Julien signs V2 with the single-edge condition and cites L1, O1 and E1.",
+      "guard": false
+    },
+    "D07": {
+      "pattern": "M33",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Sophie receives D1 with the numbered placements and the question to verify.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M46",
+      "needs": [
+        "D07"
+      ],
+      "proof": "D1 cites L1 and credits Léa for her observation about a single shared edge.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M32",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Sophie’s calculation for all positive integers includes the placement condition from V2.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M57",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Fictional review S1 confirms the proof of V2 and leaves historical priority open.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M48",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Entry M4 includes V2, its placement rule, the proof and the refutation of V1.",
+      "guard": true
+    },
+    "D12": {
+      "pattern": "M38",
+      "needs": [
+        "D10"
+      ],
+      "proof": "The record distinguishes authors, critics and reviewers and links L1 to E1.",
+      "guard": true
+    },
+    "D13": {
+      "pattern": "M54",
+      "needs": [
+        "D11",
+        "D12"
+      ],
+      "proof": "Noah verifies the links between square O1 and the placement excluded by V2.",
+      "guard": true
+    }
+  },
+  "ksm-news-evidence": {
+    "D01": {
+      "pattern": "M48",
+      "needs": [],
+      "proof": "Provisional report B1 includes the date and credits the festival for the original wording.",
+      "guard": true
+    },
+    "D02": {
+      "pattern": "M38",
+      "needs": [
+        "D01"
+      ],
+      "proof": "J6 keeps dated report B1 separate from video V2.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M18",
+      "needs": [
+        "D01"
+      ],
+      "proof": "The draft attributes each passage to the festival, the video or Marc.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M35",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "proof": "Simon checks all three links to B1 and approves article J6 and mailing L6.",
+      "guard": true
+    },
+    "D05": {
+      "pattern": "M40",
+      "needs": [
+        "D04"
+      ],
+      "proof": "Émilie acknowledges Marc’s private report of three entries on the same ticket.",
+      "guard": true
+    },
+    "D06": {
+      "pattern": "M23",
+      "needs": [
+        "D05"
+      ],
+      "proof": "B2 links to B1 and distinguishes 420 entries from 307 distinct tickets.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M11",
+      "needs": [
+        "D06"
+      ],
+      "proof": "Émilie takes both passages in J6 and Simon keeps responsibility for L6.",
+      "guard": false
+    },
+    "D08": {
+      "pattern": "M42",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Émilie corrects the headline and paragraph and explains why Marc’s quote still stands.",
+      "guard": false
+    },
+    "D09": {
+      "pattern": "M35",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Simon approves the changes to J6 and links the pending correction to L6.",
+      "guard": true
+    },
+    "D10": {
+      "pattern": "M47",
+      "needs": [
+        "D09"
+      ],
+      "proof": "The dated note cites B1 and B2. Subscribers receive the correction.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M54",
+      "needs": [
+        "D10"
+      ],
+      "proof": "Marc verifies the original link and Simon replies privately to his report.",
+      "guard": true
+    }
+  },
+  "ksm-jeremie": {
+    "D01": {
+      "pattern": "M17",
+      "needs": [],
+      "proof": "Aïda saw people stop near the steps. The door was out of view.",
+      "guard": false
+    },
+    "D02": {
+      "pattern": "M02",
+      "needs": [
+        "D01"
+      ],
+      "proof": "J10 distinguishes the initial report, Alex’s observations and Jérémie’s stated intention.",
+      "guard": false
+    },
+    "D03": {
+      "pattern": "M38",
+      "needs": [
+        "D02"
+      ],
+      "proof": "The record lists the relevant passages, editions and scope questions for both charters.",
+      "guard": false
+    },
+    "D04": {
+      "pattern": "M03",
+      "needs": [
+        "D02"
+      ],
+      "proof": "Nadia requests separate checks of the responsible authorities for the steps and the lawn.",
+      "guard": false
+    },
+    "D05": {
+      "pattern": "M38",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "proof": "Printed copy D10 lists the verified editions and the limits of their scope.",
+      "guard": true
+    },
+    "D06": {
+      "pattern": "M26",
+      "needs": [
+        "D05"
+      ],
+      "proof": "Jérémie confirms receipt of D10 and Alex asks Nadia to check the location.",
+      "guard": true
+    },
+    "D07": {
+      "pattern": "M13",
+      "needs": [
+        "D06"
+      ],
+      "proof": "The team confirms access and a fifteen-minute slot for area V2.",
+      "guard": true
+    },
+    "D08": {
+      "pattern": "M07",
+      "needs": [
+        "D07"
+      ],
+      "proof": "Alex and Jérémie agree aloud on the introduction and ten minutes of dance.",
+      "guard": true
+    },
+    "D09": {
+      "pattern": "M47",
+      "needs": [
+        "D08"
+      ],
+      "proof": "Alex introduces Jérémie at his request and asks everyone to keep access clear.",
+      "guard": false
+    },
+    "D10": {
+      "pattern": "M59",
+      "needs": [
+        "D09"
+      ],
+      "proof": "Nadia records the end of the dance on V2. The demonstration continues.",
+      "guard": true
+    },
+    "D11": {
+      "pattern": "M38",
+      "needs": [
+        "D10"
+      ],
+      "proof": "The excerpt links to the full sequence, with credits and permitted uses to verify.",
+      "guard": false
+    },
+    "D12": {
+      "pattern": "M48",
+      "needs": [
+        "D11"
+      ],
+      "proof": "The corrected workshop caption credits Jérémie and identifies the simulated reactions.",
+      "guard": true
+    }
+  }
+}

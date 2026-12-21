@@ -1,0 +1,100 @@
+{
+  "id": "W055",
+  "role": "Payroll clerk",
+  "roleFr": "Commis à la paie",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Rétablir une heure oubliée dans un quart fractionné",
+  "origins": [],
+  "title": "The hour missing from a split shift",
+  "trigger": "An employee’s time record omits the final hour of a split shift. The employee has the original submission receipt.",
+  "finish": "The employee opens a dated receipt for the revised time record and can trace it to the original submission.",
+  "measure": "Minutes from receipt of the correction request to the employee’s acknowledgement.",
+  "why": "The payroll clerk can preserve the original record while making a corrected shift easy for the employee to verify.",
+  "boundary": "This exercise follows a sample time record through review. It excludes pay calculations and keeps individual hours in private views.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Payroll clerk",
+      "place": "Orgo · Time queries → Missing hour",
+      "action": "Capture the shift date, omitted interval and original receipt number.",
+      "proof": "Private correction request for one shift",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Shift supervisor",
+      "place": "Orgo · Shift log → End of shift",
+      "action": "Check the recorded handover time against the interval the employee reported.",
+      "proof": "Supervisor’s dated confirmation of the final hour",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M04",
+      "actor": "Payroll clerk",
+      "place": "Orgo · Time records → Receipt lookup",
+      "action": "Use the submission receipt to locate the exact split shift and both segments.",
+      "proof": "Original time record and its version number",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Payroll clerk",
+      "place": "Orgo · Time records → Correction draft",
+      "action": "Enter the missing interval once and link the draft to the original and the shift log.",
+      "proof": "Revised time record with one changed segment",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Shift supervisor",
+      "place": "Orgo · Time review → Submitted change",
+      "action": "Check both segments and approve the revised record for the time register.",
+      "proof": "Approval linked to the corrected version",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M52",
+      "actor": "Payroll clerk",
+      "place": "Orgo · Time query → Secure reply",
+      "action": "Send the dated correction receipt and confirm the employee acknowledges the revision.",
+      "proof": "Employee acknowledgement linked to both receipts",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "A second request covers the same hour",
+    "pattern": "M23",
+    "actor": "Payroll clerk",
+    "place": "Orgo · Time queries → Related requests",
+    "action": "Match both receipt numbers to the same shift and interval.",
+    "proof": "One interval linked to two requests",
+    "recovery": "Link the second request to the existing draft and check that the hour appears once."
+  }
+}

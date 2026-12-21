@@ -1,0 +1,99 @@
+{
+  "id": "W032",
+  "role": "Member of the National Assembly",
+  "roleFr": "Député provincial",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Obtenir un suivi pour une demande de titre de transport",
+  "origins": [],
+  "title": "The unanswered transit pass enquiry",
+  "trigger": "A constituent’s transit pass enquiry has a receipt and no reply. The first promised update date has passed.",
+  "finish": "The service desk has a named contact and next update date. The constituent confirms receipt of both and knows the enquiry is still open.",
+  "measure": "Working days from permission to follow up to the desk’s first dated commitment.",
+  "why": "The member can get a service office to own an overdue reply while leaving the underlying decision with that office.",
+  "boundary": "This fictional office tracks response dates only. Restrict correspondence to the constituent and the designated service contact.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Member of the National Assembly",
+      "place": "Orgo · Constituency desk → Enquiry T64",
+      "action": "Record the receipt number, missed update date and the question the constituent wants answered.",
+      "proof": "T64 follow-up ticket linked to the original receipt",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M07",
+      "actor": "Constituent",
+      "place": "Kor · T64 → Permission to follow up",
+      "action": "Approve a status enquiry using only the receipt reference and missed date.",
+      "proof": "Permission limited to a status enquiry for T64",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M44",
+      "actor": "Member of the National Assembly",
+      "place": "Orgo · T64 → Service liaison",
+      "action": "Ask the transit liaison to name the reply owner and provide a revised update date.",
+      "proof": "Overdue enquiry sent to the named liaison",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M26",
+      "actor": "Service liaison",
+      "place": "Orgo · Transit enquiries → T64",
+      "action": "Match the receipt to the open enquiry and return a contact and next update date.",
+      "proof": "Desk acknowledgement with a contact and date",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M52",
+      "actor": "Member of the National Assembly",
+      "place": "Orgo · T64 → Private update",
+      "action": "Relay the desk’s commitment and set a reminder to check for a reply on that date.",
+      "proof": "Private update and constituency reminder linked to T64",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Constituent",
+      "place": "Kor · My enquiries → T64",
+      "action": "Confirm the contact and next update date and check that the service enquiry remains open.",
+      "proof": "Acknowledged update with the underlying enquiry still open",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "Two service desks use the same receipt prefix",
+    "pattern": "M04",
+    "actor": "Service liaison",
+    "place": "Orgo · Receipt lookup → Origin",
+    "action": "Compare the receipt date and issuing desk with the original submission.",
+    "proof": "One matching desk and submission date",
+    "recovery": "Ask the constituent office for the receipt header and repeat the lookup with the desk code."
+  }
+}

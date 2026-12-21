@@ -1,0 +1,112 @@
+{
+  "id": "W090",
+  "role": "Sports coach",
+  "roleFr": "Entraîneur sportif",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Déplacer une pratique et confirmer les présences",
+  "origins": [],
+  "title": "Practice moves to the east field",
+  "trigger": "The west field closes before Saturday’s youth practice. The east field is available an hour later, after some families planned to leave.",
+  "finish": "Each participating family confirms the new time and location. The coach checks attendance against the revised replies at the east field.",
+  "measure": "Number of old attendance replies that carried over without fresh confirmation.",
+  "why": "The coach knows a family’s agreement to one practice time may not cover a later session at a different field.",
+  "boundary": "Keep family replies, travel plans and attendance private in this fictional team. Share only the confirmed venue and time with the team.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M39",
+      "actor": "Sports coach",
+      "place": "Orgo · Saturday practice → West field",
+      "action": "Suspend the old practice notice and mark existing attendance replies for a new check.",
+      "proof": "The west field is closed and prior replies are set aside",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Field scheduler",
+      "place": "Orgo · Playing fields → East field",
+      "action": "Confirm the later booking and the meeting point at the east gate.",
+      "proof": "A field reservation with a start time and entrance",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Assistant coach",
+      "place": "Orgo · Saturday practice → Staff roster",
+      "action": "Check that the assigned adults can stay for the full proposed hour.",
+      "proof": "Staff replies cover the later session through its finish",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M43",
+      "actor": "Sports coach",
+      "place": "Orgo · Saturday practice → Revised plan",
+      "action": "Match the field booking and staff replies before replacing the west-field plan.",
+      "proof": "A dated revision gives the east gate and the new start and end",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M07",
+      "actor": "Sports coach",
+      "place": "Kor · Team messages → Family replies",
+      "action": "Ask each family to accept or decline the new arrangements in a private reply.",
+      "proof": "Replies tied to the revised session, with silence left pending",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M17",
+      "actor": "Assistant coach",
+      "place": "Orgo · East gate → Arrivals",
+      "action": "Record actual arrivals on the private attendance sheet at the east gate.",
+      "proof": "A dated arrival list for the revised session",
+      "needs": [
+        "D05"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D07",
+      "pattern": "M23",
+      "actor": "Sports coach",
+      "place": "Orgo · Saturday practice → Attendance",
+      "action": "Compare arrivals with current confirmations and resolve any gap with the family privately.",
+      "proof": "Every participant has an arrival entry and current confirmation",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The team calendar still says west",
+    "pattern": "M42",
+    "actor": "Sports coach",
+    "place": "Orgo · Team calendar → Recurring events",
+    "action": "Correct this Saturday’s occurrence and review the invitation as a family would see it.",
+    "proof": "Saturday shows east and the following week keeps its own booking",
+    "recovery": "Remove the stale occurrence and send a replacement linked to the later reservation."
+  }
+}

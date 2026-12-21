@@ -1,0 +1,100 @@
+{
+  "id": "W096",
+  "role": "Data analyst",
+  "roleFr": "Analyste de données",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Éliminer un double comptage dans les données de transport",
+  "origins": [],
+  "title": "The bus run counted twice",
+  "trigger": "Route 8 shows 120 boardings in the depot log and 75 in a relief crew’s file. One run may appear in both.",
+  "finish": "The planner can reproduce the total of 175 boardings and trace the 20 counted twice in the raw files.",
+  "measure": "Count the source rows a second analyst cannot trace to the total or an explained exclusion.",
+  "why": "The analyst can tell a repeated record from a second trip by the same bus.",
+  "boundary": "Use aggregate counts by service date and run. Keep rider identities out of the exercise and label the result as boardings.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M03",
+      "actor": "Data analyst",
+      "place": "Orgo · Route 8 → Count request",
+      "action": "Agree with the planner to count each run once for Monday’s service day.",
+      "proof": "Scope naming Route 8, Monday and boardings per run",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Depot clerk",
+      "place": "Orgo · Depot log → Monday",
+      "action": "Trace the depot total back to the signed run sheets and list the run IDs.",
+      "proof": "Run list totalling 120, including 20 on run R4",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Relief dispatcher",
+      "place": "Orgo · Relief file → Shift notes",
+      "action": "Attach the relief crew’s run list and mark when it took over the bus.",
+      "proof": "Relief log totalling 75, including 20 on run R4",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Data analyst",
+      "place": "Orgo · Route 8 → Overlap",
+      "action": "Match the date and run IDs, then compare the two R4 entries with the takeover note.",
+      "proof": "One matching run and both source rows for its 20 boardings",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M21",
+      "actor": "Data analyst",
+      "place": "Orgo · Monday → Combined count",
+      "action": "Count R4 once, retain the excluded row and check the next run against its log.",
+      "proof": "175 boardings from 195 reported, with 20 excluded",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M36",
+      "actor": "Transit planner",
+      "place": "Orgo · Route 8 → Planning review",
+      "action": "Rebuild the count from the two logs and accept the figure only if it agrees.",
+      "proof": "Planner’s independent tally of 175 and signed review",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A spare bus kept its old run label",
+    "pattern": "M04",
+    "actor": "Relief dispatcher",
+    "place": "Orgo · Relief file → Dispatch sheet",
+    "action": "Identify the spare bus’s actual run by departure time and route on the dispatch sheet.",
+    "proof": "Dated link from the spare bus label to the assigned run",
+    "recovery": "Hold the row out of the comparison until the depot clerk supplies the dispatch slip."
+  }
+}

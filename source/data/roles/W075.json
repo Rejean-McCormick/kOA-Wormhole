@@ -1,0 +1,88 @@
+{
+  "id": "W075",
+  "role": "Warehouse material handler",
+  "roleFr": "Manutentionnaire",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Isoler un carton endommagé et transférer les onze autres",
+  "origins": [],
+  "title": "A torn carton in transfer T9",
+  "trigger": "One of 12 cartons on transfer T9 arrives with a torn corner. The receiving team needs to know which 11 it can count.",
+  "finish": "The receiving team acknowledges 11 intact cartons. Carton 08 has its own damage case and a named follow-up owner.",
+  "measure": "Number of carton IDs missing or counted twice across the receipt and damage case.",
+  "why": "The handler sees the physical label before a batch receipt can hide a one-carton exception.",
+  "boundary": "Record packaging observations only. Leave any decision about the contents or final disposition to the authorized reviewer.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Warehouse material handler",
+      "place": "Orgo · Transfer T9 → Arrival",
+      "action": "Record the 12 carton IDs and link the torn corner to the label on carton 08.",
+      "proof": "Dated arrival count with an image of the 08 label",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M41",
+      "actor": "Warehouse material handler",
+      "place": "Orgo · T9 → Carton 08",
+      "action": "Block 08 on the receiving list and verify that a routine batch selection excludes it.",
+      "proof": "One blocked ID on T9 with the original transfer link",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M11",
+      "actor": "Warehouse supervisor",
+      "place": "Orgo · Damage cases → T9-08",
+      "action": "Obtain a reviewer’s acceptance of the damage case and set the follow-up date.",
+      "proof": "Accepted damage assignment with a review date",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M36",
+      "actor": "Receiving clerk",
+      "place": "Orgo · T9 → Partial receipt",
+      "action": "Compare the remaining labels with T9 and sign for the 11 intact cartons.",
+      "proof": "Partial receipt lists 01–07 and 09–12",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M23",
+      "actor": "Warehouse material handler",
+      "place": "Orgo · T9 → Transfer balance",
+      "action": "Reconcile the signed receipt and the damage case with the 12 original labels.",
+      "proof": "Eleven received and one held with no missing or repeated ID",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "A label scan appears twice",
+    "pattern": "M23",
+    "actor": "Receiving clerk",
+    "place": "Orgo · T9 → Scan history",
+    "action": "Compare the repeated scan with the carton labels and the signed partial receipt.",
+    "proof": "One verified receipt entry per intact carton",
+    "recovery": "Retain the scan history, correct the receipt count and sign the amended list before reconciliation."
+  }
+}

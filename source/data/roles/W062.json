@@ -1,0 +1,113 @@
+{
+  "id": "W062",
+  "role": "Construction foreperson",
+  "roleFr": "Contremaître de chantier",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": true,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Passer les tâches ouvertes à l’équipe du midi",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Nadia",
+      "part": "site supervisor",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07",
+        "D13"
+      ]
+    }
+  ],
+  "title": "Who has the noon shift?",
+  "trigger": "The morning crew is handing over sector A under plan P2. A12 is in progress and A13 still has to wait.",
+  "finish": "The incoming lead accepts the open work under P2 and the city receives a revised time for the next update.",
+  "measure": "Minutes between the handover offer and the incoming lead’s acknowledgement of the first open task.",
+  "why": "The foreperson can reconcile who is available with what the outgoing crew actually finished.",
+  "boundary": "Show coverage by role on the shift board. Keep personal reasons for a change of shift in the staffing file.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M22",
+      "actor": "Construction foreperson",
+      "place": "Orgo · CH17 → Noon handover",
+      "action": "Record the last confirmed action on A12, the A13 dependency and the active plan.",
+      "proof": "Dated handover note under P2",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M11",
+      "actor": "Staffing coordinator",
+      "place": "Orgo · Relief roster → Sector A",
+      "action": "Confirm available coverage for the listed duties and obtain the relief lead’s agreement.",
+      "proof": "Named lead and accepted coverage window",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M32",
+      "actor": "Outgoing crew lead",
+      "place": "Orgo · Sector A → Work log",
+      "action": "Check completed entries against the handover note and mark the first unfinished item.",
+      "proof": "Verified cut-off on A12 and reason A13 is waiting",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Construction foreperson",
+      "place": "Orgo · CH17 → Shift calendar",
+      "action": "Match the open duties to coverage and agree on the next reporting time.",
+      "proof": "Coverage by duty with a 3 pm update assigned",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M27",
+      "actor": "Incoming crew lead",
+      "place": "Orgo · Handover → Accept shift",
+      "action": "Restate the first open item, the hold and P2 before accepting the noon shift.",
+      "proof": "Noon acceptance naming A12, A13 and P2",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M47",
+      "actor": "Construction foreperson",
+      "place": "Konnaxion · S17 → City liaison",
+      "action": "Send the city the confirmed shift status and the 3 pm update commitment.",
+      "proof": "City receipt showing 3 pm as the next update",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The relief lead is called away",
+    "pattern": "M11",
+    "actor": "Staffing coordinator",
+    "place": "Orgo · Relief roster → Standby",
+    "action": "Check whether the relief lead still holds the noon assignment.",
+    "proof": "Available lead recorded against every open duty",
+    "recovery": "Obtain a replacement’s acceptance and revise the coverage entry before the outgoing lead signs off."
+  }
+}

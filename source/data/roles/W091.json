@@ -1,0 +1,100 @@
+{
+  "id": "W091",
+  "role": "Farmer",
+  "roleFr": "Agriculteur",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Répartir vingt caisses de pommes entre deux acheteurs",
+  "origins": [],
+  "title": "Two buyers for one apple harvest",
+  "trigger": "The carrier moves Friday’s pickup to noon. The school has ordered 12 crates from harvest H7 and the farm shop has ordered eight.",
+  "finish": "Both buyers confirm the new arrangements and their own crate numbers. The farm can trace all 20 crates to H7.",
+  "measure": "Minutes needed to identify the buyer and pickup receipt for a crate selected at random.",
+  "why": "The farmer can connect a change in the truck schedule to the promises made for each part of the harvest.",
+  "boundary": "Use a simulated pickup. Share each buyer’s own crate list and timing only. Keep other orders and contact details in the farm register.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M12",
+      "actor": "Farmer",
+      "place": "Orgo · Harvest H7 → Pickup plan",
+      "action": "Record the noon pickup and assign crates 01–12 to the school and 13–20 to the shop.",
+      "proof": "A revised load plan links both orders to H7",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M47",
+      "actor": "Farmer",
+      "place": "Kor · Farm orders → Buyer messages",
+      "action": "Send each buyer its own crate range and obtain a reply about the revised timing.",
+      "proof": "Two private replies accept the revised arrangements",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M21",
+      "actor": "Packing lead",
+      "place": "Orgo · Harvest H7 → Crate labels",
+      "action": "Group the crates by order and match each physical label to the H7 list.",
+      "proof": "Twelve school labels and eight shop labels on separate groups",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Farmer",
+      "place": "Orgo · Harvest H7 → Collection check",
+      "action": "Compare the two replies with the labelled groups and give the driver separate manifests.",
+      "proof": "Two accepted manifests account for 20 distinct H7 crates",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M53",
+      "actor": "Driver",
+      "place": "Orgo · Delivery run → Receipts",
+      "action": "Obtain a receipt from each buyer listing the crate numbers actually received.",
+      "proof": "Two dated receipts with the school and shop ranges",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Farmer",
+      "place": "Orgo · Harvest H7 → Register",
+      "action": "Trace the receipts back to the load plan and close both orders when every crate matches.",
+      "proof": "All 20 crate numbers have one buyer and one receipt",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The rain smudges a crate number",
+    "pattern": "M41",
+    "actor": "Packing lead",
+    "place": "Orgo · Crate labels → Unclear tag",
+    "action": "Set the crate aside and match its second tag to the original packing entry.",
+    "proof": "The replacement label identifies one H7 crate and its order",
+    "recovery": "Keep the crate aside until the farmer can verify its packing record and issue a legible tag."
+  }
+}

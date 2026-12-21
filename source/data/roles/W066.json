@@ -1,0 +1,100 @@
+{
+  "id": "W066",
+  "role": "Carpenter",
+  "roleFr": "Charpentier-menuisier",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Faire approuver un plan après une nouvelle mesure de l’alcôve",
+  "origins": [],
+  "title": "The alcove that lost four centimetres",
+  "trigger": "A new room survey lists a 176 cm alcove. The issued drawing for a reading bench still shows 180 cm.",
+  "finish": "The shop acknowledges the approved bench drawing for the 176 cm alcove and the old drawing leaves the active order.",
+  "measure": "Number of bench orders still opening the 180 cm drawing after the revision takes effect.",
+  "why": "The carpenter connects the room record to the exact bench order that would otherwise keep using the old dimension.",
+  "boundary": "Record the discrepancy and request approval. Only the designated designer can issue a revised drawing.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Carpenter",
+      "place": "Orgo · Bench B6 → Drawing query",
+      "action": "Flag the two widths against B6 and pause the drawing handoff to the shop.",
+      "proof": "Open query citing 176 cm and 180 cm on B6",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Survey coordinator",
+      "place": "Kristal · Room survey → Alcove",
+      "action": "Confirm the room number, units and date on the signed survey entry.",
+      "proof": "Dated 176 cm record for the reading room alcove",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Carpenter",
+      "place": "Orgo · B6 → Shop copies",
+      "action": "Find each order and shop packet that still refers to the issued bench drawing.",
+      "proof": "List of active B6 references to the 180 cm version",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M16",
+      "actor": "Project designer",
+      "place": "Kristal · B6 → Approved drawing",
+      "action": "Register the approved revision against the survey and list the copies it replaces.",
+      "proof": "Issued bench revision with approval and replacement list",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M15",
+      "actor": "Carpenter",
+      "place": "Orgo · Bench B6 → Job packet",
+      "action": "Replace the active drawing links and open the packet from the shop queue.",
+      "proof": "The B6 packet opens the approved 176 cm reference",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "Shop coordinator",
+      "place": "Orgo · Shop inbox → B6 receipt",
+      "action": "Confirm the drawing revision received and the retirement of the earlier shop copy.",
+      "proof": "Dated receipt for the new B6 packet and old copy withdrawal",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The survey was filed under the next room",
+    "pattern": "M04",
+    "actor": "Survey coordinator",
+    "place": "Kristal · Survey → Room register",
+    "action": "Check the survey’s room code and floor against the signed room register.",
+    "proof": "Survey and order refer to the same reading room",
+    "recovery": "Get the survey office to correct the filing entry and attach its confirmation to the query."
+  }
+}

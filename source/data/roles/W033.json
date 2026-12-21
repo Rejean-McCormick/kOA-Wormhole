@@ -1,0 +1,112 @@
+{
+  "id": "W033",
+  "role": "Mayor",
+  "roleFr": "Maire",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Relier les bancs promis par le conseil à leur installation",
+  "origins": [],
+  "title": "The benches missing from the street renewal",
+  "trigger": "Council approved two shaded benches for Market Street. The draft works list shows resurfacing alone.",
+  "finish": "Each bench has a location, delivery owner and dated field record. Residents can see how the work relates to council’s decision.",
+  "measure": "Days from the council decision to the first public update naming an owner for both benches.",
+  "why": "The mayor can ask for a public account of every item council approved, including the ones absent from a draft work list.",
+  "boundary": "Use a fictional council record. Share the decision and delivery status publicly and keep residents’ contact details private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Mayor",
+      "place": "Konnaxion · Council decisions → Market Street",
+      "action": "Identify the two benches missing from the draft and request a comparison with the minutes.",
+      "proof": "Discrepancy linked to the street renewal decision",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Council clerk",
+      "place": "Kristal · Council minutes → Street renewal",
+      "action": "Locate the adopted wording and its two bench locations in the approved minutes.",
+      "proof": "Dated extract naming both locations",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M09",
+      "actor": "Works coordinator",
+      "place": "Orgo · Market Street → Work list",
+      "action": "Gather the current resurfacing order, site drawing and crew availability.",
+      "proof": "Current order and drawing with available crew dates",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M18",
+      "actor": "Works coordinator",
+      "place": "Orgo · Street renewal → Bench assignments",
+      "action": "Add a delivery owner and target date for each approved location and submit the revised list.",
+      "proof": "Two location-specific work entries with owners and dates",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M48",
+      "actor": "Mayor",
+      "place": "Konnaxion · Market Street → Progress notice",
+      "action": "Verify both owners and publish the commitments, next update and council decision link.",
+      "proof": "Public notice naming both commitments and the next update",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M17",
+      "actor": "Works coordinator",
+      "place": "Orgo · Field round → Bench locations",
+      "action": "Record each installed bench against its location and send the dated observations for review.",
+      "proof": "Two field records linked to the assigned work entries",
+      "needs": [
+        "D05"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D07",
+      "pattern": "M59",
+      "actor": "Mayor",
+      "place": "Konnaxion · Market Street → Council follow-up",
+      "action": "Compare the two records with the minutes and update residents on the completed commitments.",
+      "proof": "Public completion update linking both locations to the decision",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The drawing uses an old stop number",
+    "pattern": "M23",
+    "actor": "Works coordinator",
+    "place": "Orgo · Site drawing → Stop directory",
+    "action": "Match the old stop number to the current location using the street and cross street.",
+    "proof": "Old and current stop references linked to one location",
+    "recovery": "Ask the clerk to confirm the intended corner and annotate the drawing before the field round."
+  }
+}

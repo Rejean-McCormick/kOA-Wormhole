@@ -1,0 +1,112 @@
+{
+  "id": "W061",
+  "role": "Road construction worker",
+  "roleFr": "Ouvrier de voirie",
+  "group": "Construction and buildings",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Signaler une conduite absente du plan et reprendre le bon travail",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Martin",
+      "part": "worker",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D05"
+      ]
+    }
+  ],
+  "title": "The pipe missing from plan P1",
+  "trigger": "Work on A12 has stopped. The crew saw a pipe missing from P1, and a second task, A13, depends on A12.",
+  "finish": "The worker confirms the supervised return to A12 under P2. A13 still shows a hold and an owner.",
+  "measure": "Minutes from the first discrepancy report to the hold appearing on both task records.",
+  "why": "The worker can tie a field observation to the exact task and plan in use when work stopped.",
+  "boundary": "Keep the private refusal record separate. Only designated authorities can clear the work for a supervised return.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Road construction worker",
+      "place": "Orgo · A12 → Discrepancy",
+      "action": "Log the observed pipe against P1 and link the report to the stop already called.",
+      "proof": "Time of stop and field note on A12 under P1",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M39",
+      "actor": "Construction foreperson",
+      "place": "Orgo · Crew board → Holds",
+      "action": "Record the holds on A12 and A13 with an owner and a review time for each.",
+      "proof": "Two linked holds with distinct release conditions",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Civil engineer",
+      "place": "Kristal · Plan register → P2",
+      "action": "Trace the approved revision P2 to the A12 report and list the tasks it covers.",
+      "proof": "Approved P2 reference for A12 and A13",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M37",
+      "actor": "Road construction worker",
+      "place": "Orgo · My shift → Plan change",
+      "action": "Read back the revised plan number and explain why A13 must still wait.",
+      "proof": "Worker acknowledgement of P2 and both holds",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Construction foreperson",
+      "place": "Orgo · Clearances → A12",
+      "action": "Verify the signed restart clearance and record who will supervise A12 under P2.",
+      "proof": "A12 release with supervisor and clearance reference",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M31",
+      "actor": "Road construction worker",
+      "place": "Kor · My shift → A12",
+      "action": "Confirm the supervised restart time against P2 and check that A13 stays on hold.",
+      "proof": "Restart logged for A12 only and A13 owner visible",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The shift link still opens P1",
+    "pattern": "M15",
+    "actor": "Road construction worker",
+    "place": "Orgo · A12 → Plan link",
+    "action": "Test which version opens from the crew’s shared shift link.",
+    "proof": "Shift link opens the approved P2 sheet",
+    "recovery": "Ask the foreperson to replace the old link and test it again from the worker view."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "W087",
+  "role": "Librarian",
+  "roleFr": "Bibliothécaire",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Ouvrir six plages de réparation selon les bénévoles disponibles",
+  "origins": [
+    {
+      "world": "ksm-credentials",
+      "name": "Luc",
+      "part": "library coordinator",
+      "kind": "related",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D07",
+        "D11"
+      ]
+    }
+  ],
+  "title": "How many repairs can we book?",
+  "trigger": "A library advertises a two-hour mending clinic. One volunteer offers both hours and another can cover only the second hour.",
+  "finish": "The calendar offers six half-hour appointments across three confirmed volunteer hours. Each booking has a table and a volunteer.",
+  "measure": "Count bookings that overlap another appointment for the same volunteer or table.",
+  "why": "The librarian can turn offers of help into appointments without promising a seat that the branch cannot provide.",
+  "boundary": "Use the public calendar for appointment times and broad repair types. Keep patron details and volunteer contact information private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M08",
+      "actor": "Librarian",
+      "place": "Orgo · Mending clinic → Booking rules",
+      "action": "Set one half-hour slot per staffed table for a single hand-sewing repair.",
+      "proof": "A slot requires a table and one confirmed volunteer",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Branch assistant",
+      "place": "Orgo · Library rooms → Mending tables",
+      "action": "Reserve the first table for both hours and the second for the final hour.",
+      "proof": "Three table-hours on the branch calendar",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M26",
+      "actor": "Volunteer lead",
+      "place": "Orgo · Clinic offers → Commitments",
+      "action": "Confirm each volunteer’s hours and ability to handle the listed hand repairs.",
+      "proof": "Two replies covering the first table and the extra hour",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "Librarian",
+      "place": "Orgo · Mending clinic → Roster",
+      "action": "Pair each half-hour of volunteer time with a free table and assign a slot number.",
+      "proof": "Six numbered appointments with one volunteer and table each",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Librarian",
+      "place": "Orgo · Roster → Trial bookings",
+      "action": "Book both tables at the same time in hour two and check the single-table limit in hour one.",
+      "proof": "Trial permits one concurrent booking first, then two",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Librarian",
+      "place": "Konnaxion · Library → Repair bookings",
+      "action": "Publish the six slots and confirm each public time opens its matching appointment.",
+      "proof": "Six bookable slots match the roster without private details",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A volunteer offers the same hour twice",
+    "pattern": "M34",
+    "actor": "Volunteer lead",
+    "place": "Orgo · Clinic offers → Conflicting replies",
+    "action": "Resolve two competing room assignments with the volunteer and both room leads.",
+    "proof": "One confirmed clinic hour and a separate plan for the other room",
+    "recovery": "Keep the overlap unlisted until a replacement volunteer confirms the affected hour."
+  }
+}

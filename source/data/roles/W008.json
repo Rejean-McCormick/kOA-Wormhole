@@ -1,0 +1,88 @@
+{
+  "id": "W008",
+  "role": "Public transit rider",
+  "roleFr": "Usager du transport collectif",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Réussir une correspondance accessible après un changement de quai",
+  "origins": [],
+  "title": "An empty bay at the interchange",
+  "trigger": "A rider follows the step-free transfer route from bus 6. Bus 18 has left by the time the rider reaches its bay.",
+  "finish": "The rider completes the next accessible connection and the planner receives the observed transfer time.",
+  "measure": "Compare the scheduled transfer allowance with the rider’s elapsed time between the two bays.",
+  "why": "The rider can account for the time spent waiting for the lift between platforms.",
+  "boundary": "Use stop numbers and trip times in the planning note. Keep the rider’s contact details and travel history private.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Public transit rider",
+      "place": "Kor · My ride → Missed transfer",
+      "action": "Report the two bus numbers and the arrival time at the empty bay.",
+      "proof": "Transfer report for routes 6 and 18",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Transit dispatcher",
+      "place": "Orgo · Transfers → Next departure",
+      "action": "Confirm accessible space on the next service and send the rider the bay number.",
+      "proof": "Confirmed departure and boarding bay",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Public transit rider",
+      "place": "Kor · My ride → Transfer notes",
+      "action": "Record the time off bus 6, the lift wait and the time at the second bay.",
+      "proof": "Three observations for the same transfer",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M26",
+      "actor": "Public transit rider",
+      "place": "Kor · Next departure → Boarding",
+      "action": "Check the bay against the notice and confirm boarding the replacement bus.",
+      "proof": "Rider’s boarding time and route number",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M23",
+      "actor": "Service planner",
+      "place": "Orgo · Transfer review → Timetable",
+      "action": "Match the observed transfer and replacement boarding to the scheduled connection.",
+      "proof": "Planning note with allowed and observed minutes",
+      "needs": [
+        "D03",
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The connecting bus changes bays",
+    "pattern": "M47",
+    "actor": "Transit dispatcher",
+    "place": "Orgo · Departures → Rider notice",
+    "action": "Confirm the step-free path to the new bay and issue a replacement notice.",
+    "proof": "Current bay notice acknowledged by the rider",
+    "recovery": "If the rider cannot reach the new bay in time, confirm another departure together."
+  }
+}

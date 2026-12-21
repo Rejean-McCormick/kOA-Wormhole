@@ -1,0 +1,124 @@
+{
+  "id": "W025",
+  "role": "Hospital administrator",
+  "roleFr": "Administrateur hospitalier",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Replacer six rendez-vous en tenant compte du retour des patients",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Anne",
+      "part": "hospital coordinator",
+      "kind": "related",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-health-continuity",
+      "name": "Louis",
+      "part": "coordinator",
+      "kind": "related",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D06",
+        "D10"
+      ]
+    }
+  ],
+  "title": "The afternoon clinic moves upstairs",
+  "trigger": "A delayed clinic needs a room for six bookings after its ground-floor reservation ends. The last community van leaves at 5 pm.",
+  "finish": "All six bookings have a confirmed room and return plan. Each affected person has received the change.",
+  "measure": "Count bookings still missing either a room or a ride when the revised notices go out.",
+  "why": "The administrator can bring room capacity and transport commitments together before a new time is announced.",
+  "boundary": "Share booking codes and time windows with transport. Keep individual contact details with the booking desk.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M12",
+      "actor": "Hospital administrator",
+      "place": "HospitalOps · Delays → Clinic C6",
+      "action": "List the six bookings, expected end times and the last van departure.",
+      "proof": "C6 timing sheet with six booking codes",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Room scheduler",
+      "place": "HospitalOps · Room calendar → C6",
+      "action": "Reserve an upstairs room for the revised clinic window and confirm its capacity.",
+      "proof": "Room U2 reserved for all six bookings",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Transport coordinator",
+      "place": "Orgo · Return trips → Van roster",
+      "action": "Compare return windows with the last van and reserve later seats where needed.",
+      "proof": "Return seat and pickup window for each code",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "Hospital administrator",
+      "place": "HospitalOps · C6 → Revised schedule",
+      "action": "Match each room slot to a return seat and clear any overlapping times.",
+      "proof": "Six matched room and ride entries",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M47",
+      "actor": "Booking clerk",
+      "place": "HospitalOps · C6 → Private notices",
+      "action": "Send each person their revised room, time and pickup point and collect replies.",
+      "proof": "Six individual delivery records with replies",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Hospital administrator",
+      "place": "Orgo · Clinic moves → C6 review",
+      "action": "Check the six replies against the revised schedule before closing the room change.",
+      "proof": "Six confirmations and no unmatched bookings",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The room calendar uses a temporary alias",
+    "pattern": "M04",
+    "actor": "Room scheduler",
+    "place": "HospitalOps · Room U2 → Building map",
+    "action": "Compare the temporary room label with the permanent number and floor.",
+    "proof": "Verified cross-reference for both room labels",
+    "recovery": "Ask the floor desk to confirm the door label and correct the room reservation."
+  }
+}

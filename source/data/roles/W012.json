@@ -1,0 +1,134 @@
+{
+  "id": "W012",
+  "role": "Secondary school student",
+  "roleFr": "Élève du secondaire",
+  "group": "Education and learning",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Distinguer la commande de la lampe de la lumière mesurée",
+  "origins": [
+    {
+      "world": "ksm-ekole-secondary",
+      "name": "Rosalie",
+      "part": "student",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D08"
+      ]
+    },
+    {
+      "world": "ksm-ekole-secondary",
+      "name": "Nathan",
+      "part": "student",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D07"
+      ]
+    },
+    {
+      "world": "ksm-ekole-secondary",
+      "name": "Laurence",
+      "part": "student",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D10"
+      ]
+    }
+  ],
+  "title": "Two suns at the same minute",
+  "trigger": "At noon the S6 greenhouse model shows a yellow sun in the control log and a low reading in the light log.",
+  "finish": "A classmate can tell a request to switch on the light from a measured light level using the student’s revised key.",
+  "measure": "Count how many of four unseen log entries a classmate labels correctly without prompting.",
+  "why": "The student who reads both logs can show how one symbol came to stand for two events.",
+  "boundary": "Use the fictional S6 logs in the classroom model. Keep the placement host’s equipment and access details out of the demo.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Secondary school student",
+      "place": "Ékole · Greenhouse S6 → Puzzle",
+      "action": "Flag the noon entries and ask what each yellow sun represents.",
+      "proof": "Two log references with a question about the symbol",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Lab partner",
+      "place": "Akor · S6 → Control log",
+      "action": "Trace the first sun to the model’s lighting request field.",
+      "proof": "Control entry with its original field label",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Secondary school student",
+      "place": "Akor · S6 → Light log",
+      "action": "Copy the measured value, unit and sample time from the second log.",
+      "proof": "Light reading with unit and timestamp",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Secondary school student",
+      "place": "Ékole · S6 → Log comparison",
+      "action": "Align both entries by time and write a separate caption for each event.",
+      "proof": "One paired example with two event labels",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M18",
+      "actor": "Secondary school student",
+      "place": "Ékole · S6 → Proposed key",
+      "action": "Give each event its own word and symbol and prepare four new examples.",
+      "proof": "Two-part key and four unlabelled entries",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Peer reviewer",
+      "place": "Ékole · S6 → Reading trial",
+      "action": "Use the new key on the four entries and check each answer against the source.",
+      "proof": "Scored trial identifying any ambiguous label",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "One clock starts at zero",
+    "pattern": "M23",
+    "actor": "Lab partner",
+    "place": "Akor · S6 → Trial clock",
+    "action": "Find the recorded start time and match elapsed minutes to the wall clock.",
+    "proof": "Common time reference for the two logs",
+    "recovery": "Repeat the simulated trial with a shared start marker if the original time is missing."
+  }
+}

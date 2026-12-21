@@ -1,0 +1,124 @@
+{
+  "id": "W093",
+  "role": "Cabinetmaker",
+  "roleFr": "Ébéniste",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Reprendre la production à la table 13 lors du changement de quart",
+  "origins": [
+    {
+      "world": "pilote-meubles",
+      "name": "Éloi",
+      "part": "day shift cabinetmaker",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D08"
+      ]
+    },
+    {
+      "world": "pilote-meubles",
+      "name": "Maude",
+      "part": "evening shift cabinetmaker",
+      "kind": "direct",
+      "step": "D09",
+      "decisions": [
+        "D09",
+        "D11",
+        "D13"
+      ]
+    }
+  ],
+  "title": "Table 13 was open on the screen",
+  "trigger": "The day shift finished table 12 on order B24. A preview of table 13 stayed open, and the evening shift may count it as finished.",
+  "finish": "The evening cabinetmaker takes over at table 13 and submits it for inspection. The order shows 13 built, with 14 next.",
+  "measure": "Minutes needed at handoff to name the next unbuilt table and open the approved drawing.",
+  "why": "A cabinetmaker can compare a physical piece with the shift record before an open screen turns into a false completion.",
+  "boundary": "Record production separately from inspection. Only the designated inspector may accept the finished piece. Keep shift notes inside the shop.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M22",
+      "actor": "Day shift lead",
+      "place": "Orgo · B24 → Shift record",
+      "action": "Mark 01–12 built, including the first piece, and identify 13 as a preview only.",
+      "proof": "The outgoing tally contains twelve distinct table numbers",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Drawing clerk",
+      "place": "Orgo · B24 → Approved drawings",
+      "action": "Trace the library’s approval to plan B and mark the reader’s side on the view.",
+      "proof": "A link to the approved plan shows the reader’s orientation",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M17",
+      "actor": "Cabinetmaker",
+      "place": "Orgo · B24 → Work cart",
+      "action": "Find table 12 on the cart and check its tag against the last physical piece recorded.",
+      "proof": "A cart note identifies 12 as the last completed piece",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M27",
+      "actor": "Cabinetmaker",
+      "place": "Orgo · My shift → B24 handoff",
+      "action": "Accept 13–24 under plan B and tell the day lead which piece will come first.",
+      "proof": "The handoff starts at 13 with twelve pieces remaining",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M19",
+      "actor": "Cabinetmaker",
+      "place": "Orgo · B24 → Table 13",
+      "action": "Complete table 13 to plan B and attach a photo taken from the reader’s side.",
+      "proof": "A build entry links table 13, plan B and its photo",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M11",
+      "actor": "Cabinetmaker",
+      "place": "Orgo · B24 → Inspection queue",
+      "action": "Assign 13 for inspection and verify the build tally before opening table 14.",
+      "proof": "Thirteen built, table 13 awaiting inspection and 14 next",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The handoff printout hides status",
+    "pattern": "M60",
+    "actor": "Day shift lead",
+    "place": "Orgo · Shift record → Print layout",
+    "action": "Add a status column beside each table number and check the printed page break.",
+    "proof": "The printed rows for 12 and 13 distinguish built from preview",
+    "recovery": "Print a separate transition sheet with both rows and attach it to the shift record."
+  }
+}

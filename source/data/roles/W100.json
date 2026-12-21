@@ -1,0 +1,100 @@
+{
+  "id": "W100",
+  "role": "Real estate broker",
+  "roleFr": "Courtier immobilier",
+  "group": "Industry and specialist services",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Industrie et services spécialisés",
+  "missionFr": "Déplacer une visite et retirer les détails de l’ancienne invitation",
+  "origins": [],
+  "title": "A viewing after the move",
+  "trigger": "The owner needs the apartment on Friday for a move. The visitor still has Friday’s invitation and asks for a Saturday tour.",
+  "finish": "Both parties confirm one Saturday viewing. Friday’s invitation no longer opens the private visit details.",
+  "measure": "Count obsolete invitations that still reveal visit details after the change.",
+  "why": "The broker brings the owner’s access limits and the visitor’s availability together before issuing a replacement invitation.",
+  "boundary": "Use a fictional listing. Share visit details only with the confirmed visitor for the agreed period. Keep entry codes out of the calendar.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M39",
+      "actor": "Real estate broker",
+      "place": "Orgo · Viewing V6 → Friday",
+      "action": "Suspend Friday’s invitation and set a follow-up for a time both parties accept.",
+      "proof": "Friday link disabled and broker assigned to follow up",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Owner",
+      "place": "Kor · My listing → Saturday",
+      "action": "Record the hours the apartment is available and which rooms can be shown.",
+      "proof": "Owner offers the main floor from ten to noon",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M18",
+      "actor": "Visitor",
+      "place": "Kor · My visits → New times",
+      "action": "Offer two half-hour windows that fit the Saturday train schedule.",
+      "proof": "Visitor offers eleven in the morning or two in the afternoon",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M07",
+      "actor": "Real estate broker",
+      "place": "Orgo · Viewing V6 → Agreement",
+      "action": "Ask both parties to confirm a main-floor tour from eleven to eleven thirty.",
+      "proof": "Two replies confirming the same time and rooms",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M49",
+      "actor": "Real estate broker",
+      "place": "Orgo · Viewing V6 → Visitor invitation",
+      "action": "Issue the timed Saturday invitation and test the retired Friday link as a visitor.",
+      "proof": "New invitation ends at eleven thirty and the old link is closed",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M37",
+      "actor": "Visitor",
+      "place": "Kor · My visits → Saturday",
+      "action": "Open the replacement and tell the broker when to arrive and which rooms are included.",
+      "proof": "Visitor confirms an eleven o’clock start and main floor only",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The calendar includes a previous guest",
+    "pattern": "M14",
+    "actor": "Real estate broker",
+    "place": "Orgo · Viewing V6 → Recipients",
+    "action": "Remove the previous guest from the draft and check the recipient list against V6.",
+    "proof": "Visitor copy addressed only to the confirmed visitor",
+    "recovery": "Discard the copied guest list and build a fresh invitation from the confirmed reply."
+  }
+}

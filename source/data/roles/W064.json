@@ -1,0 +1,112 @@
+{
+  "id": "W064",
+  "role": "Site inspector",
+  "roleFr": "Inspecteur de chantier",
+  "group": "Construction and buildings",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Chantiers et bâtiments",
+  "missionFr": "Vérifier la réserve sur la bonne version du plan",
+  "origins": [
+    {
+      "world": "ksm-roadworks",
+      "name": "Luc",
+      "part": "site inspector",
+      "kind": "direct",
+      "step": "D10",
+      "decisions": [
+        "D10",
+        "D11"
+      ]
+    }
+  ],
+  "title": "The wrong plan on inspection R4",
+  "trigger": "The completion report for sector A cites P1. The site record shows that the crew worked under P2.",
+  "finish": "The city acknowledges a complete P2 file with R4 cleared and a separate decision on reopening still pending.",
+  "measure": "Hours from opening R4 to city acknowledgement of the corrected file.",
+  "why": "The inspector can spot a mismatch between a completion claim and the revision covered by its evidence.",
+  "boundary": "Clear only the documented inspection issue. The city retains the reopening decision and control of public notices.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Site inspector",
+      "place": "Orgo · Sector A → R4",
+      "action": "Open R4 on the conflicting plan numbers and hold the handoff to the city.",
+      "proof": "R4 links the P1 report and P2 work record",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M42",
+      "actor": "Construction foreperson",
+      "place": "Orgo · R4 → Replacement evidence",
+      "action": "Obtain the completed P2 verification record and submit it alongside the original.",
+      "proof": "Replacement record dated and linked to R4",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Site inspector",
+      "place": "Kristal · P2 → Scope register",
+      "action": "Retrieve the approved scope and effective date for the work covered by R4.",
+      "proof": "Signed P2 scope with the sector A task list",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M32",
+      "actor": "Site inspector",
+      "place": "Orgo · R4 → Findings",
+      "action": "Check the new record against the task list, dates and required sign-offs.",
+      "proof": "Each required P2 finding linked to its evidence",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M22",
+      "actor": "Site inspector",
+      "place": "Orgo · R4 → City package",
+      "action": "Document why R4 is cleared and send the evidence to the city for a decision.",
+      "proof": "Dated R4 clearance attached to the city request",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M26",
+      "actor": "City project officer",
+      "place": "Konnaxion · D17 → Received files",
+      "action": "Acknowledge the R4 package and give the inspector a response date.",
+      "proof": "City receipt for P2 with reopening still pending",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "One page belongs to another block",
+    "pattern": "M04",
+    "actor": "Site inspector",
+    "place": "Orgo · R4 → Page references",
+    "action": "Match the block and project number on each page to the inspection file.",
+    "proof": "Every page identifies the same project and block",
+    "recovery": "Return the mismatched page to the foreperson and check the complete replacement record again."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "W059",
+  "role": "Project manager",
+  "roleFr": "Gestionnaire de projet",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Faire accepter une nouvelle date d’installation aux deux équipes",
+  "origins": [
+    {
+      "world": "pilote-meubles",
+      "name": "Anaïs",
+      "part": "shop project manager",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D18"
+      ]
+    }
+  ],
+  "title": "A week lost on the gallery wall",
+  "trigger": "A gallery wall will be ready a week later than planned. The installation crew and label team share the opening milestone.",
+  "finish": "Both teams accept the same revised installation date and the gallery calendar shows one current opening plan.",
+  "measure": "Number of dependent tasks still scheduled against the old installation date.",
+  "why": "The project manager can see that the label team needs a wall measurement before it can lock the print layout.",
+  "boundary": "Share approved milestone dates across teams. Keep contractor discussions and draft estimates in the project workspace.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Project manager",
+      "place": "Orgo · Gallery project → Wall milestone",
+      "action": "Link the revised wall handover notice to installation and label tasks.",
+      "proof": "Updated handover date and two affected task lists",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M12",
+      "actor": "Installation lead",
+      "place": "Orgo · Installation → Crew calendar",
+      "action": "Find the next crew slot after handover and set a time for final measurements.",
+      "proof": "Crew slot with a measurement handoff time",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Label designer",
+      "place": "Orgo · Label production → Print slots",
+      "action": "Check printer availability and the latest time to submit final dimensions.",
+      "proof": "Available print dates with submission cutoffs",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Project manager",
+      "place": "Orgo · Gallery project → Dependencies",
+      "action": "Fit measurement, label printing and installation into one revised opening plan.",
+      "proof": "Revised dates with the print deadline met",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M07",
+      "actor": "Project manager",
+      "place": "Orgo · Gallery project → Team sign-off",
+      "action": "Obtain both teams’ agreement on the measurement time and installation date.",
+      "proof": "Two team confirmations on one plan version",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M48",
+      "actor": "Project manager",
+      "place": "Orgo · Gallery calendar → Current plan",
+      "action": "Publish the agreed plan and check dependent tasks for old milestone dates.",
+      "proof": "One current plan and no tasks linked to the old date",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The printer drops a reserved slot",
+    "pattern": "M06",
+    "actor": "Label designer",
+    "place": "Orgo · Label production → Backup dates",
+    "action": "Compare the remaining print dates with the required production time.",
+    "proof": "Revised list of feasible print slots",
+    "recovery": "Obtain a replacement slot and pass its new cutoff to the project manager before scheduling."
+  }
+}

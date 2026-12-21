@@ -1,0 +1,101 @@
+{
+  "id": "W015",
+  "role": "Primary school teacher",
+  "roleFr": "Enseignant du primaire",
+  "group": "Education and learning",
+  "audience": "Public trust",
+  "starter": true,
+  "groupFr": "Éducation et apprentissage",
+  "missionFr": "Évaluer deux façons de répartir douze petits pains",
+  "origins": [
+    {
+      "world": "ksm-ekole",
+      "name": "Julie",
+      "part": "teacher",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D07",
+        "D12"
+      ]
+    }
+  ],
+  "title": "Twelve rolls, two packing plans",
+  "trigger": "One pupil packs twelve paper rolls into three bags. Another uses four bags. Both say their groups are equal.",
+  "finish": "Each pupil receives feedback on their own grouping and can explain how the bags account for all twelve rolls.",
+  "measure": "Count pupils who can name both the number of bags and the rolls per bag after feedback.",
+  "why": "The teacher can hear whether a pupil understands equal groups even when two drawings look quite different.",
+  "boundary": "Share anonymous packing diagrams with the class. Give each pupil their assessment privately.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M08",
+      "actor": "Primary school teacher",
+      "place": "Ékole · B12 → Success criteria",
+      "action": "Ask for equal bags, twelve rolls in total and a spoken or drawn explanation.",
+      "proof": "Three criteria visible beside the order",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M20",
+      "actor": "First pupil",
+      "place": "Ékole · My attempt → Three bags",
+      "action": "Put four paper rolls in each of three bags and show the count.",
+      "proof": "Three groups of four with a total of twelve",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M20",
+      "actor": "Second pupil",
+      "place": "Ékole · My attempt → Four bags",
+      "action": "Draw four bags and circle three rolls in each bag.",
+      "proof": "Four groups of three with a total of twelve",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M57",
+      "actor": "Primary school teacher",
+      "place": "Ékole · B12 → Review attempts",
+      "action": "Check both attempts against the criteria and record what each pupil explained.",
+      "proof": "Two separate observations on grouping and totals",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M24",
+      "actor": "Primary school teacher",
+      "place": "Ékole · B12 → Individual feedback",
+      "action": "Ask each pupil to point out the bag count and say how many rolls go in one bag.",
+      "proof": "Two private replies with both quantities identified",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "A roll sits on the line between bags",
+    "pattern": "M37",
+    "actor": "Second pupil",
+    "place": "Ékole · Four bags → My explanation",
+    "action": "Point to the bag that owns the roll on the line and count that bag aloud.",
+    "proof": "One clear group for the disputed roll",
+    "recovery": "Redraw the bag outline and recount all twelve rolls with the teacher."
+  }
+}

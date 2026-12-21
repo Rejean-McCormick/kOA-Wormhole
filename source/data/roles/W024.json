@@ -1,0 +1,112 @@
+{
+  "id": "W024",
+  "role": "Orderly",
+  "roleFr": "Préposé aux bénéficiaires",
+  "group": "Health and support",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Santé et accompagnement",
+  "missionFr": "Reprendre un accompagnement après un changement de salle",
+  "origins": [
+    {
+      "world": "ksm-hospital-ops",
+      "name": "Jo",
+      "part": "orderly",
+      "kind": "direct",
+      "step": "D05",
+      "decisions": [
+        "D05",
+        "D13"
+      ]
+    }
+  ],
+  "title": "The paused escort to the interview room",
+  "trigger": "An escort to the hospital interview desk pauses at the atrium when the desk changes rooms. The shift is ending.",
+  "finish": "The receiving clerk confirms arrival at the new room under the original escort request. The shift list has one completed trip.",
+  "measure": "Count duplicate escort requests created when a destination changes during a shift handoff.",
+  "why": "The orderly can tell the next shift exactly where the escort paused and which part of the trip remains.",
+  "boundary": "Rehearse the handoff in a fictional building. Limit the transport board to the trip reference, location and status.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M39",
+      "actor": "Orderly",
+      "place": "HospitalOps · Trip E19 → Pause",
+      "action": "Record the atrium as the last confirmed stop and request the new desk location.",
+      "proof": "E19 paused at the atrium pending a room confirmation",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M26",
+      "actor": "Receiving clerk",
+      "place": "HospitalOps · Interview desk → E19",
+      "action": "Confirm that the desk is now in room G6 and name the contact on arrival.",
+      "proof": "Room G6 confirmation linked to E19",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M11",
+      "actor": "Shift coordinator",
+      "place": "Orgo · Escort roster → Next shift",
+      "action": "Find a colleague who can take over the open trip at the atrium.",
+      "proof": "Accepted cover assignment for E19 at the atrium",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M27",
+      "actor": "Orderly",
+      "place": "Orgo · E19 → Shift handoff",
+      "action": "Review the new room and last stop with the incoming orderly and record acceptance.",
+      "proof": "Handoff receipt naming G6 and the atrium",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M31",
+      "actor": "Incoming orderly",
+      "place": "HospitalOps · Paused trips → E19",
+      "action": "Resume the same request from the recorded stop and ask G6 to confirm arrival.",
+      "proof": "Continuation entry on the original trip",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Receiving clerk",
+      "place": "HospitalOps · Room G6 → Arrival",
+      "action": "Acknowledge arrival against E19 and check that the shift shows one completed trip.",
+      "proof": "One completed trip and a dated G6 receipt",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The trip list opens a duplicate",
+    "pattern": "M41",
+    "actor": "Shift coordinator",
+    "place": "Orgo · Escort roster → Duplicate review",
+    "action": "Compare the two request references and set aside the extra entry.",
+    "proof": "Duplicate linked to E19 and removed from the active list",
+    "recovery": "Reopen the original handoff receipt and restore its link on the incoming shift."
+  }
+}

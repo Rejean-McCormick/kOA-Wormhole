@@ -1,0 +1,128 @@
+{
+  "id": "W037",
+  "role": "Police officer",
+  "roleFr": "Policier",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Fournir une copie vérifiée de l’échange au comptoir",
+  "origins": [
+    {
+      "world": "ksm-police-ops",
+      "name": "Alex",
+      "part": "officer",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D03",
+        "D05",
+        "D07",
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-jeremie",
+      "name": "Alex",
+      "part": "officer",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D03",
+        "D05",
+        "D09"
+      ]
+    }
+  ],
+  "title": "A French copy of the front desk conversation",
+  "trigger": "A visitor asks for a French copy of a station contact record after reporting a lost umbrella at a public event.",
+  "finish": "The visitor receives a reviewed French copy, recognizes the event reference and can point to the contact for corrections.",
+  "measure": "Count copies reissued because the language, event reference or correction contact differs from the visitor’s request.",
+  "why": "The officer who heard the account can distinguish the visitor’s words from the desk’s own observations.",
+  "boundary": "Rehearse a front desk exchange only. Keep internal shift notes and unrelated visitor details out of the copy.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Police officer",
+      "place": "PoliceOps · Front desk → Contact C15",
+      "action": "Record the request for a printed French copy and the event reference supplied by the visitor.",
+      "proof": "C15 request with language, format and event reference",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M22",
+      "actor": "Police officer",
+      "place": "PoliceOps · C15 → Visitor account",
+      "action": "Attribute the umbrella description to the visitor and record what the desk received.",
+      "proof": "Dated account separating the description from desk observations",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M38",
+      "actor": "Desk clerk",
+      "place": "Kristal · Event directory → Contacts",
+      "action": "Check the event reference and locate the current contact for corrections.",
+      "proof": "Dated directory entry with a verified correction contact",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M24",
+      "actor": "Language reviewer",
+      "place": "Orgo · Language requests → C15",
+      "action": "Prepare the French text from the attributed account and the verified contact details.",
+      "proof": "French draft with event reference and correction contact",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Police officer",
+      "place": "PoliceOps · C15 → Visitor copy",
+      "action": "Compare the draft with both sources and check that internal notes are absent before printing.",
+      "proof": "Reviewed French copy C15B with no shift notes",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Police officer",
+      "place": "PoliceOps · C15B → Handover",
+      "action": "Hand over C15B and ask the visitor to locate the event reference and correction contact.",
+      "proof": "Visitor confirms the French copy and both references",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D06",
+    "title": "The printout omits the last line",
+    "pattern": "M42",
+    "actor": "Desk clerk",
+    "place": "Orgo · Print queue → Page check",
+    "action": "Reprint the reviewed copy with room for the full contact line and compare it to C15B.",
+    "proof": "Complete contact line on the checked printout",
+    "recovery": "Switch to the full-page layout and repeat the paper comparison before handover."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "W004",
+  "role": "Tenant",
+  "roleFr": "Locataire",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Vérifier une réparation dans le logement et fermer la demande",
+  "origins": [],
+  "title": "A kitchen drawer that sticks",
+  "trigger": "The cutlery drawer sticks halfway out. The tenant can meet a repair worker on Thursday evening.",
+  "finish": "The tenant opens and closes the drawer through its full travel and confirms the repair on the original ticket.",
+  "measure": "Count visits between the first appointment and the tenant’s successful drawer check.",
+  "why": "The tenant can repeat the everyday movement that exposed the problem.",
+  "boundary": "Arrange a meeting through the private ticket. Keep door codes and entry instructions out of the repair log.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Tenant",
+      "place": "Kor · My unit → Repair request",
+      "action": "Identify the drawer with the cutlery tray and offer a time to meet in person.",
+      "proof": "Ticket with drawer location and visit window",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Building coordinator",
+      "place": "Orgo · Repairs → Visit calendar",
+      "action": "Reserve a Thursday appointment with the assigned worker.",
+      "proof": "Booking linked to the tenant’s ticket",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M26",
+      "actor": "Tenant",
+      "place": "Kor · Repairs → Appointment",
+      "action": "Confirm the time and agree to meet the worker at the lobby desk.",
+      "proof": "Lobby meeting acknowledged by the tenant",
+      "needs": [
+        "D02"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M22",
+      "actor": "Repair worker",
+      "place": "Orgo · Work order → Drawer check",
+      "action": "Record the completed work and the result of opening the drawer fully.",
+      "proof": "Work note naming the drawer and movement checked",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M36",
+      "actor": "Tenant",
+      "place": "Kor · My unit → Verify repair",
+      "action": "Try the same drawer with the tray in place and accept the work if it moves freely.",
+      "proof": "Tenant’s check recorded on the original ticket",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The work note names the pantry drawer",
+    "pattern": "M04",
+    "actor": "Repair worker",
+    "place": "Orgo · Work order → Item match",
+    "action": "Compare the drawer in the note with the location on the tenant’s ticket.",
+    "proof": "Correct drawer identified on both records",
+    "recovery": "Revisit the cutlery drawer with the tenant and submit a corrected work note."
+  }
+}

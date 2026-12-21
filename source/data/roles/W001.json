@@ -1,0 +1,100 @@
+{
+  "id": "W001",
+  "role": "Resident",
+  "roleFr": "Résident",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Faire corriger le passage indiqué sur la carte du détour",
+  "origins": [],
+  "title": "The crossing by the book return",
+  "trigger": "After the barriers move on Maple Street, the S17 map still points to the crossing by the book return.",
+  "finish": "The resident can trace the posted crossing from the library to the bus stop on the revised map.",
+  "measure": "Minutes from the resident’s report to confirmation that the map and signs agree.",
+  "why": "A resident who makes the trip daily can spot a stale landmark in an otherwise familiar detour.",
+  "boundary": "Keep the reporter’s name and contact details in the private ticket. Publish the crossing and the time of the check.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M40",
+      "actor": "Resident",
+      "place": "Konnaxion · Maple Street → S17",
+      "action": "Flag the old crossing symbol beside the book return.",
+      "proof": "S17 report with landmark and map version",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Field inspector",
+      "place": "Orgo · Site walk → Library block",
+      "action": "Record the location of the posted crossing and its nearest street sign.",
+      "proof": "Dated observation at the new crossing",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Resident",
+      "place": "Kor · My report → Route sketch",
+      "action": "Mark the library exit and the bus stop on a copy of the map.",
+      "proof": "Sketch showing both ends of the trip",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Map editor",
+      "place": "Orgo · S17 → Detour draft",
+      "action": "Move the symbol to the verified crossing and trace the route between both landmarks.",
+      "proof": "Draft with the new crossing and both approaches",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M48",
+      "actor": "Map editor",
+      "place": "Konnaxion · S17 → Public map",
+      "action": "Check the draft against the site note and publish the revised map.",
+      "proof": "Published version linked to the field check",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Resident",
+      "place": "Konnaxion · My street → S17",
+      "action": "Compare the map with the signs and confirm the route all the way to the stop.",
+      "proof": "Resident’s confirmation on the revised map",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "Two stops share the library name",
+    "pattern": "M04",
+    "actor": "Resident",
+    "place": "Kor · Route sketch → Stop number",
+    "action": "Identify the stop by the number on the shelter and the direction of travel.",
+    "proof": "Stop number attached to the sketch",
+    "recovery": "Ask the inspector to check the shelter sign and amend the sketch before the map changes."
+  }
+}

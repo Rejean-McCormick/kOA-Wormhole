@@ -1,0 +1,100 @@
+{
+  "id": "W051",
+  "role": "Administrative assistant",
+  "roleFr": "Adjoint administratif",
+  "group": "Office and labour relations",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Bureau et relations de travail",
+  "missionFr": "Réconcilier les deux ordres du jour d’une réunion",
+  "origins": [],
+  "title": "Two agendas for the same Tuesday",
+  "trigger": "A committee moves its meeting to Thursday. One Tuesday agenda includes a vote and another adds a guest speaker.",
+  "finish": "The Thursday invitation opens one approved agenda with the vote, the speaker and the correct room.",
+  "measure": "Count of active invitations or links still pointing to Tuesday after the update.",
+  "why": "The assistant can trace edits from different contributors and update the invitation people already saved.",
+  "boundary": "Put the approved agenda in the invitation. Keep draft comments and the chair’s private notes in the committee workspace.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Administrative assistant",
+      "place": "Orgo · Committee calendar → Original event",
+      "action": "Find the Tuesday event and the last agenda the committee approved.",
+      "proof": "Event identifier and baseline agenda",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Room coordinator",
+      "place": "Orgo · Room bookings → Thursday",
+      "action": "Reserve a room for the new time and release the Tuesday booking.",
+      "proof": "Thursday room receipt for the same committee",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M30",
+      "actor": "Administrative assistant",
+      "place": "Orgo · Agenda history → Compare drafts",
+      "action": "Merge the vote and guest slot into a draft linked to both Tuesday versions.",
+      "proof": "One draft retaining both additions and their sources",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M35",
+      "actor": "Committee chair",
+      "place": "Orgo · Meeting review → Thursday agenda",
+      "action": "Check the room, timing and order of business and approve the final copy.",
+      "proof": "Chair’s approval of the dated agenda",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M47",
+      "actor": "Administrative assistant",
+      "place": "Orgo · Original event → Send update",
+      "action": "Update the existing event with the new date, room and approved agenda link.",
+      "proof": "Calendar update retaining the original event identifier",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M54",
+      "actor": "Administrative assistant",
+      "place": "Orgo · Calendar preview → Attendee view",
+      "action": "Open the invitation as an attendee and check the date, room and both agenda items.",
+      "proof": "One Thursday event opening the approved agenda",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The speaker and vote overlap",
+    "pattern": "M34",
+    "actor": "Committee chair",
+    "place": "Orgo · Draft agenda → Time conflict",
+    "action": "Compare the speaker’s availability with the time reserved for the vote.",
+    "proof": "Revised running order with distinct time slots",
+    "recovery": "Move the vote to an agreed open slot and return the revised agenda for approval."
+  }
+}

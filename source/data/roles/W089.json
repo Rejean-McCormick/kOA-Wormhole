@@ -1,0 +1,124 @@
+{
+  "id": "W089",
+  "role": "Community activity leader",
+  "roleFr": "Animateur communautaire",
+  "group": "Culture and community",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Réunir les votes papier et numériques sans compter deux fois",
+  "origins": [
+    {
+      "world": "ksm-ekole",
+      "name": "Hugo",
+      "part": "activity leader",
+      "kind": "direct",
+      "step": "D02",
+      "decisions": [
+        "D02",
+        "D09"
+      ]
+    }
+  ],
+  "title": "Two ways to vote on a mural",
+  "trigger": "At a community drop-in, the tablet volunteer is late. Residents can choose a mural on paper before the digital station opens.",
+  "finish": "The group sees a combined tally by design. Each anonymous voting slip counts once, even if someone switched stations.",
+  "measure": "Number of slips still unmatched or counted twice when the paper and tablet totals are combined.",
+  "why": "The activity leader can keep the paper table open without giving people who change stations a second vote.",
+  "boundary": "Use one anonymous slip per participant. Never attach a name to a choice. Share only totals by design and the count of unresolved slips.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M05",
+      "actor": "Community activity leader",
+      "place": "Orgo · Mural vote → Opening plan",
+      "action": "Open paper voting first and give each participant one numbered slip usable at either station.",
+      "proof": "A paper-first plan and one shared range of anonymous numbers",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Paper steward",
+      "place": "Orgo · Paper station → Ballot record",
+      "action": "Log the slip number and mural choice on paper and count the completed ballots.",
+      "proof": "An offline list with one line per completed paper ballot",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M15",
+      "actor": "Tablet volunteer",
+      "place": "Orgo · Tablet station → Setup",
+      "action": "On arrival, load the same mural choices and clear the practice ballot before opening.",
+      "proof": "The live form starts empty with all designs in the agreed order",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M21",
+      "actor": "Tablet volunteer",
+      "place": "Orgo · Tablet station → Responses",
+      "action": "Collect slip numbers and choices, then export the completed entries at closing.",
+      "proof": "A dated export and a count of digital responses",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M45",
+      "actor": "Community activity leader",
+      "place": "Orgo · Mural vote → Combined register",
+      "action": "Match the paper record to the export and count identical repeats of a slip just once.",
+      "proof": "A register links each counted slip to its source or sources",
+      "needs": [
+        "D02",
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M32",
+      "actor": "Paper steward",
+      "place": "Orgo · Combined register → Count check",
+      "action": "Check the tally against the distinct completed slips and flag any conflicting choices.",
+      "proof": "Design totals and unresolved slips account for all used numbers",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D07",
+      "pattern": "M48",
+      "actor": "Community activity leader",
+      "place": "Konnaxion · Community room → Mural results",
+      "action": "Post each design’s total and the number of unresolved slips without showing the register.",
+      "proof": "The public tally matches the checked totals and omits slip numbers",
+      "needs": [
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "A paper ballot has a torn number",
+    "pattern": "M04",
+    "actor": "Paper steward",
+    "place": "Orgo · Paper station → Number check",
+    "action": "Match the remaining digits to the numbered stub kept with that ballot.",
+    "proof": "A verified slip number or an explicitly unresolved ballot",
+    "recovery": "Keep the ballot outside the design totals and record it as unresolved if the stub cannot be matched."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "W080",
+  "role": "Quality inspector",
+  "roleFr": "Inspecteur qualité",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Réinspecter la table 17 sans bloquer les 23 autres",
+  "origins": [
+    {
+      "world": "ksm-vehicle-diagnostics",
+      "name": "Kim",
+      "part": "peer reviewer",
+      "kind": "related",
+      "step": "D07",
+      "decisions": [
+        "D07",
+        "D10"
+      ]
+    },
+    {
+      "world": "pilote-meubles",
+      "name": "Judith",
+      "part": "quality inspector",
+      "kind": "direct",
+      "step": "D06",
+      "decisions": [
+        "D06",
+        "D12",
+        "D15"
+      ]
+    }
+  ],
+  "title": "One scratch on table 17",
+  "trigger": "The library accepted table 01. Of the next 23 tables, 22 pass inspection and table 17 has a scratch.",
+  "finish": "Shipping can trace the separate release of table 17 to both inspections while the other 23 retain their earlier clearances.",
+  "measure": "Minutes the 23 cleared tables spend waiting for packing authorization after the defect is recorded.",
+  "why": "The inspector can limit the hold to a single numbered table and still require evidence for the exact spot that failed.",
+  "boundary": "Authorize packing by tag only. The order still calls for one complete delivery and the library retains final acceptance.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M41",
+      "actor": "Quality inspector",
+      "place": "Orgo · B24 → Table 17",
+      "action": "Record the scratch photo against tag 17 and exclude that tag from the packing list.",
+      "proof": "One blocked tag with the original inspection image",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M35",
+      "actor": "Quality inspector",
+      "place": "Orgo · B24 → Packing clearance",
+      "action": "Match accepted table 01 with the 22 passing tags and authorize packing for those 23.",
+      "proof": "Packing release covers 01–16 and 18–24",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M42",
+      "actor": "Shop lead",
+      "place": "Orgo · Table 17 → New inspection request",
+      "action": "Attach the completed repair record and a second photo from the original angle.",
+      "proof": "New inspection request links both images to tag 17",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M32",
+      "actor": "Quality inspector",
+      "place": "Orgo · Inspection round → Table 17",
+      "action": "Match the tag and both photos to the same spot and record the in-person finish check.",
+      "proof": "Reinspection finding cites the approved matte ash sample",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M35",
+      "actor": "Quality inspector",
+      "place": "Orgo · Table 17 → Signed release",
+      "action": "Sign the separate release for 17 against plan B and the reinspection finding.",
+      "proof": "Dated approval for tag 17 linked to both inspections",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M23",
+      "actor": "Shipping clerk",
+      "place": "Orgo · B24 → Release register",
+      "action": "Match the two releases to the 24 tags and check that each table appears just once.",
+      "proof": "23 earlier clearances and one new release cover all 24 tags",
+      "needs": [
+        "D02",
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The second photo shows the opposite corner",
+    "pattern": "M42",
+    "actor": "Shop lead",
+    "place": "Orgo · Table 17 → Photo comparison",
+    "action": "Compare the tabletop landmarks and tag in both images before the second inspection.",
+    "proof": "Both images identify the same corner of table 17",
+    "recovery": "Request a replacement photo from the original angle, retain the first upload and resubmit the pair."
+  }
+}

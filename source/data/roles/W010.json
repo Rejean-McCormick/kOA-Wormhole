@@ -1,0 +1,114 @@
+{
+  "id": "W010",
+  "role": "Community volunteer",
+  "roleFr": "Bénévole",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Passer le relais à l’atelier de couture",
+  "origins": [
+    {
+      "world": "ksm-credentials",
+      "name": "Camille",
+      "part": "volunteer",
+      "kind": "direct",
+      "step": "D01",
+      "decisions": [
+        "D01",
+        "D02",
+        "D04",
+        "D06",
+        "D08",
+        "D09"
+      ]
+    },
+    {
+      "world": "ksm-credentials",
+      "name": "Éloi",
+      "part": "relief volunteer",
+      "kind": "direct",
+      "step": "D10",
+      "decisions": [
+        "D10"
+      ]
+    }
+  ],
+  "title": "The unfinished cuff at noon",
+  "trigger": "A volunteer at the library mending table must leave at noon. One cuff is still pinned and two bags await collection.",
+  "finish": "The incoming volunteer can find all three items and the outgoing volunteer’s service record covers the hour worked.",
+  "measure": "Count unattended minutes at the table and items the relief volunteer has to identify by asking a patron.",
+  "why": "The outgoing volunteer can tell the next person which items are ready to return and where to resume the last repair.",
+  "boundary": "Use claim numbers on the table list. Keep the reason for leaving and patron contact details off the volunteer board.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Community volunteer",
+      "place": "Kor · My shift → Noon relief",
+      "action": "Ask for coverage of the second hour at table B9 and give the handoff time.",
+      "proof": "Relief request for B9 from noon to one",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M11",
+      "actor": "Shift coordinator",
+      "place": "Orgo · B9 → Relief offers",
+      "action": "Find an available volunteer and obtain acceptance of the noon slot.",
+      "proof": "Accepted relief assignment for the second hour",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Community volunteer",
+      "place": "Orgo · B9 → Work tray",
+      "action": "Label the pinned cuff and list both completed bags by claim number.",
+      "proof": "Tray list with one open repair and two ready items",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M27",
+      "actor": "Relief volunteer",
+      "place": "Orgo · B9 → Shift handoff",
+      "action": "Locate each item with the outgoing volunteer and accept the table at noon.",
+      "proof": "Three matched claim numbers and takeover time",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M23",
+      "actor": "Community volunteer",
+      "place": "EkoH · Service record → B9",
+      "action": "Check the first hour against the takeover time and confirm the credit shown.",
+      "proof": "One hour credited to the outgoing volunteer",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The relief volunteer misses the bus",
+    "pattern": "M29",
+    "actor": "Shift coordinator",
+    "place": "Orgo · B9 → Interim coverage",
+    "action": "Arrange desk coverage for collection until the relief volunteer arrives.",
+    "proof": "Named cover and a revised takeover time",
+    "recovery": "Pause new repairs and move the labelled tray to the staffed desk for a recorded handoff."
+  }
+}

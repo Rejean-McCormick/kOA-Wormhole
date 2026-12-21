@@ -1,0 +1,99 @@
+{
+  "id": "W036",
+  "role": "Public service counter clerk",
+  "roleFr": "Agent de services aux citoyens",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Compléter un dossier en conservant un seul reçu",
+  "origins": [],
+  "title": "A receipt for two of three attachments",
+  "trigger": "A neighbourhood group brings a room request and a date list to the service counter. Its seating sketch will arrive tomorrow.",
+  "finish": "The group holds one updated receipt for all three items. The room request is queued for review without a booking promise.",
+  "measure": "Count repeat visits caused by unclear instructions on the first receipt.",
+  "why": "The clerk can give the group credit for what it delivered today and make tomorrow’s submission easy to match.",
+  "boundary": "Use a fictional booking checklist. The public queue shows the ticket number and status. Contact details stay with the counter desk.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M09",
+      "actor": "Public service counter clerk",
+      "place": "Orgo · Service counter → Room request B18",
+      "action": "Open B18 and list the request form and date list as received.",
+      "proof": "Two dated entries against a three-item checklist",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M26",
+      "actor": "Public service counter clerk",
+      "place": "Orgo · B18 → Partial receipt",
+      "action": "Give the group a receipt naming the missing sketch and where to send it.",
+      "proof": "Partial receipt for two items with a return reference",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M25",
+      "actor": "Group representative",
+      "place": "Kor · My requests → B18 additions",
+      "action": "Send the seating sketch through the return link with the receipt reference.",
+      "proof": "Submission acknowledgement linking the sketch to B18",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M23",
+      "actor": "Public service counter clerk",
+      "place": "Orgo · Incoming files → B18",
+      "action": "Match the sketch to B18 and confirm the original two entries remain intact.",
+      "proof": "One checklist with all three distinct attachments",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M26",
+      "actor": "Booking clerk",
+      "place": "Orgo · Room reviews → B18",
+      "action": "Accept the complete file into the review queue and return its tracking number.",
+      "proof": "Review queue reference with booking still undecided",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M53",
+      "actor": "Public service counter clerk",
+      "place": "Orgo · B18 → Updated receipt",
+      "action": "Deliver the revised receipt and confirm the group can find all three items and review status.",
+      "proof": "Group acknowledgement of three items under one ticket",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The sketch arrives as a blank thumbnail",
+    "pattern": "M32",
+    "actor": "Public service counter clerk",
+    "place": "Orgo · B18 → File preview",
+    "action": "Open the submitted file and check that the room outline and seat labels are legible.",
+    "proof": "Readable seating sketch matched to the return reference",
+    "recovery": "Request a readable replacement through B18 and retain the original submission date."
+  }
+}

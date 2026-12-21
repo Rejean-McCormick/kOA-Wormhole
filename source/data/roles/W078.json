@@ -1,0 +1,112 @@
+{
+  "id": "W078",
+  "role": "Trade apprentice",
+  "roleFr": "Apprenti de métier",
+  "group": "Transport and production",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Transport et production",
+  "missionFr": "Partager le résultat complet d’un essai avec un pair",
+  "origins": [
+    {
+      "world": "ksm-vehicle-diagnostics",
+      "name": "Sonia",
+      "part": "apprentice",
+      "kind": "direct",
+      "step": "D03",
+      "decisions": [
+        "D03",
+        "D05",
+        "D09"
+      ]
+    }
+  ],
+  "title": "The cropped practice result",
+  "trigger": "An apprentice’s portfolio screenshot shows a passing mark but cuts off the trial number. A peer needs the original result.",
+  "finish": "The peer can retrieve the exact practice record and the supervisor can see which comments concern that trial.",
+  "measure": "Minutes a peer needs to find the original trial from the portfolio entry alone.",
+  "why": "The apprentice knows which attempt the screenshot came from and can preserve the difference between a practice run and a reviewed submission.",
+  "boundary": "Use simulated training records. Share only the selected trial with the peer and leave competency decisions to the supervisor.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M04",
+      "actor": "Trade apprentice",
+      "place": "Kor · My training → Practice log",
+      "action": "Match the screenshot time and exercise code to trial 03 in the practice log.",
+      "proof": "Trial 03 selected with its date and exercise code",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Trade apprentice",
+      "place": "Kristal · Practice archive → Trial 03",
+      "action": "Locate the original result and verify the trial number, date and scoring sheet version.",
+      "proof": "Source link to the full result and the scoring sheet used",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Trade apprentice",
+      "place": "Kor · Portfolio → Evidence note",
+      "action": "Attach the original result and explain which detail the cropped screenshot omitted.",
+      "proof": "Portfolio entry cites trial 03 and preserves the original",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M49",
+      "actor": "Training supervisor",
+      "place": "Orgo · Peer review → Access",
+      "action": "Grant the reviewer access to trial 03 alone and test the portfolio link.",
+      "proof": "Reviewer view opens trial 03 and hides other attempts",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M32",
+      "actor": "Peer reviewer",
+      "place": "Orgo · Peer review → Evidence check",
+      "action": "Open the source from the portfolio and attach comments to the verified trial number.",
+      "proof": "Dated peer comments cite the full result for trial 03",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M58",
+      "actor": "Trade apprentice",
+      "place": "Kor · Portfolio → Review history",
+      "action": "Index the original and peer comments together and verify retrieval with the supervisor.",
+      "proof": "Supervisor retrieves both records from one portfolio entry",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The export includes a classmate’s name",
+    "pattern": "M14",
+    "actor": "Training supervisor",
+    "place": "Orgo · Peer review → Export preview",
+    "action": "Check the reviewer copy for entries that identify other trainees.",
+    "proof": "Peer preview contains only the selected trial",
+    "recovery": "Retain the restricted original and create a trial-only view linked to it before granting access."
+  }
+}

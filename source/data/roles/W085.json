@@ -1,0 +1,126 @@
+{
+  "id": "W085",
+  "role": "Event coordinator",
+  "roleFr": "Coordonnateur d’événements",
+  "group": "Culture and community",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Culture et vie collective",
+  "missionFr": "Déplacer un concert à l’intérieur et guider le public",
+  "origins": [
+    {
+      "world": "ksm-jeremie",
+      "name": "Nadia",
+      "part": "event coordinator",
+      "kind": "direct",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07",
+        "D10"
+      ]
+    }
+  ],
+  "title": "The quartet moves indoors",
+  "trigger": "Tonight’s concert has lost its courtyard venue. The hall next door is free for one hour. Tickets still show the courtyard address.",
+  "finish": "The quartet checks in at the hall and a visitor starting at the courtyard can follow the updated directions to the correct door.",
+  "measure": "Minutes between confirmation of the new room and verification of the last sign or message.",
+  "why": "An event coordinator can check that the performers and audience are heading to the same door before the old signs come down.",
+  "boundary": "Keep ticket holder details in the booking system. Announce the new location only after the hall and performers confirm the change.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M06",
+      "actor": "Event coordinator",
+      "place": "Orgo · Concert → Venue options",
+      "action": "Compare the concert length, audience count and access needs with the hall offer.",
+      "proof": "A proposed hour includes setup, the performance and departure",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "Hall attendant",
+      "place": "Orgo · Hall → Room calendar",
+      "action": "Reserve the room and confirm the available entrance and audience capacity.",
+      "proof": "A booking names the room, door, time and capacity",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M13",
+      "actor": "Quartet leader",
+      "place": "Kor · Concert → Indoor setup",
+      "action": "Check that the four players and their stands fit the proposed stage and time.",
+      "proof": "The quartet confirms its layout and arrival time",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D04",
+      "pattern": "M29",
+      "actor": "Event coordinator",
+      "place": "Orgo · Concert → Move plan",
+      "action": "Match both confirmations and assign a courtyard greeter and a hall contact.",
+      "proof": "One move plan names both posts and the agreed start time",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M47",
+      "actor": "Event coordinator",
+      "place": "Konnaxion · Concert → Venue notice",
+      "action": "Update the event page and send ticket holders the new address and entrance.",
+      "proof": "The public page and ticket message name the same entrance",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M19",
+      "actor": "Courtyard greeter",
+      "place": "Orgo · Move plan → Signs",
+      "action": "Post directions at the courtyard and the turn towards the hall.",
+      "proof": "Two sign locations recorded against the agreed route",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D07",
+      "pattern": "M54",
+      "actor": "Event coordinator",
+      "place": "Orgo · Concert → Arrival check",
+      "action": "Follow the signs as a visitor and confirm the quartet’s arrival at the named door.",
+      "proof": "A completed walk from the courtyard and a quartet check-in",
+      "needs": [
+        "D05",
+        "D06"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D07",
+    "title": "An old poster points down the alley",
+    "pattern": "M41",
+    "actor": "Courtyard greeter",
+    "place": "Orgo · Signs → Poster check",
+    "action": "Identify the outdated concert poster and separate it from current directions.",
+    "proof": "The poster for this show has a visible relocation notice",
+    "recovery": "Cover the old arrow and station the greeter at the turn until the route is clear."
+  }
+}

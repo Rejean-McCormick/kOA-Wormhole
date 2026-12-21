@@ -1,0 +1,601 @@
+{
+  "worlds": [
+    {
+      "id": "ksm-roadworks",
+      "fr": "Le chantier routier adaptatif",
+      "en": "The adaptive roadworks site",
+      "keywords": [
+        "chantier",
+        "route",
+        "trafic",
+        "météo",
+        "workers",
+        "roads",
+        "traffic",
+        "weather"
+      ],
+      "chains": [
+        "FC-07",
+        "FC-08",
+        "FC-09",
+        "FC-22",
+        "FC-23"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Coordinate work around field constraints.",
+        "fr": "Répartir le travail et tenir compte des contraintes de terrain."
+      }
+    },
+    {
+      "id": "ksm-ekole",
+      "fr": "École primaire — une enfance sans exclusion",
+      "en": "Primary school — everyone can participate",
+      "keywords": [
+        "école",
+        "primaire",
+        "mobilité",
+        "Roblox",
+        "accessibilité",
+        "school",
+        "primary",
+        "accessibility"
+      ],
+      "chains": [
+        "FC-06",
+        "FC-09",
+        "FC-10",
+        "FC-11",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Ekole",
+        "Akor"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Adapt primary learning and make participation accessible.",
+        "fr": "Adapter le parcours primaire et rendre la participation accessible."
+      }
+    },
+    {
+      "id": "ksm-ekole-secondary",
+      "fr": "École secondaire — des talents complémentaires",
+      "en": "Secondary school — complementary talents",
+      "keywords": [
+        "école",
+        "secondaire",
+        "stage",
+        "apprentissage",
+        "secondary",
+        "internship",
+        "learning"
+      ],
+      "chains": [
+        "FC-08",
+        "FC-09",
+        "FC-10",
+        "FC-11",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Ekole",
+        "Akor"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Coordinate complementary talents and placements.",
+        "fr": "Coordonner des talents complémentaires et des stages."
+      }
+    },
+    {
+      "id": "ksm-university",
+      "fr": "Université agile — apprendre, rechercher, contribuer",
+      "en": "Agile university — learn, research, contribute",
+      "keywords": [
+        "université",
+        "université Laval",
+        "recherche",
+        "diplôme",
+        "university",
+        "research",
+        "learning"
+      ],
+      "chains": [
+        "FC-07",
+        "FC-08",
+        "FC-09",
+        "FC-10",
+        "FC-11",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Ekole",
+        "Akor"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Recognize contributions and coordinate learning.",
+        "fr": "Reconnaître les contributions et organiser les apprentissages."
+      }
+    },
+    {
+      "id": "ksm-police-ops",
+      "fr": "PoliceOps — un policier mieux informé",
+      "en": "PoliceOps — an informed officer",
+      "keywords": [
+        "police",
+        "loi",
+        "procédure",
+        "citoyen",
+        "law",
+        "procedure",
+        "citizen"
+      ],
+      "chains": [
+        "FC-06",
+        "FC-08",
+        "FC-09",
+        "FC-12",
+        "FC-13",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "SemantiK-Architect"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Consult procedures and convey comprehensible information.",
+        "fr": "Consulter les procédures et transmettre une information compréhensible."
+      }
+    },
+    {
+      "id": "ksm-hospital-ops",
+      "fr": "HospitalOps — un hôpital qui parle ma langue",
+      "en": "HospitalOps — a hospital that speaks my language",
+      "keywords": [
+        "hôpital",
+        "innu",
+        "langue",
+        "transport",
+        "hébergement",
+        "hospital",
+        "language",
+        "accommodation",
+        "patient"
+      ],
+      "chains": [
+        "FC-06",
+        "FC-08",
+        "FC-09",
+        "FC-12",
+        "FC-20",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "MediKristal",
+        "SemantiK-Architect"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Guide patients in their language and coordinate travel.",
+        "fr": "Guider le patient, dans sa langue, et organiser ses déplacements."
+      }
+    },
+    {
+      "id": "ksm-health-continuity",
+      "fr": "MediKristal — une médecine augmentée par la connaissance",
+      "en": "MediKristal — knowledge-supported medicine",
+      "keywords": [
+        "médecine",
+        "santé",
+        "diagnostic",
+        "clinical",
+        "medical",
+        "health"
+      ],
+      "chains": [
+        "FC-06",
+        "FC-08",
+        "FC-09",
+        "FC-20",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "MediKristal"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Use medical knowledge without replacing clinical judgment.",
+        "fr": "Mobiliser les connaissances médicales sans remplacer le jugement clinique."
+      }
+    },
+    {
+      "id": "ksm-credentials",
+      "fr": "EkoH — mes compétences deviennent utiles",
+      "en": "EkoH — put my skills to use",
+      "keywords": [
+        "compétences",
+        "urgence",
+        "RCR",
+        "consentement",
+        "skills",
+        "credentials",
+        "consent"
+      ],
+      "chains": [
+        "FC-07",
+        "FC-08",
+        "FC-09",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Mobilize relevant skills with consent.",
+        "fr": "Mobiliser les compétences pertinentes avec consentement."
+      }
+    },
+    {
+      "id": "ksm-vehicle-diagnostics",
+      "fr": "VehiculeDiag — comprendre avant de remplacer",
+      "en": "VehiculeDiag — understand before replacing",
+      "keywords": [
+        "mécanique",
+        "auto",
+        "diagnostic",
+        "voiture",
+        "vehicle",
+        "mechanics",
+        "car"
+      ],
+      "chains": [
+        "FC-04",
+        "FC-06",
+        "FC-09",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Structure knowledge to guide vehicle diagnostics.",
+        "fr": "Structurer les connaissances pour orienter le diagnostic mécanique."
+      }
+    },
+    {
+      "id": "ksm-recipes",
+      "fr": "Kristal Recipes — un atlas culinaire vivant",
+      "en": "Kristal Recipes — a living culinary atlas",
+      "keywords": [
+        "recette",
+        "cuisine",
+        "ingrédients",
+        "recipe",
+        "cooking",
+        "ingredients"
+      ],
+      "chains": [
+        "FC-04",
+        "FC-06",
+        "FC-09",
+        "FC-12",
+        "FC-13",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "SemantiK-Architect"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Adapt recipes and share culinary knowledge.",
+        "fr": "Adapter les recettes et partager les connaissances culinaires."
+      }
+    },
+    {
+      "id": "ksm-math-atlas",
+      "fr": "Kristal Math — du jeune autodidacte à l’Université Laval",
+      "en": "Kristal Math — from a young independent thinker to Université Laval",
+      "keywords": [
+        "mathématiques",
+        "preuve",
+        "Université Laval",
+        "crédit",
+        "mathematics",
+        "proof",
+        "attribution"
+      ],
+      "chains": [
+        "FC-04",
+        "FC-06",
+        "FC-09",
+        "FC-13",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Kompiler"
+      ],
+      "path": "knowledge",
+      "intent": {
+        "en": "Preserve attribution and successive reasoning reviews.",
+        "fr": "Conserver l’attribution et les validations successives d’un raisonnement."
+      }
+    },
+    {
+      "id": "ksm-news-evidence",
+      "fr": "Journalisme — une information qui conserve ses racines",
+      "en": "Journalism — information with traceable roots",
+      "keywords": [
+        "journalisme",
+        "médias",
+        "sources",
+        "provenance",
+        "journalism",
+        "media",
+        "evidence"
+      ],
+      "chains": [
+        "FC-02",
+        "FC-06",
+        "FC-09",
+        "FC-13",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Mediatheque",
+        "Konstellation"
+      ],
+      "path": "publication",
+      "intent": {
+        "en": "Connect a publication to its sources and provenance.",
+        "fr": "Rattacher une publication à ses sources et à leur provenance."
+      }
+    },
+    {
+      "id": "ksm-jeremie",
+      "fr": "Jérémie — dix minutes de liberté",
+      "en": "Jérémie — ten minutes of freedom",
+      "keywords": [
+        "Jérémie",
+        "manifestation",
+        "parlement",
+        "danse",
+        "loi",
+        "protest",
+        "parliament",
+        "dance",
+        "law"
+      ],
+      "chains": [
+        "FC-06",
+        "FC-07",
+        "FC-08",
+        "FC-09",
+        "FC-13",
+        "FC-22"
+      ],
+      "apps": [
+        "Koali-Scenario-Mosaic",
+        "Konnaxion",
+        "Interaction-Kernel",
+        "Orgo",
+        "Konnaxion-Worlds",
+        "Orgo-Worlds",
+        "Kristal-Framework",
+        "Mediatheque"
+      ],
+      "path": "decision",
+      "intent": {
+        "en": "Reconcile rules, mediation and artistic expression.",
+        "fr": "Concilier règles, médiation et expression artistique."
+      }
+    }
+  ],
+  "paths": [
+    [
+      "decision",
+      "Decision → Work → Return",
+      "https://rejean-mccormick.github.io/kOA-Digital-Ecosystem-GitHub-Audit/?lang=en&parcours=decision#cartographie"
+    ],
+    [
+      "knowledge",
+      "Sources → Kristal → Reading",
+      "https://rejean-mccormick.github.io/kOA-Digital-Ecosystem-GitHub-Audit/?lang=en&parcours=knowledge#cartographie"
+    ],
+    [
+      "publication",
+      "Knowledge → Publication",
+      "https://rejean-mccormick.github.io/kOA-Digital-Ecosystem-GitHub-Audit/?lang=en&parcours=publication#cartographie"
+    ],
+    [
+      "koali",
+      "Koali → Ecosystem → UCKK",
+      "https://rejean-mccormick.github.io/kOA-Digital-Ecosystem-GitHub-Audit/?lang=en&parcours=koali#cartographie"
+    ]
+  ],
+  "chains": [
+    [
+      "FC-01",
+      "Bounded research and noncanonical acquisition"
+    ],
+    [
+      "FC-02",
+      "Durable source, snapshot and representation custody"
+    ],
+    [
+      "FC-03",
+      "Mapping, reviewed external alignment and lexicon"
+    ],
+    [
+      "FC-04",
+      "Canonical Kristal authoring and conformance"
+    ],
+    [
+      "FC-05",
+      "Independent qualification and immutable knowledge publication"
+    ],
+    [
+      "FC-06",
+      "Read-only knowledge consumers and context views"
+    ],
+    [
+      "FC-07",
+      "Civic participation and finalized decisions"
+    ],
+    [
+      "FC-08",
+      "Durable operational execution and accountability"
+    ],
+    [
+      "FC-09",
+      "World and Universe context releases"
+    ],
+    [
+      "FC-10",
+      "Pedagogical situations, plans and supervised missions"
+    ],
+    [
+      "FC-11",
+      "Neutral education engine and institutional projections"
+    ],
+    [
+      "FC-12",
+      "Faithful multilingual realization and grammar runtime"
+    ],
+    [
+      "FC-13",
+      "Editorial documents and reviewed multilingual publication"
+    ],
+    [
+      "FC-14",
+      "Scoped identity, policy and actual enforcement"
+    ],
+    [
+      "FC-15",
+      "Bounded agentic planning and approved owner effects"
+    ],
+    [
+      "FC-16",
+      "Build, runtime admission, deploy and rollback"
+    ],
+    [
+      "FC-17",
+      "Optional Koali Space app navigation"
+    ],
+    [
+      "FC-18",
+      "Independent diagnostics and time-scoped evidence"
+    ],
+    [
+      "FC-19",
+      "Portable integrity packages and static reading"
+    ],
+    [
+      "FC-20",
+      "Medical knowledge under separate safety governance"
+    ],
+    [
+      "FC-21",
+      "Licensed characters, palettes and educational media"
+    ],
+    [
+      "FC-22",
+      "Public discovery, docs portal and explanatory scenarios"
+    ],
+    [
+      "FC-23",
+      "Typed owner-to-owner and third-party exchange"
+    ],
+    [
+      "FC-24",
+      "Observability, incident containment and owner recovery"
+    ]
+  ]
+}

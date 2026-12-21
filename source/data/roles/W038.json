@@ -1,0 +1,99 @@
+{
+  "id": "W038",
+  "role": "Firefighter",
+  "roleFr": "Pompier",
+  "group": "Government and justice",
+  "audience": "Public trust",
+  "starter": false,
+  "groupFr": "Gouvernement et justice",
+  "missionFr": "Vérifier le nom d’une salle avant une activité de prévention",
+  "origins": [],
+  "title": "Cedar Room on the listing, Studio 3 at the door",
+  "trigger": "During a scheduled community centre visit, a firefighter finds that the public workshop calendar and the meeting room door use different names.",
+  "finish": "The centre confirms a consistent room name on the door and calendar. A volunteer finds the workshop from the updated listing.",
+  "measure": "Count wrong-room stops when a volunteer follows the revised event listing from reception.",
+  "why": "The firefighter visiting the venue can show the host exactly where a first-time workshop attendee loses the trail.",
+  "boundary": "The visit concerns event directions only. Record the name mismatch as a calendar issue in the fictional centre’s files.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M17",
+      "actor": "Firefighter",
+      "place": "Orgo · Community visits → Centre tour",
+      "action": "Record the calendar’s Cedar Room label and the door’s Studio 3 sign on the visit sheet.",
+      "proof": "Two observed labels with the visit date and room number",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M38",
+      "actor": "Centre manager",
+      "place": "Kristal · Room directory → Studio 3",
+      "action": "Check the booking record and confirm the current name for the workshop room.",
+      "proof": "Booking record identifying Studio 3 as the current label",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M22",
+      "actor": "Firefighter",
+      "place": "Orgo · Community visits → Host follow-up",
+      "action": "Link the mismatch to the calendar entry and agree on a review date with the host.",
+      "proof": "Dated follow-up assigned to the centre manager",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M42",
+      "actor": "Centre manager",
+      "place": "Konnaxion · Workshop listings → Room label",
+      "action": "Update the workshop listing to Studio 3 and send the revised public link to the visitor team.",
+      "proof": "Published listing with the verified room name",
+      "needs": [
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M19",
+      "actor": "Volunteer",
+      "place": "Kor · My events → Centre workshop",
+      "action": "Start at reception and follow the revised listing, recording any wrong-room stops.",
+      "proof": "Walkthrough record ending at Studio 3",
+      "needs": [
+        "D04"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D06",
+      "pattern": "M59",
+      "actor": "Firefighter",
+      "place": "Orgo · Centre visit → Follow-up record",
+      "action": "Compare the walkthrough with the sign and ask the host to confirm the fix before closing.",
+      "proof": "Host confirmation and a matching listing and door label",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The lobby display still shows Cedar Room",
+    "pattern": "M50",
+    "actor": "Centre manager",
+    "place": "Orgo · Lobby display → Event feed",
+    "action": "Refresh the event feed and check the next workshop slide against the corrected listing.",
+    "proof": "Lobby slide and public listing both show Studio 3",
+    "recovery": "Replace the old feed link and watch a full cycle to confirm the updated slide."
+  }
+}

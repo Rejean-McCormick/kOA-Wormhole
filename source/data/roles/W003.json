@@ -1,0 +1,112 @@
+{
+  "id": "W003",
+  "role": "Family caregiver",
+  "roleFr": "Proche aidant",
+  "group": "Daily life and access",
+  "audience": "Everyday life",
+  "starter": false,
+  "groupFr": "Vie quotidienne et accès aux services",
+  "missionFr": "Organiser une plage de répit avec deux proches",
+  "origins": [
+    {
+      "world": "ksm-recipes",
+      "name": "Camille",
+      "part": "family member",
+      "kind": "related",
+      "step": "D04",
+      "decisions": [
+        "D04",
+        "D07"
+      ]
+    }
+  ],
+  "title": "Saturday at the kitchen table",
+  "trigger": "A family caregiver wants a Saturday break. Two relatives can each visit for part of the afternoon.",
+  "finish": "The person hosting the visit confirms who will stay for each hour and the caregiver has an uninterrupted break.",
+  "measure": "Compare the agreed break with the minutes actually covered by visitors.",
+  "why": "The caregiver sees where a gap between two generous offers would cut the break short.",
+  "boundary": "Let the host choose the visitors and activities. Keep the address and private arrangements within the invited group.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M07",
+      "actor": "Family caregiver",
+      "place": "Kor · Family circle → Saturday",
+      "action": "Ask the host which relatives may visit and agree on a two-hour break.",
+      "proof": "Host’s choice of visitors and time window",
+      "needs": [],
+      "guard": true
+    },
+    {
+      "id": "D02",
+      "pattern": "M10",
+      "actor": "First visitor",
+      "place": "Kor · Invitations → Early visit",
+      "action": "Reserve the first hour and allow ten minutes for the handoff.",
+      "proof": "Early visit with an overlap at the end",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Second visitor",
+      "place": "Kor · Invitations → Late visit",
+      "action": "Confirm the arrival time and availability through the end of the break.",
+      "proof": "Late visit with a firm arrival time",
+      "needs": [
+        "D01"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M30",
+      "actor": "Family caregiver",
+      "place": "Kor · Saturday → Visit plan",
+      "action": "Check the overlap and read the two names and times back to the host.",
+      "proof": "Agreed schedule covering both hours",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D05",
+      "pattern": "M27",
+      "actor": "Second visitor",
+      "place": "Kor · Visit plan → Arrival",
+      "action": "Confirm arrival with the host before the first visitor leaves.",
+      "proof": "Handoff time acknowledged by both visitors",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D06",
+      "pattern": "M55",
+      "actor": "Family caregiver",
+      "place": "Kor · Saturday → Follow-up",
+      "action": "Ask the host how the visit went and compare the actual break with the plan.",
+      "proof": "Host feedback and covered minutes",
+      "needs": [
+        "D05"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D04",
+    "title": "The second visitor’s bus is delayed",
+    "pattern": "M29",
+    "actor": "Family caregiver",
+    "place": "Kor · Saturday → Revised times",
+    "action": "Ask both visitors and the host whether a later handoff still works.",
+    "proof": "Revised overlap accepted by the host and visitors",
+    "recovery": "Shorten the break to the confirmed interval and ask the host to approve the new plan."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "W042",
+  "role": "Retail salesperson",
+  "roleFr": "Vendeur au détail",
+  "group": "Retail and hospitality",
+  "audience": "Workplace",
+  "starter": false,
+  "groupFr": "Commerce et accueil",
+  "missionFr": "Réserver la dernière paire de patins dans une autre succursale",
+  "origins": [],
+  "title": "The last pair of blue skates",
+  "trigger": "A shopper needs size six blue skates today. The store locator lists one pair across town.",
+  "finish": "The shopper collects the right pair at the second branch and the hold clears once.",
+  "measure": "Number of branch visits the shopper makes after receiving the pickup notice.",
+  "why": "The salesperson can turn a stock estimate into a promise backed by a pair someone has actually found.",
+  "boundary": "Give the pickup desk a reservation code and item details. Keep the shopper’s contact information in the original request.",
+  "steps": [
+    {
+      "id": "D01",
+      "pattern": "M01",
+      "actor": "Retail salesperson",
+      "place": "Orgo · Customer desk → Skate request",
+      "action": "Capture size, colour, model and the latest time the shopper can collect.",
+      "proof": "Request for one blue pair in size six",
+      "needs": [],
+      "guard": false
+    },
+    {
+      "id": "D02",
+      "pattern": "M17",
+      "actor": "Branch associate",
+      "place": "Orgo · East branch → Stock check",
+      "action": "Find the carton and check the size and model on both skates.",
+      "proof": "Matched pair with carton code",
+      "needs": [
+        "D01"
+      ],
+      "guard": true
+    },
+    {
+      "id": "D03",
+      "pattern": "M10",
+      "actor": "Retail salesperson",
+      "place": "Orgo · Skate request → Branch hold",
+      "action": "Reserve that carton until the agreed pickup time and issue one code.",
+      "proof": "Dated hold linked to the carton",
+      "needs": [
+        "D02"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D04",
+      "pattern": "M47",
+      "actor": "Retail salesperson",
+      "place": "Orgo · Branch hold → Pickup notice",
+      "action": "Send the shopper the branch address, desk hours, code and expiry.",
+      "proof": "Delivered pickup notice",
+      "needs": [
+        "D03"
+      ],
+      "guard": false
+    },
+    {
+      "id": "D05",
+      "pattern": "M53",
+      "actor": "Branch associate",
+      "place": "Orgo · Pickup desk → Handover",
+      "action": "Match the code to the carton, hand over the pair and mark the hold collected.",
+      "proof": "One collection receipt and no active hold",
+      "needs": [
+        "D04"
+      ],
+      "guard": true
+    }
+  ],
+  "exception": {
+    "before": "D05",
+    "title": "The shopper needs a later pickup",
+    "pattern": "M43",
+    "actor": "Retail salesperson",
+    "place": "Orgo · Branch hold → Change request",
+    "action": "Check whether the branch can keep the pair until the revised arrival time.",
+    "proof": "Branch response with a new expiry if granted",
+    "recovery": "If the extension is declined, release the hold and agree on a fresh reservation before travel."
+  }
+}
